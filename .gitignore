@@ -1,0 +1,6 @@
+.vs/
+.fortify/
+build/
+dist/
+nbproject/private/
+*.log
