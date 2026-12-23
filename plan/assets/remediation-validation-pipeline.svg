@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="520" viewBox="0 0 1280 520" role="img" aria-labelledby="title desc">
+  <title id="title">Fortify Aviator remediation validation pipeline</title>
+  <desc id="desc">A scenario registry feeds isolated vulnerable and safe fixtures. A fresh SAST scan and Aviator audit lead to preview and selective application in a disposable worktree. Compilation, adversarial tests, benign regression, safe-control checks, re-scan, and forced re-audit determine the final result.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#4263a8"/>
+    </marker>
+    <style>
+      .title { font: 700 26px sans-serif; fill: #17233c; }
+      .subtitle { font: 15px sans-serif; fill: #526079; }
+      .box-title { font: 700 16px sans-serif; fill: #17233c; }
+      .box-text { font: 13px sans-serif; fill: #46536a; }
+      .small { font: 12px sans-serif; fill: #526079; }
+      .arrow { stroke: #4263a8; stroke-width: 2.2; fill: none; marker-end: url(#arrow); }
+      .dash { stroke-dasharray: 7 5; }
+    </style>
+  </defs>
+  <rect width="1280" height="520" fill="#f7f9fd"/>
+  <text x="48" y="50" class="title">Evidence-backed remediation, not finding disappearance</text>
+  <text x="48" y="77" class="subtitle">Stable scenario IDs connect source fixtures, FPR instance IDs, proposed fixes, semantic tests, and re-audit outcomes.</text>
+
+  <rect x="48" y="112" rx="12" ry="12" width="250" height="116" fill="#e8eefc" stroke="#829bd2" stroke-width="1.5"/>
+  <text x="68" y="142" class="box-title">1. Registry and baseline</text>
+  <text x="68" y="169" class="box-text">Vulnerable path + safe twin</text>
+  <text x="68" y="191" class="box-text">Variants + benign golden cases</text>
+  <text x="68" y="213" class="box-text">Module and scan manifests</text>
+
+  <rect x="358" y="112" rx="12" ry="12" width="250" height="116" fill="#e8eefc" stroke="#829bd2" stroke-width="1.5"/>
+  <text x="378" y="142" class="box-title">2. Fresh SAST + audit</text>
+  <text x="378" y="169" class="box-text">Translation inclusion evidence</text>
+  <text x="378" y="191" class="box-text">Category, trace, instance ID</text>
+  <text x="378" y="213" class="box-text">TP / FP / unsure / unaudited</text>
+
+  <rect x="668" y="112" rx="12" ry="12" width="250" height="116" fill="#fff2df" stroke="#d59d4c" stroke-width="1.5"/>
+  <text x="688" y="142" class="box-title">3. Preview and apply</text>
+  <text x="688" y="169" class="box-text">Disposable worktree only</text>
+  <text x="688" y="191" class="box-text">Selected issue IDs and paths</text>
+  <text x="688" y="213" class="box-text">Anchors, conflicts, encodings</text>
+
+  <rect x="978" y="112" rx="12" ry="12" width="250" height="116" fill="#e8f6ee" stroke="#68a985" stroke-width="1.5"/>
+  <text x="998" y="142" class="box-title">4. Independent gates</text>
+  <text x="998" y="169" class="box-text">Compile + adversarial variants</text>
+  <text x="998" y="191" class="box-text">Benign behavior + safe hashes</text>
+  <text x="998" y="213" class="box-text">Re-scan + forced re-audit</text>
+
+  <path d="M298 170 L350 170" class="arrow"/>
+  <path d="M608 170 L660 170" class="arrow"/>
+  <path d="M918 170 L970 170" class="arrow"/>
+
+  <rect x="176" y="306" rx="12" ry="12" width="928" height="126" fill="#ffffff" stroke="#b7c1d4" stroke-width="1.5"/>
+  <text x="204" y="339" class="box-title">Scenario outcome is a vector, not a pass/fail label</text>
+  <text x="204" y="370" class="box-text">IMPLEMENTED → TRANSLATED → DETECTED → AUDITED → OFFERED → PREVIEWED → APPLIED</text>
+  <text x="204" y="397" class="box-text">→ COMPILES → SECURE → FUNCTIONAL → FP_PRECISE → CLOSED, or an evidenced BOUNDARY</text>
+
+  <path d="M1103 432 C1103 488, 174 488, 174 440" class="arrow dash"/>
+  <text x="446" y="482" class="small">Failure returns to the exact stage: detection, remediation availability, application, security, or behavior.</text>
+</svg>
