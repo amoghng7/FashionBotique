@@ -44,7 +44,8 @@ FashionBotique/
 │       ├── web.xml           # Servlet mappings (aviatordemo servlets are NOT mapped here)
 │       └── struts-config.xml # Struts 1.2 action/form mappings
 ├── lib/                      # Bundled J2EE / Servlet 2.5 and Struts helper JARs
-├── nbproject/                # NetBeans Ant build configuration (javac.source/target=1.5)
+├── nbproject/                # NetBeans Ant build configuration (javac.source/target=25)
+├── pom.xml                   # Maven WAR build targeting Java 25 LTS (Struts 1.2.9 / Servlet 2.5)
 ├── build.xml                 # Ant build entry point
 ├── FashionBotique.slnx       # Visual Studio solution file
 ├── REMEDIATION_TESTING.md    # Detailed Fortify scan, FoD release, and fcli remediation notes
@@ -55,11 +56,20 @@ FashionBotique/
 
 ## Technology Stack & Constraints
 
-- **Language Target:** Java 1.5 (`javac.source=1.5`, `javac.target=1.5` in `nbproject/project.properties`)
-- **Web Tier:** J2EE 1.5 / Servlet 2.5 (`lib/j2ee.jar` — note `javax.servlet.http.Cookie` does not provide `setHttpOnly`)
-- **Framework:** Apache Struts 1.2 (`web/WEB-INF/struts-config.xml`) + JSP
-- **Build / Solution Files:** NetBeans Ant (`build.xml`) and Visual Studio (`FashionBotique.slnx`)
-- **Dependencies:** No Maven/Gradle build; `src/java/aviatordemo/` relies solely on JDK 1.5 standard library APIs and `lib/j2ee.jar`.
+- **Language Target:** Java 25 LTS (`<maven.compiler.release>25</maven.compiler.release>` in `pom.xml`, `javac.source=25` and `javac.target=25` in `nbproject/project.properties`)
+- **Web Tier:** J2EE 1.5 / Servlet 2.5 (`javax.servlet:servlet-api:2.5` in Maven and `lib/j2ee.jar` — note `javax.servlet.http.Cookie` does not provide `setHttpOnly`)
+- **Framework:** Apache Struts 1.2 (`struts:struts:1.2.9` in Maven; `web/WEB-INF/struts-config.xml`) + JSP / JSTL 1.1.2
+- **Build / Solution Files:** Maven (`pom.xml`), NetBeans Ant (`build.xml`), and Visual Studio (`FashionBotique.slnx`)
+- **Dependencies:** `pom.xml` resolves Struts 1.2.9, Servlet 2.5, JSP 2.1, and JSTL 1.1.2 without moving `src/java` or `web`. `src/java/aviatordemo/` still relies solely on JDK standard library APIs and `javax.servlet` (`lib/j2ee.jar`).
+
+### Known Java 25 / Runtime Compatibility Caveats
+
+The items below are intentionally preserved as-is so Fortify SAST / Aviator test baselines stay stable:
+- **Removed JDBC-ODBC bridge:** `web/META-INF/context.xml` references `sun.jdbc.odbc.JdbcOdbcDriver`, which was removed in Java 8. Replace it with a real JDBC driver (e.g., MySQL, PostgreSQL, or H2) if deploying.
+- **Deprecation warnings in `aviatordemo/`:** `ArchiveAndHttpService.java` (`new URL(String)`, deprecated in Java 20) and `SecurityAndExecService.java` (`Class.newInstance()`, deprecated in Java 9) compile with warnings on JDK 25.
+- **Server-side Swing calls:** `src/java/servlets/DeleteProd.java` and `web/MyCart.jsp` call `javax.swing.JOptionPane.showMessageDialog(...)`, which throws `HeadlessException` on headless JVMs.
+- **Pre-existing descriptor mismatches:** `web/WEB-INF/web.xml` maps a missing `servlets.DelCustomerCart` class, and `web/WEB-INF/struts-config.xml` registers `formBeans.PreEditProfile`/`formBeans.PostEditProfile` (actual package is `actionBeans`) plus `actionBeans.AdminLoginAction` under `<form-beans>`.
+- **Container compatibility:** `javax.servlet` and EOL Apache Struts 1.2.9 cannot run unmodified on Jakarta EE 10+/11+ containers (e.g., Tomcat 10.1+/11+).
 
 ---
 
@@ -111,12 +121,19 @@ See [REMEDIATION_TESTING.md](REMEDIATION_TESTING.md) for the full bypass matrix,
 
 ## Quick Verification & Fortify Scanning
 
+### Full Maven build (all Java sources + WAR)
+Using JDK 25 LTS and Maven:
+
+```bash
+mvn clean package -DskipTests
+```
+
 ### Compile and run the pure-JDK verification harness
-Using JDK 8+ (for example, OpenJDK 21):
+Using JDK 25 LTS:
 
 ```bash
 TMP_OUT=$(mktemp -d)
-javac --release 8 -cp 'lib/*' -d "$TMP_OUT" src/java/aviatordemo/*.java test/aviatordemo/*.java
+javac --release 25 -cp 'lib/*' -d "$TMP_OUT" src/java/aviatordemo/*.java test/aviatordemo/*.java
 java -cp "$TMP_OUT:lib/*" aviatordemo.EdgeCaseVerificationRunner
 rm -rf "$TMP_OUT"
 ```

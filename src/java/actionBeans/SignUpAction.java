@@ -14,7 +14,6 @@ import org.apache.struts.action.ActionMapping;
 import org.apache.struts.action.ActionForward;
 import formBeans.*;
 import database.*;
-import org.apache.jasper.tagplugins.jstl.core.Catch;
 /**
  *
  * @author Adnan Aftab

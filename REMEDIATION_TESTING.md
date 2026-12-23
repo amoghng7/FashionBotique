@@ -53,8 +53,11 @@ supporting classes add 14 multi-file, inter-procedural scenarios designed to
 exercise structural remediation beyond single-line sink fixes (mixed
 parameterization and allowlisting, partial/bypassable sanitization, Java 1.5
 deserialization filters, crypto refactoring, and competing patch anchors within
-shared service classes). All files strictly target Java 1.5 and Servlet 2.5
-(`lib/j2ee.jar`, no `Cookie.setHttpOnly`) with no new third-party dependencies.
+shared service classes). All files were originally authored strictly for Java 1.5
+and Servlet 2.5 (`lib/j2ee.jar`, no `Cookie.setHttpOnly`) with no new third-party
+dependencies; the repository build target is now **Java 25 LTS** (via `pom.xml` and
+`nbproject/project.properties`) while keeping the `aviatordemo/` sources and Servlet 2.5
+API contract unchanged for baseline parity.
 
 | Scenario parameter | Intended finding (CWE) | Key classes | Complexity dimension |
 | --- | --- | --- | --- |
