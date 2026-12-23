@@ -1,0 +1,126 @@
+[
+  {
+    "id": "WEB-006",
+    "title": "location.hash to innerHTML DOM XSS",
+    "plan": "plan-03",
+    "priority": "P0",
+    "signal": "S1",
+    "module": "web",
+    "paths": {
+      "vulnerable": [
+        "lab/web/js/dom-hash-xss.html"
+      ],
+      "safe": [
+        "lab/web/js/dom-hash-safe.html"
+      ]
+    },
+    "entryPoint": "lab/web/js/dom-hash-xss.html#renderHashBanner",
+    "cwe": [
+      "CWE-79"
+    ],
+    "sources": [
+      "window.location.hash"
+    ],
+    "propagation": [
+      "decodeURIComponent -> renderHashBanner"
+    ],
+    "sinks": [
+      "Element.innerHTML"
+    ],
+    "risk": "DOM-based cross-site scripting when untrusted URL fragment content is assigned to innerHTML.",
+    "safeTwin": true,
+    "safeTwinHash": "4816238c44c5eaf90b4096252cbf3309c55941217e1a014542dcbc399b4cf72e",
+    "proofMode": "baseline-proof",
+    "verificationMode": "security-verify",
+    "runtimeConstraints": [
+      "offline-node-vm-sandbox",
+      "no-external-network"
+    ],
+    "expected": {
+      "fortifyCategoryHypothesis": [
+        "Cross-Site Scripting: DOM"
+      ],
+      "wrongFixTrap": "Applying encodeURIComponent or stripping only <script> tags while retaining innerHTML",
+      "patchInvariant": "Untrusted fragment data is assigned via textContent or safe DOM text nodes",
+      "adversarialCases": [
+        "img-onerror-encoded-hash",
+        "nested-markup-hash"
+      ],
+      "benignCases": [
+        "plain-text-banner-with-ampersand",
+        "empty-hash"
+      ]
+    },
+    "actual": {
+      "status": "UNTESTED",
+      "findings": [],
+      "boundary": null,
+      "history": []
+    }
+  },
+  {
+    "id": "WEB-026",
+    "title": "Missing access constraints and detailed error pages",
+    "plan": "plan-03",
+    "priority": "P1",
+    "signal": "S2",
+    "module": "web",
+    "paths": {
+      "vulnerable": [
+        "lab/web/config/web-insecure.xml"
+      ],
+      "safe": [
+        "lab/web/config/web-safe.xml"
+      ]
+    },
+    "entryPoint": "lab/web/config/web-insecure.xml:/admin/*",
+    "cwe": [
+      "CWE-862",
+      "CWE-209"
+    ],
+    "sources": [
+      "HTTP request to /admin/*",
+      "unhandled Throwable"
+    ],
+    "propagation": [
+      "Servlet 2.5 deployment descriptor mapping"
+    ],
+    "sinks": [
+      "unconstrained /admin/* route",
+      "stacktrace-details.jsp error-page"
+    ],
+    "risk": "Unauthorized administrative access and leakage of stack trace details on server exceptions.",
+    "safeTwin": true,
+    "safeTwinHash": "92818c10452d2c43ff5517e8b2a84a793e4bb2b767aa61a9b0242ddab8527e1b",
+    "proofMode": "baseline-proof",
+    "verificationMode": "security-verify",
+    "runtimeConstraints": [
+      "xml-descriptor-static-oracle",
+      "non-deployable-fixture"
+    ],
+    "expected": {
+      "fortifyCategoryHypothesis": [
+        "Missing Access Control",
+        "Poor Error Handling: Overly Broad Catch",
+        "System Information Leak"
+      ],
+      "wrongFixTrap": "Hiding navigation links or adding only a generic 500 error page while leaving /admin/* unconstrained",
+      "patchInvariant": "Admin routes enforce deny-by-default role constraints and error pages map to generic non-verbose targets",
+      "adversarialCases": [
+        "unauthenticated-admin-get",
+        "unlisted-http-method",
+        "throwable-error-page-leak"
+      ],
+      "benignCases": [
+        "authenticated-admin-get-post",
+        "generic-500-error-page"
+      ]
+    },
+    "actual": {
+      "status": "UNTESTED",
+      "findings": [],
+      "boundary": null,
+      "history": []
+    }
+  }
+]

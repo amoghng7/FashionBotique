@@ -1,0 +1,11 @@
+{
+  "module": "web",
+  "enabled": true,
+  "language": "web-config",
+  "apiContract": "Non-deployable HTML, JavaScript, JSP, and XML descriptors",
+  "includePaths": ["lab/web/js", "lab/web/config"],
+  "excludePaths": ["lab/web/verify_web_samples.py"],
+  "requiredExtensions": [".html", ".js", ".jsp", ".xml"],
+  "fortifyTranslationNotes": "Enable Fortify JSP/DOM/configuration translation options; never deploy lab/web.",
+  "skipReason": null
+}

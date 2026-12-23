@@ -1,0 +1,11 @@
+{
+  "module": "legacy",
+  "enabled": true,
+  "language": "java",
+  "apiContract": "Servlet 2.5 / Java-1.5-style syntax (--release 8)",
+  "includePaths": ["lab/legacy/src/main/java"],
+  "excludePaths": ["lab/legacy/src/test", "lab/legacy/target"],
+  "requiredExtensions": [".java"],
+  "fortifyTranslationNotes": "Include servlet-api 2.5 on classpath; exclude test sources from SAST scan.",
+  "skipReason": null
+}

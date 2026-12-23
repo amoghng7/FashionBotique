@@ -1,0 +1,11 @@
+{
+  "module": "polyglot",
+  "enabled": false,
+  "language": "polyglot-iac",
+  "apiContract": "Inactive GitHub Actions, Dockerfile, Kubernetes, Terraform, Node, Python, Go, and JSON/YAML fixtures",
+  "includePaths": ["lab/polyglot"],
+  "excludePaths": ["lab/polyglot/README.md"],
+  "requiredExtensions": [".js", ".py", ".go", ".yml", ".yaml", ".tf", ".json"],
+  "fortifyTranslationNotes": "Enable only when corresponding language/IaC analyzers are installed.",
+  "skipReason": "Optional polyglot and supply-chain fixtures are deferred to Plan 07."
+}

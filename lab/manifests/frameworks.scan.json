@@ -1,0 +1,11 @@
+{
+  "module": "frameworks",
+  "enabled": false,
+  "language": "java",
+  "apiContract": "Optional frameworks (JPA, Mongo, EL, Spring, Struts 2, Templates, Mail, JWT/OIDC/SAML, JAXB, Jackson, SnakeYAML, XStream)",
+  "includePaths": ["lab/frameworks"],
+  "excludePaths": ["**/target", "**/src/test"],
+  "requiredExtensions": [".java"],
+  "fortifyTranslationNotes": "Enable only when -Pframeworks dependencies are resolved.",
+  "skipReason": "Optional framework modules are not yet populated in Plan 01."
+}

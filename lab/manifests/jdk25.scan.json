@@ -1,0 +1,11 @@
+{
+  "module": "jdk25",
+  "enabled": true,
+  "language": "java",
+  "apiContract": "JDK 25 (automatic JDK 21 fallback profile when built locally on OpenJDK 21)",
+  "includePaths": ["lab/jdk25/src/main/java"],
+  "excludePaths": ["lab/jdk25/src/test", "lab/jdk25/target"],
+  "requiredExtensions": [".java"],
+  "fortifyTranslationNotes": "Translate with matching JDK runtime libraries; exclude test sources from SAST scan.",
+  "skipReason": null
+}

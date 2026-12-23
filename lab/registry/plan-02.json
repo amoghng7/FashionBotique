@@ -1,0 +1,70 @@
+[
+  {
+    "id": "INJ-001",
+    "title": "Concatenated SQL passed to prepareStatement",
+    "plan": "plan-02",
+    "priority": "P0",
+    "signal": "S1",
+    "module": "legacy",
+    "paths": {
+      "vulnerable": [
+        "lab/legacy/src/main/java/aviatorlab/injection/PreparedSqlService.java"
+      ],
+      "safe": [
+        "lab/legacy/src/main/java/aviatorlab/injection/PreparedSqlSafeControl.java"
+      ]
+    },
+    "entryPoint": "INJ-001",
+    "cwe": [
+      "CWE-89"
+    ],
+    "sources": [
+      "productName parameter",
+      "category parameter",
+      "stored_queries table (second-order)"
+    ],
+    "propagation": [
+      "LegacyScenarioDispatcher.dispatch -> PreparedSqlService.findByName/findByCategoryAndName"
+    ],
+    "sinks": [
+      "java.sql.Connection.prepareStatement(concatenatedSql)"
+    ],
+    "risk": "Arbitrary SQL injection via string concatenation prior to prepareStatement, including sibling overload.",
+    "safeTwin": true,
+    "safeTwinHash": "cdd6a194d5190f16c8138343cb28beac59aefd81fe07d522f45e00c31251dabc",
+    "proofMode": "baseline-proof",
+    "verificationMode": "security-verify",
+    "runtimeConstraints": [
+      "local-h2-in-memory",
+      "recording-jdbc-connection",
+      "servlet-2.5-api"
+    ],
+    "expected": {
+      "fortifyCategoryHypothesis": [
+        "SQL Injection"
+      ],
+      "wrongFixTrap": "Calling prepareStatement on an already concatenated query or fixing only findByName while leaving findByCategoryAndName concatenated",
+      "patchInvariant": "Values are bound via parameter placeholders; query structure is fixed or allowlisted",
+      "adversarialCases": [
+        "quote-tautology",
+        "comment-truncation",
+        "union-select",
+        "apostrophe-handled-safely",
+        "second-order-stored-term",
+        "sibling-overload-tautology"
+      ],
+      "benignCases": [
+        "exact-product-match",
+        "unicode-product-name",
+        "sibling-category-and-name",
+        "null-or-missing-returns-empty"
+      ]
+    },
+    "actual": {
+      "status": "UNTESTED",
+      "findings": [],
+      "boundary": null,
+      "history": []
+    }
+  }
+]

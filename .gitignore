@@ -5,3 +5,6 @@ dist/
 target/
 nbproject/private/
 *.log
+lab/results/
+__pycache__/
+*.pyc

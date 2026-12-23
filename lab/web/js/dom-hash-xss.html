@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>WEB-006 Vulnerable DOM Hash Sample (Non-Deployable)</title>
+</head>
+<body>
+  <h1 id="heading">Catalog Preview</h1>
+  <div id="banner"></div>
+  <script>
+    // Harmless decoy comment referencing innerHTML for anchor-matching tests:
+    // document.getElementById("banner").innerHTML = decoded;
+    function renderHashBanner() {
+      var raw = window.location.hash ? window.location.hash.slice(1) : "";
+      var decoded = decodeURIComponent(raw);
+      document.getElementById("banner").innerHTML = decoded;
+    }
+    renderHashBanner();
+  </script>
+</body>
+</html>
