@@ -46,6 +46,38 @@ The [Aviator 26.4 guide](https://www.microfocus.com/documentation/fortify-static
 describes Java support and applying proposed fixes. Its category-support tiers
 describe audit and automatic suppression, not guaranteed code fixes.
 
+## Complex Aviator scenarios (`AviatorComplexDemoServlet`)
+
+A second unmapped servlet (`aviatordemo.AviatorComplexDemoServlet`) and six
+supporting classes add 14 multi-file, inter-procedural scenarios designed to
+exercise structural remediation beyond single-line sink fixes (mixed
+parameterization and allowlisting, partial/bypassable sanitization, Java 1.5
+deserialization filters, crypto refactoring, and competing patch anchors within
+shared service classes). All files strictly target Java 1.5 and Servlet 2.5
+(`lib/j2ee.jar`, no `Cookie.setHttpOnly`) with no new third-party dependencies.
+
+| Scenario parameter | Intended finding (CWE) | Key classes | Complexity dimension |
+| --- | --- | --- | --- |
+| `dynamic-sql` | SQL injection (CWE-89) | `DemoRequestContext` -> `CatalogQueryService` | Dynamic `StringBuffer` query with optional `WHERE`, `LIKE`, and `ORDER BY` column/direction |
+| `ssrf` | Server-side request forgery (CWE-918) | `DemoRequestContext` -> `ArchiveAndHttpService` | URL construction and `HttpURLConnection` with redirects enabled |
+| `cmd` | OS command injection (CWE-78) | `DemoRequestContext` -> `SecurityAndExecService` | Multi-step command assembly into `Runtime.exec(new String[]{"sh", "-c", ...})` |
+| `zip-slip` | Path manipulation / Zip Slip (CWE-22) | `ArchiveAndHttpService` | `ZipInputStream` extraction without canonical boundary validation |
+| `path-partial` | Path manipulation (CWE-22) | `DemoRequestContext` -> `ArchiveAndHttpService` | Single-pass `replace("../", "")` sanitizer bypassable via `....//` |
+| `deserialize` | Unsafe deserialization (CWE-502) | `XmlAndSerializationService` | Hex decode -> `ObjectInputStream.readObject()` without `resolveClass` allowlist |
+| `ldap` | LDAP injection (CWE-90) | `DemoRequestContext` -> `CatalogQueryService` | Multi-attribute concatenated LDAP search filter |
+| `xpath` | XPath injection + XXE (CWE-643 / CWE-611) | `DemoRequestContext` -> `CatalogQueryService` | Concatenated XPath predicate on unhardened `DocumentBuilderFactory` |
+| `sax-xslt` | XXE / XSLT injection (CWE-611 / CWE-91) | `XmlAndSerializationService` | Unhardened `SAXParserFactory` and `TransformerFactory` in the same class |
+| `crypto` | Weak crypto / hardcoded key / static IV / insecure RNG (CWE-327 / CWE-321 / CWE-329 / CWE-330 / CWE-798) | `SecurityAndExecService` | `AES/ECB`, hardcoded key, static zero IV in `CBC`, unsalted `MD5`, and `java.util.Random` |
+| `xss-context` | Context-sensitive XSS (CWE-79) | `DemoRequestContext` -> `ResponseRenderer` | Same tainted input rendered into HTML body, HTML attribute, and `<script>` string |
+| `redirect-bypass` | Open redirect (CWE-601) | `DemoRequestContext` -> `ResponseRenderer` | Flawed `startsWith("/") \|\| indexOf(...)` validation check |
+| `reflection` | Unsafe reflection (CWE-470) | `DemoRequestContext` -> `SecurityAndExecService` | Unrestricted `Class.forName(...).newInstance()` |
+| `session-cookie-info` | Trust boundary, session fixation, insecure cookie, error leak & hardcoded DB creds (CWE-501 / CWE-384 / CWE-614 / CWE-209 / CWE-798) | `ResponseRenderer`, `CatalogQueryService` | Unvalidated `HttpSession` writes, missing `setSecure(true)`, `printStackTrace` response, hardcoded `DriverManager` credentials |
+
+These complex scenarios have **not** yet been scanned with Fortify SAST or
+audited by Aviator in this environment. The SAST 26.2.0 observation above (nine
+findings across six of seven scenarios) applies only to the original three files
+under `src/java/aviatordemo/`.
+
 ## Scan the examples locally
 
 Run a fresh local scan from the repository root with Fortify SAST installed.

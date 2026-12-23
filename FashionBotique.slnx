@@ -30,9 +30,16 @@
     <File Path="src/java/actionBeans/SignUpAction.java" />
   </Folder>
   <Folder Name="/src/java/aviatordemo/">
+    <File Path="src/java/aviatordemo/ArchiveAndHttpService.java" />
+    <File Path="src/java/aviatordemo/AviatorComplexDemoServlet.java" />
     <File Path="src/java/aviatordemo/AviatorDemoServlet.java" />
+    <File Path="src/java/aviatordemo/CatalogQueryService.java" />
     <File Path="src/java/aviatordemo/DemoInput.java" />
     <File Path="src/java/aviatordemo/DemoOperations.java" />
+    <File Path="src/java/aviatordemo/DemoRequestContext.java" />
+    <File Path="src/java/aviatordemo/ResponseRenderer.java" />
+    <File Path="src/java/aviatordemo/SecurityAndExecService.java" />
+    <File Path="src/java/aviatordemo/XmlAndSerializationService.java" />
   </Folder>
   <Folder Name="/src/java/com/" />
   <Folder Name="/src/java/com/myapp/" />
