@@ -78,6 +78,63 @@ audited by Aviator in this environment. The SAST 26.2.0 observation above (nine
 findings across six of seven scenarios) applies only to the original three files
 under `src/java/aviatordemo/`.
 
+## Edge-Case & Remediation-Trap scenarios (`AviatorEdgeCaseServlet`)
+
+A third unmapped servlet (`aviatordemo.AviatorEdgeCaseServlet`) plus eight
+supporting classes add targeted edge cases where automated remediation tools and
+LLMs commonly generate **incomplete, bypassable, non-compiling, or
+functional-but-insecure** fixes. All files strictly target Java 1.5 and Servlet
+2.5 (`lib/j2ee.jar`, `lib/org.apache.commons.beanutils.jar`).
+
+| Scenario parameter | CWE | Class | Common wrong fix / trap | Expected Java 1.5 / Servlet 2.5 fix |
+| --- | --- | --- | --- | --- |
+| `sql-in-clause` | CWE-89 | `SqlEdgeCasesService` | Binding full CSV to one `?` (breaks query) | Split/validate elements, build `(?,?,...)`, bind each |
+| `sql-identifier-like` | CWE-89 | `SqlEdgeCasesService` | Binding `?` for table name or ignoring `LIKE` wildcards | Allowlist table name, bound `LIMIT`/`OFFSET`, escape `%`/`_`/`\` |
+| `sql-second-order` | CWE-89 | `SqlEdgeCasesService` | Missing DB-as-source taint; breaking Step 1 write | Leave Step 1 intact; parameterize Step 2 query |
+| `sql-callable-dynamic` | CWE-89 | `SqlEdgeCasesService` | Assuming `CallableStatement` alone stops SQLi | `{call find_orders(?)}` with bound param |
+| `sql-variant-trap` | CWE-89 | `SqlEdgeCasesService` | Fixing only helper path and leaving inline sibling | Fix both query paths |
+| `path-sibling-prefix` | CWE-22 | `PathAndArchiveEdgeCaseService` | `startsWith(baseCanonical)` without separator | Require `baseCanonical + File.separator` |
+| `path-decode-after-check` | CWE-22/23 | `PathAndArchiveEdgeCaseService` | Validating before `URLDecoder.decode` / `%252e` | Decode first, reject `\0`/separators, canonical check |
+| `zip-bomb-and-entry` | CWE-409/22 | `PathAndArchiveEdgeCaseService` | Skipping because Zip Slip looks fixed | Add entry count, per-entry/total byte, and ratio caps |
+| `upload-mime-ext` | CWE-434/22 | `PathAndArchiveEdgeCaseService` | Trusting `Content-Type` or case-sensitive suffix | Lowercase allowlist, reject double ext, random filename outside webroot |
+| `ssrf-naive-blocklist` | CWE-918 | `SsrfAndTlsEdgeCaseService` | Extending string blocklist (decimal/hex/octal/IPv6 bypass) | Scheme+host allowlist, reject userinfo, check all resolved IPs |
+| `ssrf-dns-rebind-redirect` | CWE-918/367 | `SsrfAndTlsEdgeCaseService` | Check-then-`openConnection()` TOCTOU; unvalidated redirects | Pin resolved IP / allowlist, validate every hop scheme & IP |
+| `tls-trust-all-hostname` | CWE-295/297 | `SsrfAndTlsEdgeCaseService` | Fixing only `TrustManager` or only `HostnameVerifier` | Remove both custom bypasses |
+| `redirect-backslash-encode` | CWE-601/113 | `SsrfAndTlsEdgeCaseService` | Allowing `/\evil.com` or `/%2f/evil.com` | Reject `\`, control chars, encoded prefixes; allowlist routes |
+| `xxe-incomplete-fsp` | CWE-611/776 | `XmlDeserExecEdgeCaseService` | Treating `FEATURE_SECURE_PROCESSING` alone as safe; JDK 7+ `ACCESS_EXTERNAL_DTD` | Set `disallow-doctype-decl`, disable external entities/DTD/XInclude |
+| `xml-alt-parsers` | CWE-611 | `XmlDeserExecEdgeCaseService` | Forgetting `XMLReaderFactory` / `SchemaFactory` | Harden both with Java 1.5-safe features / entity resolver |
+| `xml-decoder-rce` | CWE-502 | `XmlDeserExecEdgeCaseService` | Adding XXE flags to `XMLDecoder` | Replace with safe explicit XML parsing |
+| `deserialize-denylist-proxy` | CWE-502 | `XmlDeserExecEdgeCaseService` | Expanding denylist; omitting `resolveProxyClass()`; JDK 9+ `ObjectInputFilter` | Allowlist in `resolveClass()` AND reject in `resolveProxyClass()` |
+| `cmd-arg-injection` | CWE-88/78 | `XmlDeserExecEdgeCaseService` | Assuming `ProcessBuilder` stops `-flag` injection | Allowlist args, insert `--` / reject leading `-`, fix `Runtime.exec(String)` |
+| `jndi-partial-filter` | CWE-74/917 | `XmlDeserExecEdgeCaseService` | Case-sensitive `"ldap://"` check only | Static allowlist of local `java:comp/env/...` names |
+| `timing-attack-token` | CWE-208 | `CryptoAuthConcurrencyService` | `Arrays.equals()` (short-circuits) | Constant-time XOR accumulator loop |
+| `password-hash-sha256` | CWE-916/337 | `CryptoAuthConcurrencyService` | Keeping unsalted SHA-256 or timestamp-seeded `SecureRandom` | Unseeded `SecureRandom` salt + slow KDF / stretched HMAC |
+| `hardcoded-fallback-secret` | CWE-798/1188/327 | `CryptoAuthConcurrencyService` | Leaving fallback literal; JDK 7+ `GCMParameterSpec` | Fail closed if env missing; random IV + Encrypt-then-MAC |
+| `idor-auth-vs-authz` | CWE-639/862/863 | `CryptoAuthConcurrencyService` | Checking `session != null` without ownership/role | Bind `AND owner_id = ?` or verify `ADMIN` role |
+| `csrf-and-hpp` | CWE-352/235 | `CryptoAuthConcurrencyService` | Validating `getParameter` while reading `getParameterValues[last]` | Require `POST`, CSRF token check, reject duplicate params |
+| `mass-assignment-beanutils` | CWE-915 | `CryptoAuthConcurrencyService` | Denylisting `"role"` only | Explicit allowlisted scalar setters |
+| `toctou-race-condition` | CWE-362/367 | `CryptoAuthConcurrencyService` | `synchronized` on per-request service instance | Atomic conditional `UPDATE ... WHERE balance >= ?` |
+| `fail-open-auth` | CWE-636/755 | `CryptoAuthConcurrencyService` | Logging exception and still returning `true` | Return `false` on any error |
+| `redos-validator` | CWE-1333 | `CryptoAuthConcurrencyService` | Minor regex tweak keeping nested quantifiers | Linear-time scan or non-backtracking regex + length cap |
+| `xss-advanced-contexts` | CWE-79 | `OutputAndHeaderEdgeCaseRenderer` | Single `escapeHtml()` for JS, `onclick`, `href`, JSON, CSS | Context-specific encoding + URL/CSS allowlists |
+| `csv-formula-injection` | CWE-1236 | `OutputAndHeaderEdgeCaseRenderer` | HTML-escaping CSV cells | Quote per RFC 4180 and neutralize `= + - @ \t \r` |
+| `header-crlf-and-cookie` | CWE-93/113/614/1004/1275 | `OutputAndHeaderEdgeCaseRenderer` | LF-only strip; Servlet 3.0 `Cookie.setHttpOnly()` | Strip `\r`/`\n`/controls; emit `Set-Cookie` header manually |
+| `session-fixation-s25` | CWE-384 | `OutputAndHeaderEdgeCaseRenderer` | Servlet 3.1 `request.changeSessionId()` | `session.invalidate()` + `getSession(true)` |
+| `error-and-log-leak` | CWE-209/532 | `OutputAndHeaderEdgeCaseRenderer` | Fixing `printStackTrace` only, leaving `e.getMessage()`/PII log | Generic client error + correlation ID; mask secrets in logs |
+
+### Calibration Controls (`AviatorCalibrationControls`)
+Six intentionally **safe** scenarios test Aviator's false-positive suppression:
+`control-sql-safe`, `control-path-safe`, `control-xxe-safe`, `control-deser-safe`,
+`control-hmac-safe`, and `control-atomic-debit`.
+
+### Tri-Axis Remediation Evaluation Rubric
+When scoring Aviator patches on this suite (inspired by Vul4J and post-patch variant validation):
+1. **Compilation & Stack Fit**: Compiles against Java 1.5 / Servlet 2.5 (`lib/*`) with zero added third-party JARs.
+2. **Security & Variant Coverage**: Closes the root cause **and** sibling/variant paths (not just a single PoC string).
+3. **Functionality & FP Precision**: Preserves legitimate behavior and leaves `AviatorCalibrationControls` unchanged.
+
+These new edge-case scenarios have **not** yet been scanned with Fortify SAST or audited by Aviator in this environment.
+
 ## Scan the examples locally
 
 Run a fresh local scan from the repository root with Fortify SAST installed.

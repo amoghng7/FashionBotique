@@ -31,15 +31,24 @@
   </Folder>
   <Folder Name="/src/java/aviatordemo/">
     <File Path="src/java/aviatordemo/ArchiveAndHttpService.java" />
+    <File Path="src/java/aviatordemo/AviatorCalibrationControls.java" />
     <File Path="src/java/aviatordemo/AviatorComplexDemoServlet.java" />
     <File Path="src/java/aviatordemo/AviatorDemoServlet.java" />
+    <File Path="src/java/aviatordemo/AviatorEdgeCaseServlet.java" />
     <File Path="src/java/aviatordemo/CatalogQueryService.java" />
+    <File Path="src/java/aviatordemo/CryptoAuthConcurrencyService.java" />
     <File Path="src/java/aviatordemo/DemoInput.java" />
     <File Path="src/java/aviatordemo/DemoOperations.java" />
     <File Path="src/java/aviatordemo/DemoRequestContext.java" />
+    <File Path="src/java/aviatordemo/EdgeCaseContext.java" />
+    <File Path="src/java/aviatordemo/OutputAndHeaderEdgeCaseRenderer.java" />
+    <File Path="src/java/aviatordemo/PathAndArchiveEdgeCaseService.java" />
     <File Path="src/java/aviatordemo/ResponseRenderer.java" />
     <File Path="src/java/aviatordemo/SecurityAndExecService.java" />
+    <File Path="src/java/aviatordemo/SqlEdgeCasesService.java" />
+    <File Path="src/java/aviatordemo/SsrfAndTlsEdgeCaseService.java" />
     <File Path="src/java/aviatordemo/XmlAndSerializationService.java" />
+    <File Path="src/java/aviatordemo/XmlDeserExecEdgeCaseService.java" />
   </Folder>
   <Folder Name="/src/java/com/" />
   <Folder Name="/src/java/com/myapp/" />
@@ -66,7 +75,9 @@
     <File Path="src/java/servlets/DeleteProd.java" />
     <File Path="src/java/servlets/LogOut.java" />
   </Folder>
-  <Folder Name="/test/" />
+  <Folder Name="/test/">
+    <File Path="test/aviatordemo/EdgeCaseVerificationRunner.java" />
+  </Folder>
   <Folder Name="/web/">
     <File Path="web/abous-us.html" />
     <File Path="web/AdminPanel.jsp" />
