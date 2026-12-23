@@ -10,10 +10,76 @@ initialization; no speculative reverse edits were made.
 Visual Studio caches, Fortify workspace settings, and generated build output are
 ignored and left in place.
 
+## Isolated Aviator scenarios
+
+The unmapped `aviatordemo.AviatorDemoServlet` and its two supporting classes in
+`src/java/aviatordemo/` are intentionally vulnerable. They are included as
+Visual Studio solution items and in the Java source root, but are not registered
+in `web.xml`. **Do not deploy this demo to an exposed server**; an unmapped
+servlet is not a security boundary in every container.
+
+| Scenario parameter | Intended finding | Flow |
+| --- | --- | --- |
+| `sql` | SQL injection | `productId` through `DemoInput` to JDBC in `DemoOperations` |
+| `xss` | Reflected cross-site scripting | `message` to the HTTP response |
+| `path` | Path manipulation | `catalogFile` through `DemoInput` to a file read in `DemoOperations` |
+| `redirect` | Open redirect | `destination` to a redirect |
+| `log` | Log injection | `search` through `DemoInput` to a logger in `DemoOperations` |
+| `header` | HTTP response splitting | `label` to a response header |
+| `xml` | Unsafe XML parsing / XML external entity | `xml` to the parser in `DemoOperations` |
+
+These are intended test cases, not guarantees that a particular Fortify ruleset
+will report each category. The shared input class and cross-file flows create
+opportunities to test cascading or competing changes; they do not guarantee
+that Aviator will propose a multi-file fix.
+
+With local SAST 26.2.0 and Java rules 2026.3.0.0006, a Java-source-only scan
+reported nine new findings across six of the seven scenarios. It reported the
+SQL, XSS, path, redirect, header, and XML scenarios; the XML example produced
+both XML External Entity Injection and XML Entity Expansion Injection. It did
+**not** report the log-injection scenario. The SQL, path, and XML traces crossed
+from the servlet into `DemoOperations`. These observations do not establish
+that Aviator generated or applied fixes.
+
+[OpenText demonstrates Aviator auto-remediation for Java SQL injection](https://blogs.opentext.com/from-findings-to-fixes-application-security-aviator-auto-remediation-comes-to-life-in-25-4).
+The [Aviator 26.4 guide](https://www.microfocus.com/documentation/fortify-static-code-analyzer-and-tools/2640/sast-aviator-ugd-26.4.0.pdf)
+describes Java support and applying proposed fixes. Its category-support tiers
+describe audit and automatic suppression, not guaranteed code fixes.
+
+## Scan the examples locally
+
+Run a fresh local scan from the repository root with Fortify SAST installed.
+This uses a unique temporary scan directory and does not upload source:
+
+```powershell
+$scanDir = Join-Path $env:TEMP ("FashionBotique-scan-" + [guid]::NewGuid())
+New-Item -ItemType Directory -Path $scanDir | Out-Null
+$rootOption = "-Dcom.fortify.sca.ProjectRoot=$scanDir\fortify"
+sourceanalyzer $rootOption -b fashion-demo -cp 'lib\*' 'src\java\**\*.java'
+if ($LASTEXITCODE -ne 0) { throw "Fortify translation failed: $LASTEXITCODE" }
+sourceanalyzer $rootOption -b fashion-demo -scan -f "$scanDir\fashion-demo.fpr"
+if ($LASTEXITCODE -ne 0) { throw "Fortify scan failed: $LASTEXITCODE" }
+```
+
+Open the FPR in Audit Workbench and inspect findings and traces for the three
+files under `src/java/aviatordemo/`. Compare individual finding locations with
+the table, including their cross-file traces. Check the FCS scan configuration
+also includes these source files; solution membership alone does not establish
+scan coverage.
+
+A scan finding, an Aviator recommendation, and an applicable auto-remediation
+are separate results. An existing FPR or release cannot contain these new
+findings until it is rescanned and audited. Review each proposed fix and its
+modified files, then re-scan and test after applying it. Availability depends
+on the scan, Aviator version, configuration, and entitlement.
+
 ## Use the matching FoD release and source root
 
 In the QA FoD environment, select application **INJFCS**, release
 **FashionBotique**, release ID **38995**.
+
+The available remediation payload for this release predates the demo scenarios.
+It cannot validate fixes for them without a new scan and Aviator audit.
 
 Its remediation paths begin with `FashionBotique/`, so the CLI source directory
 must be the parent directory, **`C:\workspace`**, not
@@ -29,7 +95,8 @@ Preview reports proposed changes; it does not validate that every change applies
 cleanly. Review `modifiedFiles` and ensure every path starts with
 `FashionBotique/` before applying.
 
-Preserve unrelated work and verify the project is clean:
+Review the project status and preserve unrelated work, including any untracked
+demo files, before applying changes:
 
 ```powershell
 git -C C:\workspace\FashionBotique status --short
@@ -48,18 +115,15 @@ diagnostics rather than assuming all proposed remediations applied.
 
 ## Restore and test again
 
-**Warning:** This discards subsequent tracked-file edits under `src/` and `web/`.
-Commit or otherwise preserve unrelated work first.
+Preserve all intended changes, including newly added untracked files, in a new
+snapshot before applying fixes. Test in a disposable copy or worktree based on
+that snapshot, then compare and restore only the intended demo files from it.
+Review `git status --short` and the diff before and after each trial.
 
-```powershell
-git -C C:\workspace\FashionBotique restore --source=remediation-baseline --staged --worktree -- src web
-git -C C:\workspace\FashionBotique diff remediation-baseline -- src web
-git -C C:\workspace\FashionBotique status --short
-```
-
-The source diff should be empty. This does not delete untracked files or reset
-Fortify settings. Inspect unexpected untracked files individually; do not use a
-broad cleanup command.
+**Warning:** The original `remediation-baseline` tag predates the demo files.
+Restoring `src` and `web` from it can remove the new tracked examples or discard
+unrelated edits. Do not use that tag as the reset point for these new scenarios.
+Do not use a broad cleanup command to remove untracked files.
 
 ## Verified isolated trial
 

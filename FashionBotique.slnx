@@ -29,6 +29,11 @@
     <File Path="src/java/actionBeans/PreEditProfile.java" />
     <File Path="src/java/actionBeans/SignUpAction.java" />
   </Folder>
+  <Folder Name="/src/java/aviatordemo/">
+    <File Path="src/java/aviatordemo/AviatorDemoServlet.java" />
+    <File Path="src/java/aviatordemo/DemoInput.java" />
+    <File Path="src/java/aviatordemo/DemoOperations.java" />
+  </Folder>
   <Folder Name="/src/java/com/" />
   <Folder Name="/src/java/com/myapp/" />
   <Folder Name="/src/java/com/myapp/struts/">
