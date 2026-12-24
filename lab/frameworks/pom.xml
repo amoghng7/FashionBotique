@@ -15,5 +15,6 @@
         <module>injection</module>
         <module>web</module>
         <module>auth</module>
+        <module>parsers</module>
     </modules>
 </project>

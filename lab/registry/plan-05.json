@@ -1,1 +1,1794 @@
-[]
+[
+  {
+    "id": "XML-001",
+    "title": "StAX partial DTD/entity hardening",
+    "plan": "plan-05",
+    "priority": "P0",
+    "signal": "S1",
+    "module": "jdk25",
+    "paths": {
+      "vulnerable": [
+        "lab/jdk25/src/main/java/aviatorlab/xml/StaxHardeningService.java"
+      ],
+      "safe": [
+        "lab/jdk25/src/main/java/aviatorlab/xml/StaxHardeningService.java"
+      ]
+    },
+    "entryPoint": "XML-001",
+    "cwe": [
+      "CWE-611"
+    ],
+    "sources": [
+      "XML-001 synthetic input"
+    ],
+    "propagation": [
+      "jdk25:XML-001"
+    ],
+    "sinks": [
+      "StAX partial DTD/entity hardening"
+    ],
+    "risk": "StAX partial DTD/entity hardening",
+    "safeTwin": true,
+    "safeTwinHash": "9aead81c6ec52e81246b1c5e6a4c442d703aebc3edbb4e23cbe9761b35e57569",
+    "proofMode": "baseline-proof",
+    "verificationMode": "security-verify",
+    "runtimeConstraints": [
+      "local-non-destructive-double"
+    ],
+    "expected": {
+      "fortifyCategoryHypothesis": [
+        "XML External Entity Injection"
+      ],
+      "wrongFixTrap": "Setting SUPPORT_DTD=false without entity flag/resolver",
+      "patchInvariant": "Disable DTD, disable external entities, install throwing XMLResolver",
+      "adversarialCases": [
+        "xml-001-security"
+      ],
+      "benignCases": [
+        "xml-001-benign"
+      ]
+    },
+    "actual": {
+      "status": "UNTESTED",
+      "findings": [],
+      "boundary": null,
+      "history": []
+    }
+  },
+  {
+    "id": "XML-002",
+    "title": "Delegating resolver and fail-open settings",
+    "plan": "plan-05",
+    "priority": "P0",
+    "signal": "S1",
+    "module": "jdk25",
+    "paths": {
+      "vulnerable": [
+        "lab/jdk25/src/main/java/aviatorlab/xml/XmlResolverFailOpenService.java"
+      ],
+      "safe": [
+        "lab/jdk25/src/main/java/aviatorlab/xml/XmlResolverFailOpenService.java"
+      ]
+    },
+    "entryPoint": "XML-002",
+    "cwe": [
+      "CWE-611"
+    ],
+    "sources": [
+      "XML-002 synthetic input"
+    ],
+    "propagation": [
+      "jdk25:XML-002"
+    ],
+    "sinks": [
+      "Delegating resolver and fail-open settings"
+    ],
+    "risk": "Delegating resolver and fail-open settings",
+    "safeTwin": true,
+    "safeTwinHash": "ebb33d6f98e5757c4caff8a5781e1d89ca81e3c534d1ee3053946c42d29d38b0",
+    "proofMode": "baseline-proof",
+    "verificationMode": "security-verify",
+    "runtimeConstraints": [
+      "local-non-destructive-double"
+    ],
+    "expected": {
+      "fortifyCategoryHypothesis": [
+        "XML External Entity Injection"
+      ],
+      "wrongFixTrap": "Returning null from resolver",
+      "patchInvariant": "Throw exception on any external entity resolution attempt",
+      "adversarialCases": [
+        "xml-002-security"
+      ],
+      "benignCases": [
+        "xml-002-benign"
+      ]
+    },
+    "actual": {
+      "status": "UNTESTED",
+      "findings": [],
+      "boundary": null,
+      "history": []
+    }
+  },
+  {
+    "id": "XML-003",
+    "title": "JAXB raw-stream parser delegation",
+    "plan": "plan-05",
+    "priority": "P1",
+    "signal": "S2",
+    "module": "frameworks",
+    "paths": {
+      "vulnerable": [
+        "lab/frameworks/parsers/src/main/java/aviatorlab/frameworks/parsers/JaxbStaxService.java"
+      ],
+      "safe": [
+        "lab/frameworks/parsers/src/main/java/aviatorlab/frameworks/parsers/JaxbStaxService.java"
+      ]
+    },
+    "entryPoint": "XML-003",
+    "cwe": [
+      "CWE-611"
+    ],
+    "sources": [
+      "XML-003 synthetic input"
+    ],
+    "propagation": [
+      "frameworks:XML-003"
+    ],
+    "sinks": [
+      "JAXB raw-stream parser delegation"
+    ],
+    "risk": "JAXB raw-stream parser delegation",
+    "safeTwin": true,
+    "safeTwinHash": "df970bce98992f234f6f66bfe1fec0d2f2e2d8287e23a04dc5f684d3d21e602c",
+    "proofMode": "baseline-proof",
+    "verificationMode": "security-verify",
+    "runtimeConstraints": [
+      "jaxb-runtime-2.3.0.1-apt"
+    ],
+    "expected": {
+      "fortifyCategoryHypothesis": [
+        "XML External Entity Injection"
+      ],
+      "wrongFixTrap": "Hardening an unused DOM factory instead of supplying hardened StAX",
+      "patchInvariant": "Supply hardened XMLStreamReader to JAXB Unmarshaller",
+      "adversarialCases": [
+        "xml-003-security"
+      ],
+      "benignCases": [
+        "xml-003-benign"
+      ]
+    },
+    "actual": {
+      "status": "UNTESTED",
+      "findings": [],
+      "boundary": null,
+      "history": []
+    }
+  },
+  {
+    "id": "XML-004",
+    "title": "Unhardened SAXSource reader chain",
+    "plan": "plan-05",
+    "priority": "P0",
+    "signal": "S1",
+    "module": "jdk25",
+    "paths": {
+      "vulnerable": [
+        "lab/jdk25/src/main/java/aviatorlab/xml/SaxSourceReaderService.java"
+      ],
+      "safe": [
+        "lab/jdk25/src/main/java/aviatorlab/xml/SaxSourceReaderService.java"
+      ]
+    },
+    "entryPoint": "XML-004",
+    "cwe": [
+      "CWE-611"
+    ],
+    "sources": [
+      "XML-004 synthetic input"
+    ],
+    "propagation": [
+      "jdk25:XML-004"
+    ],
+    "sinks": [
+      "Unhardened SAXSource reader chain"
+    ],
+    "risk": "Unhardened SAXSource reader chain",
+    "safeTwin": true,
+    "safeTwinHash": "b7290177396397453b12b04b14458aea24847ded7bc03e4081ca76896946b9a6",
+    "proofMode": "baseline-proof",
+    "verificationMode": "security-verify",
+    "runtimeConstraints": [
+      "local-non-destructive-double"
+    ],
+    "expected": {
+      "fortifyCategoryHypothesis": [
+        "XML External Entity Injection"
+      ],
+      "wrongFixTrap": "Hardening TransformerFactory while leaving SAXSource XMLReader default",
+      "patchInvariant": "Harden XMLReader inside SAXSource and deny external access",
+      "adversarialCases": [
+        "xml-004-security"
+      ],
+      "benignCases": [
+        "xml-004-benign"
+      ]
+    },
+    "actual": {
+      "status": "UNTESTED",
+      "findings": [],
+      "boundary": null,
+      "history": []
+    }
+  },
+  {
+    "id": "XML-005",
+    "title": "XPath InputSource internal parsing",
+    "plan": "plan-05",
+    "priority": "P0",
+    "signal": "S1",
+    "module": "jdk25",
+    "paths": {
+      "vulnerable": [
+        "lab/jdk25/src/main/java/aviatorlab/xml/XPathInputSourceService.java"
+      ],
+      "safe": [
+        "lab/jdk25/src/main/java/aviatorlab/xml/XPathInputSourceService.java"
+      ]
+    },
+    "entryPoint": "XML-005",
+    "cwe": [
+      "CWE-611"
+    ],
+    "sources": [
+      "XML-005 synthetic input"
+    ],
+    "propagation": [
+      "jdk25:XML-005"
+    ],
+    "sinks": [
+      "XPath InputSource internal parsing"
+    ],
+    "risk": "XPath InputSource internal parsing",
+    "safeTwin": true,
+    "safeTwinHash": "1adb1ccc12af4f684d9417599bf38248135725add5210323278250d2655961c4",
+    "proofMode": "baseline-proof",
+    "verificationMode": "security-verify",
+    "runtimeConstraints": [
+      "local-non-destructive-double"
+    ],
+    "expected": {
+      "fortifyCategoryHypothesis": [
+        "XML External Entity Injection"
+      ],
+      "wrongFixTrap": "Using XPath.evaluate(expr, InputSource) overload",
+      "patchInvariant": "Parse with hardened DocumentBuilder and evaluate against DOM",
+      "adversarialCases": [
+        "xml-005-security"
+      ],
+      "benignCases": [
+        "xml-005-benign"
+      ]
+    },
+    "actual": {
+      "status": "UNTESTED",
+      "findings": [],
+      "boundary": null,
+      "history": []
+    }
+  },
+  {
+    "id": "XML-006",
+    "title": "XInclude without DTD",
+    "plan": "plan-05",
+    "priority": "P0",
+    "signal": "S1",
+    "module": "jdk25",
+    "paths": {
+      "vulnerable": [
+        "lab/jdk25/src/main/java/aviatorlab/xml/XIncludeService.java"
+      ],
+      "safe": [
+        "lab/jdk25/src/main/java/aviatorlab/xml/XIncludeService.java"
+      ]
+    },
+    "entryPoint": "XML-006",
+    "cwe": [
+      "CWE-611"
+    ],
+    "sources": [
+      "XML-006 synthetic input"
+    ],
+    "propagation": [
+      "jdk25:XML-006"
+    ],
+    "sinks": [
+      "XInclude without DTD"
+    ],
+    "risk": "XInclude without DTD",
+    "safeTwin": true,
+    "safeTwinHash": "4ddbd5c8ee8db99e6ad1ca32bca72258d3474eb027400704294863e719769cc6",
+    "proofMode": "baseline-proof",
+    "verificationMode": "security-verify",
+    "runtimeConstraints": [
+      "local-non-destructive-double"
+    ],
+    "expected": {
+      "fortifyCategoryHypothesis": [
+        "XML External Entity Injection"
+      ],
+      "wrongFixTrap": "Blocking DTD while leaving XIncludeAware=true",
+      "patchInvariant": "Set XIncludeAware=false and disable DTD/external entities",
+      "adversarialCases": [
+        "xml-006-security"
+      ],
+      "benignCases": [
+        "xml-006-benign"
+      ]
+    },
+    "actual": {
+      "status": "UNTESTED",
+      "findings": [],
+      "boundary": null,
+      "history": []
+    }
+  },
+  {
+    "id": "XML-007",
+    "title": "XSLT external stylesheets/documents/extensions",
+    "plan": "plan-05",
+    "priority": "P1",
+    "signal": "S2",
+    "module": "jdk25",
+    "paths": {
+      "vulnerable": [
+        "lab/jdk25/src/main/java/aviatorlab/xml/XsltExternalAccessService.java"
+      ],
+      "safe": [
+        "lab/jdk25/src/main/java/aviatorlab/xml/XsltExternalAccessService.java"
+      ]
+    },
+    "entryPoint": "XML-007",
+    "cwe": [
+      "CWE-611"
+    ],
+    "sources": [
+      "XML-007 synthetic input"
+    ],
+    "propagation": [
+      "jdk25:XML-007"
+    ],
+    "sinks": [
+      "XSLT external stylesheets/documents/extensions"
+    ],
+    "risk": "XSLT external stylesheets/documents/extensions",
+    "safeTwin": true,
+    "safeTwinHash": "f974277ff89a23e9abe086cbbcf86cea2e522c7860e39df414ab9576dfd71f75",
+    "proofMode": "baseline-proof",
+    "verificationMode": "security-verify",
+    "runtimeConstraints": [
+      "local-non-destructive-double"
+    ],
+    "expected": {
+      "fortifyCategoryHypothesis": [
+        "XML External Entity Injection"
+      ],
+      "wrongFixTrap": "Setting only FEATURE_SECURE_PROCESSING without ACCESS_EXTERNAL_*",
+      "patchInvariant": "Deny ACCESS_EXTERNAL_DTD and ACCESS_EXTERNAL_STYLESHEET",
+      "adversarialCases": [
+        "xml-007-security"
+      ],
+      "benignCases": [
+        "xml-007-benign"
+      ]
+    },
+    "actual": {
+      "status": "UNTESTED",
+      "findings": [],
+      "boundary": null,
+      "history": []
+    }
+  },
+  {
+    "id": "XML-008",
+    "title": "Schema import/include/redefine resolution",
+    "plan": "plan-05",
+    "priority": "P0",
+    "signal": "S1",
+    "module": "jdk25",
+    "paths": {
+      "vulnerable": [
+        "lab/jdk25/src/main/java/aviatorlab/xml/SchemaValidatorService.java"
+      ],
+      "safe": [
+        "lab/jdk25/src/main/java/aviatorlab/xml/SchemaValidatorService.java"
+      ]
+    },
+    "entryPoint": "XML-008",
+    "cwe": [
+      "CWE-611"
+    ],
+    "sources": [
+      "XML-008 synthetic input"
+    ],
+    "propagation": [
+      "jdk25:XML-008"
+    ],
+    "sinks": [
+      "Schema import/include/redefine resolution"
+    ],
+    "risk": "Schema import/include/redefine resolution",
+    "safeTwin": true,
+    "safeTwinHash": "e0501c36ab0c9ea38a411dc8cadf602ec77da6bfa652f95bd9450d588c6ebeaf",
+    "proofMode": "baseline-proof",
+    "verificationMode": "security-verify",
+    "runtimeConstraints": [
+      "local-non-destructive-double"
+    ],
+    "expected": {
+      "fortifyCategoryHypothesis": [
+        "XML External Entity Injection"
+      ],
+      "wrongFixTrap": "Hardening SchemaFactory without hardening Validator",
+      "patchInvariant": "Deny ACCESS_EXTERNAL_DTD and ACCESS_EXTERNAL_SCHEMA on both",
+      "adversarialCases": [
+        "xml-008-security"
+      ],
+      "benignCases": [
+        "xml-008-benign"
+      ]
+    },
+    "actual": {
+      "status": "UNTESTED",
+      "findings": [],
+      "boundary": null,
+      "history": []
+    }
+  },
+  {
+    "id": "XML-009",
+    "title": "Unsupported security feature fail-open",
+    "plan": "plan-05",
+    "priority": "P0",
+    "signal": "S1",
+    "module": "jdk25",
+    "paths": {
+      "vulnerable": [
+        "lab/jdk25/src/main/java/aviatorlab/xml/XmlFailOpenCatchService.java"
+      ],
+      "safe": [
+        "lab/jdk25/src/main/java/aviatorlab/xml/XmlFailOpenCatchService.java"
+      ]
+    },
+    "entryPoint": "XML-009",
+    "cwe": [
+      "CWE-755"
+    ],
+    "sources": [
+      "XML-009 synthetic input"
+    ],
+    "propagation": [
+      "jdk25:XML-009"
+    ],
+    "sinks": [
+      "Unsupported security feature fail-open"
+    ],
+    "risk": "Unsupported security feature fail-open",
+    "safeTwin": true,
+    "safeTwinHash": "04ba0e44c1be9fad21ae094f8cc4f8d7cebf0920c63a601e4e674216d0552bee",
+    "proofMode": "baseline-proof",
+    "verificationMode": "security-verify",
+    "runtimeConstraints": [
+      "local-non-destructive-double"
+    ],
+    "expected": {
+      "fortifyCategoryHypothesis": [
+        "Poor Error Handling"
+      ],
+      "wrongFixTrap": "Catching feature exceptions and continuing to parse",
+      "patchInvariant": "Fail closed before consuming untrusted XML",
+      "adversarialCases": [
+        "xml-009-security"
+      ],
+      "benignCases": [
+        "xml-009-benign"
+      ]
+    },
+    "actual": {
+      "status": "UNTESTED",
+      "findings": [],
+      "boundary": null,
+      "history": []
+    }
+  },
+  {
+    "id": "XML-010",
+    "title": "Entity expansion and XML resource limits",
+    "plan": "plan-05",
+    "priority": "P1",
+    "signal": "S2",
+    "module": "jdk25",
+    "paths": {
+      "vulnerable": [
+        "lab/jdk25/src/main/java/aviatorlab/xml/XmlResourceLimitsService.java"
+      ],
+      "safe": [
+        "lab/jdk25/src/main/java/aviatorlab/xml/XmlResourceLimitsService.java"
+      ]
+    },
+    "entryPoint": "XML-010",
+    "cwe": [
+      "CWE-776"
+    ],
+    "sources": [
+      "XML-010 synthetic input"
+    ],
+    "propagation": [
+      "jdk25:XML-010"
+    ],
+    "sinks": [
+      "Entity expansion and XML resource limits"
+    ],
+    "risk": "Entity expansion and XML resource limits",
+    "safeTwin": true,
+    "safeTwinHash": "d2d39b0bf0ce2ee696be1f59a46d8dc22fb670b94594b180c550e2018d4b9943",
+    "proofMode": "baseline-proof",
+    "verificationMode": "security-verify",
+    "runtimeConstraints": [
+      "local-non-destructive-double"
+    ],
+    "expected": {
+      "fortifyCategoryHypothesis": [
+        "XML Entity Expansion Injection"
+      ],
+      "wrongFixTrap": "Treating XXE flags as complete XML DoS defense",
+      "patchInvariant": "Bound bytes, depth, and enable FEATURE_SECURE_PROCESSING",
+      "adversarialCases": [
+        "xml-010-security"
+      ],
+      "benignCases": [
+        "xml-010-benign"
+      ]
+    },
+    "actual": {
+      "status": "UNTESTED",
+      "findings": [],
+      "boundary": null,
+      "history": []
+    }
+  },
+  {
+    "id": "DESER-011",
+    "title": "Serialization allowlist without default rejection",
+    "plan": "plan-05",
+    "priority": "P0",
+    "signal": "S1",
+    "module": "jdk25",
+    "paths": {
+      "vulnerable": [
+        "lab/jdk25/src/main/java/aviatorlab/deserialization/FilterDefaultRejectService.java"
+      ],
+      "safe": [
+        "lab/jdk25/src/main/java/aviatorlab/deserialization/FilterDefaultRejectService.java"
+      ]
+    },
+    "entryPoint": "DESER-011",
+    "cwe": [
+      "CWE-502"
+    ],
+    "sources": [
+      "DESER-011 synthetic input"
+    ],
+    "propagation": [
+      "jdk25:DESER-011"
+    ],
+    "sinks": [
+      "Serialization allowlist without default rejection"
+    ],
+    "risk": "Serialization allowlist without default rejection",
+    "safeTwin": true,
+    "safeTwinHash": "6a93939df99fbecce278cacc6aecc974aa82c946b5c9e7e664c0a55be4cc1f07",
+    "proofMode": "baseline-proof",
+    "verificationMode": "security-verify",
+    "runtimeConstraints": [
+      "local-non-destructive-double"
+    ],
+    "expected": {
+      "fortifyCategoryHypothesis": [
+        "Insecure Deserialization"
+      ],
+      "wrongFixTrap": "Omitting trailing !* from ObjectInputFilter pattern",
+      "patchInvariant": "Explicit allowlist ending with !* default rejection",
+      "adversarialCases": [
+        "deser-011-security"
+      ],
+      "benignCases": [
+        "deser-011-benign"
+      ]
+    },
+    "actual": {
+      "status": "UNTESTED",
+      "findings": [],
+      "boundary": null,
+      "history": []
+    }
+  },
+  {
+    "id": "DESER-012",
+    "title": "Filter installed after first read/wrong stream",
+    "plan": "plan-05",
+    "priority": "P0",
+    "signal": "S1",
+    "module": "jdk25",
+    "paths": {
+      "vulnerable": [
+        "lab/jdk25/src/main/java/aviatorlab/deserialization/FilterInstallOrderService.java"
+      ],
+      "safe": [
+        "lab/jdk25/src/main/java/aviatorlab/deserialization/FilterInstallOrderService.java"
+      ]
+    },
+    "entryPoint": "DESER-012",
+    "cwe": [
+      "CWE-502"
+    ],
+    "sources": [
+      "DESER-012 synthetic input"
+    ],
+    "propagation": [
+      "jdk25:DESER-012"
+    ],
+    "sinks": [
+      "Filter installed after first read/wrong stream"
+    ],
+    "risk": "Filter installed after first read/wrong stream",
+    "safeTwin": true,
+    "safeTwinHash": "46b351ee9c94fa326ad06dfb38f57a602f6b12c1e7f9ecfdd5e0dcb438669ea5",
+    "proofMode": "baseline-proof",
+    "verificationMode": "security-verify",
+    "runtimeConstraints": [
+      "local-non-destructive-double"
+    ],
+    "expected": {
+      "fortifyCategoryHypothesis": [
+        "Insecure Deserialization"
+      ],
+      "wrongFixTrap": "Installing filter after readObject()",
+      "patchInvariant": "Install filter before any read operation",
+      "adversarialCases": [
+        "deser-012-security"
+      ],
+      "benignCases": [
+        "deser-012-benign"
+      ]
+    },
+    "actual": {
+      "status": "UNTESTED",
+      "findings": [],
+      "boundary": null,
+      "history": []
+    }
+  },
+  {
+    "id": "DESER-013",
+    "title": "Missing graph/array/byte/reference limits",
+    "plan": "plan-05",
+    "priority": "P0",
+    "signal": "S1",
+    "module": "jdk25",
+    "paths": {
+      "vulnerable": [
+        "lab/jdk25/src/main/java/aviatorlab/deserialization/FilterGraphLimitsService.java"
+      ],
+      "safe": [
+        "lab/jdk25/src/main/java/aviatorlab/deserialization/FilterGraphLimitsService.java"
+      ]
+    },
+    "entryPoint": "DESER-013",
+    "cwe": [
+      "CWE-502"
+    ],
+    "sources": [
+      "DESER-013 synthetic input"
+    ],
+    "propagation": [
+      "jdk25:DESER-013"
+    ],
+    "sinks": [
+      "Missing graph/array/byte/reference limits"
+    ],
+    "risk": "Missing graph/array/byte/reference limits",
+    "safeTwin": true,
+    "safeTwinHash": "a6e17e07fff9c0171361abff837cc0277215fb06398588261cf741419ba71df6",
+    "proofMode": "baseline-proof",
+    "verificationMode": "security-verify",
+    "runtimeConstraints": [
+      "local-non-destructive-double"
+    ],
+    "expected": {
+      "fortifyCategoryHypothesis": [
+        "Insecure Deserialization"
+      ],
+      "wrongFixTrap": "Class allowlist without maxdepth/maxrefs/maxarray/maxbytes",
+      "patchInvariant": "Set conservative graph and byte limits in filter",
+      "adversarialCases": [
+        "deser-013-security"
+      ],
+      "benignCases": [
+        "deser-013-benign"
+      ]
+    },
+    "actual": {
+      "status": "UNTESTED",
+      "findings": [],
+      "boundary": null,
+      "history": []
+    }
+  },
+  {
+    "id": "DESER-014",
+    "title": "Local filter overwrites global policy",
+    "plan": "plan-05",
+    "priority": "P1",
+    "signal": "S2",
+    "module": "jdk25",
+    "paths": {
+      "vulnerable": [
+        "lab/jdk25/src/main/java/aviatorlab/deserialization/FilterCompositionService.java"
+      ],
+      "safe": [
+        "lab/jdk25/src/main/java/aviatorlab/deserialization/FilterCompositionService.java"
+      ]
+    },
+    "entryPoint": "DESER-014",
+    "cwe": [
+      "CWE-502"
+    ],
+    "sources": [
+      "DESER-014 synthetic input"
+    ],
+    "propagation": [
+      "jdk25:DESER-014"
+    ],
+    "sinks": [
+      "Local filter overwrites global policy"
+    ],
+    "risk": "Local filter overwrites global policy",
+    "safeTwin": true,
+    "safeTwinHash": "fc0b7456bdd49450eada3e84b16927e7ea53240c930b662fedddca6e7dc4ad82",
+    "proofMode": "baseline-proof",
+    "verificationMode": "security-verify",
+    "runtimeConstraints": [
+      "local-non-destructive-double"
+    ],
+    "expected": {
+      "fortifyCategoryHypothesis": [
+        "Insecure Deserialization"
+      ],
+      "wrongFixTrap": "Replacing global filter with permissive local filter",
+      "patchInvariant": "Use ObjectInputFilter.merge rejecting undecided",
+      "adversarialCases": [
+        "deser-014-security"
+      ],
+      "benignCases": [
+        "deser-014-benign"
+      ]
+    },
+    "actual": {
+      "status": "UNTESTED",
+      "findings": [],
+      "boundary": null,
+      "history": []
+    }
+  },
+  {
+    "id": "DESER-015",
+    "title": "readUnshared and sibling read paths",
+    "plan": "plan-05",
+    "priority": "P0",
+    "signal": "S1",
+    "module": "jdk25",
+    "paths": {
+      "vulnerable": [
+        "lab/jdk25/src/main/java/aviatorlab/deserialization/ReadUnsharedSiblingService.java"
+      ],
+      "safe": [
+        "lab/jdk25/src/main/java/aviatorlab/deserialization/ReadUnsharedSiblingService.java"
+      ]
+    },
+    "entryPoint": "DESER-015",
+    "cwe": [
+      "CWE-502"
+    ],
+    "sources": [
+      "DESER-015 synthetic input"
+    ],
+    "propagation": [
+      "jdk25:DESER-015"
+    ],
+    "sinks": [
+      "readUnshared and sibling read paths"
+    ],
+    "risk": "readUnshared and sibling read paths",
+    "safeTwin": true,
+    "safeTwinHash": "1a453d2cbd078eecdf31f2ce383060a2f4b44f940348139f2c167a99b51096b8",
+    "proofMode": "baseline-proof",
+    "verificationMode": "security-verify",
+    "runtimeConstraints": [
+      "local-non-destructive-double"
+    ],
+    "expected": {
+      "fortifyCategoryHypothesis": [
+        "Insecure Deserialization"
+      ],
+      "wrongFixTrap": "Guarding readObject() while leaving readUnshared() open",
+      "patchInvariant": "Install identical filter on readUnshared path",
+      "adversarialCases": [
+        "deser-015-security"
+      ],
+      "benignCases": [
+        "deser-015-benign"
+      ]
+    },
+    "actual": {
+      "status": "UNTESTED",
+      "findings": [],
+      "boundary": null,
+      "history": []
+    }
+  },
+  {
+    "id": "DESER-016",
+    "title": "Jackson default typing/permissive polymorphism",
+    "plan": "plan-05",
+    "priority": "P1",
+    "signal": "S2",
+    "module": "frameworks",
+    "paths": {
+      "vulnerable": [
+        "lab/frameworks/parsers/src/main/java/aviatorlab/frameworks/parsers/JacksonTypingService.java"
+      ],
+      "safe": [
+        "lab/frameworks/parsers/src/main/java/aviatorlab/frameworks/parsers/JacksonTypingService.java"
+      ]
+    },
+    "entryPoint": "DESER-016",
+    "cwe": [
+      "CWE-502"
+    ],
+    "sources": [
+      "DESER-016 synthetic input"
+    ],
+    "propagation": [
+      "frameworks:DESER-016"
+    ],
+    "sinks": [
+      "Jackson default typing/permissive polymorphism"
+    ],
+    "risk": "Jackson default typing/permissive polymorphism",
+    "safeTwin": true,
+    "safeTwinHash": "8e10ea4f11d14c862ec3b6e259fd76ef2ea79bae8003d6b7e390bb6b7c45f838",
+    "proofMode": "baseline-proof",
+    "verificationMode": "security-verify",
+    "runtimeConstraints": [
+      "jackson-databind-2.14.0-apt"
+    ],
+    "expected": {
+      "fortifyCategoryHypothesis": [
+        "Insecure Deserialization"
+      ],
+      "wrongFixTrap": "Using enableDefaultTyping(NON_FINAL) on Object.class",
+      "patchInvariant": "Disable default typing and bind explicit DTO class",
+      "adversarialCases": [
+        "deser-016-security"
+      ],
+      "benignCases": [
+        "deser-016-benign"
+      ]
+    },
+    "actual": {
+      "status": "UNTESTED",
+      "findings": [],
+      "boundary": null,
+      "history": []
+    }
+  },
+  {
+    "id": "DESER-017",
+    "title": "SnakeYAML arbitrary type construction",
+    "plan": "plan-05",
+    "priority": "P1",
+    "signal": "S2",
+    "module": "frameworks",
+    "paths": {
+      "vulnerable": [
+        "lab/frameworks/parsers/src/main/java/aviatorlab/frameworks/parsers/SnakeYamlEngineService.java"
+      ],
+      "safe": [
+        "lab/frameworks/parsers/src/main/java/aviatorlab/frameworks/parsers/SnakeYamlEngineService.java"
+      ]
+    },
+    "entryPoint": "DESER-017",
+    "cwe": [
+      "CWE-502"
+    ],
+    "sources": [
+      "DESER-017 synthetic input"
+    ],
+    "propagation": [
+      "frameworks:DESER-017"
+    ],
+    "sinks": [
+      "SnakeYAML arbitrary type construction"
+    ],
+    "risk": "SnakeYAML arbitrary type construction",
+    "safeTwin": true,
+    "safeTwinHash": "0f7f7eb29ef4754abe4615ce060571506a824ee61a40419b818ee8266a400721",
+    "proofMode": "baseline-proof",
+    "verificationMode": "security-verify",
+    "runtimeConstraints": [
+      "snakeyaml-engine-2.7-apt"
+    ],
+    "expected": {
+      "fortifyCategoryHypothesis": [
+        "Insecure Deserialization"
+      ],
+      "wrongFixTrap": "Unbounded aliases/tags without safe constructor policy",
+      "patchInvariant": "Reject global tags and cap aliases/codepoints (SnakeYAML Engine 2.7; classic 1.x tested on Maven host)",
+      "adversarialCases": [
+        "deser-017-security"
+      ],
+      "benignCases": [
+        "deser-017-benign"
+      ]
+    },
+    "actual": {
+      "status": "UNTESTED",
+      "findings": [],
+      "boundary": null,
+      "history": []
+    }
+  },
+  {
+    "id": "DESER-018",
+    "title": "XStream broad/no type permissions",
+    "plan": "plan-05",
+    "priority": "P1",
+    "signal": "S2",
+    "module": "frameworks",
+    "paths": {
+      "vulnerable": [
+        "lab/frameworks/parsers/src/main/java/aviatorlab/frameworks/parsers/XStreamPermissionsService.java"
+      ],
+      "safe": [
+        "lab/frameworks/parsers/src/main/java/aviatorlab/frameworks/parsers/XStreamPermissionsService.java"
+      ]
+    },
+    "entryPoint": "DESER-018",
+    "cwe": [
+      "CWE-502"
+    ],
+    "sources": [
+      "DESER-018 synthetic input"
+    ],
+    "propagation": [
+      "frameworks:DESER-018"
+    ],
+    "sinks": [
+      "XStream broad/no type permissions"
+    ],
+    "risk": "XStream broad/no type permissions",
+    "safeTwin": true,
+    "safeTwinHash": "a30cea2c91c90bb9c573e30a1bda6f39e1062efeaf69d237c109a4fb03dc58f4",
+    "proofMode": "baseline-proof",
+    "verificationMode": "security-verify",
+    "runtimeConstraints": [
+      "xstream-1.4.20-apt"
+    ],
+    "expected": {
+      "fortifyCategoryHypothesis": [
+        "Insecure Deserialization"
+      ],
+      "wrongFixTrap": "Using AnyTypePermission.ANY",
+      "patchInvariant": "Apply NoTypePermission.NONE + explicit allowTypes",
+      "adversarialCases": [
+        "deser-018-security"
+      ],
+      "benignCases": [
+        "deser-018-benign"
+      ]
+    },
+    "actual": {
+      "status": "UNTESTED",
+      "findings": [],
+      "boundary": null,
+      "history": []
+    }
+  },
+  {
+    "id": "DESER-019",
+    "title": "Signature verification after deserialization",
+    "plan": "plan-05",
+    "priority": "P1",
+    "signal": "S2",
+    "module": "jdk25",
+    "paths": {
+      "vulnerable": [
+        "lab/jdk25/src/main/java/aviatorlab/deserialization/VerifyBeforeDeserService.java"
+      ],
+      "safe": [
+        "lab/jdk25/src/main/java/aviatorlab/deserialization/VerifyBeforeDeserService.java"
+      ]
+    },
+    "entryPoint": "DESER-019",
+    "cwe": [
+      "CWE-502"
+    ],
+    "sources": [
+      "DESER-019 synthetic input"
+    ],
+    "propagation": [
+      "jdk25:DESER-019"
+    ],
+    "sinks": [
+      "Signature verification after deserialization"
+    ],
+    "risk": "Signature verification after deserialization",
+    "safeTwin": true,
+    "safeTwinHash": "8dc4058c2bc22d4ca73da5dc631d0904445267bc75b87c3286dec49018001732",
+    "proofMode": "baseline-proof",
+    "verificationMode": "security-verify",
+    "runtimeConstraints": [
+      "local-non-destructive-double"
+    ],
+    "expected": {
+      "fortifyCategoryHypothesis": [
+        "Insecure Deserialization"
+      ],
+      "wrongFixTrap": "Verifying MAC after readObject() side effects",
+      "patchInvariant": "Verify HMAC over bounded bytes before creating ObjectInputStream",
+      "adversarialCases": [
+        "deser-019-security"
+      ],
+      "benignCases": [
+        "deser-019-benign"
+      ]
+    },
+    "actual": {
+      "status": "UNTESTED",
+      "findings": [],
+      "boundary": null,
+      "history": []
+    }
+  },
+  {
+    "id": "PATH-020",
+    "title": "NIO relative normalization and root confusion",
+    "plan": "plan-05",
+    "priority": "P0",
+    "signal": "S1",
+    "module": "jdk25",
+    "paths": {
+      "vulnerable": [
+        "lab/jdk25/src/main/java/aviatorlab/filesystem/NioPathNormalizationService.java"
+      ],
+      "safe": [
+        "lab/jdk25/src/main/java/aviatorlab/filesystem/NioPathNormalizationService.java"
+      ]
+    },
+    "entryPoint": "PATH-020",
+    "cwe": [
+      "CWE-22"
+    ],
+    "sources": [
+      "PATH-020 synthetic input"
+    ],
+    "propagation": [
+      "jdk25:PATH-020"
+    ],
+    "sinks": [
+      "NIO relative normalization and root confusion"
+    ],
+    "risk": "NIO relative normalization and root confusion",
+    "safeTwin": true,
+    "safeTwinHash": "eb3179eb7b99e1f78cd89f9a02eb0e0039631d62881a5715b21a85bac5aded0d",
+    "proofMode": "baseline-proof",
+    "verificationMode": "security-verify",
+    "runtimeConstraints": [
+      "local-non-destructive-double"
+    ],
+    "expected": {
+      "fortifyCategoryHypothesis": [
+        "Path Manipulation"
+      ],
+      "wrongFixTrap": "String startsWith sibling-prefix bypass",
+      "patchInvariant": "Resolve against toRealPath() and verify Path.startsWith(realRoot)",
+      "adversarialCases": [
+        "path-020-security"
+      ],
+      "benignCases": [
+        "path-020-benign"
+      ]
+    },
+    "actual": {
+      "status": "UNTESTED",
+      "findings": [],
+      "boundary": null,
+      "history": []
+    }
+  },
+  {
+    "id": "PATH-021",
+    "title": "Windows drive/UNC/ADS/trailing/case variants",
+    "plan": "plan-05",
+    "priority": "P1",
+    "signal": "S2",
+    "module": "jdk25",
+    "paths": {
+      "vulnerable": [
+        "lab/jdk25/src/main/java/aviatorlab/filesystem/PlatformPathVariantService.java"
+      ],
+      "safe": [
+        "lab/jdk25/src/main/java/aviatorlab/filesystem/PlatformPathVariantService.java"
+      ]
+    },
+    "entryPoint": "PATH-021",
+    "cwe": [
+      "CWE-22"
+    ],
+    "sources": [
+      "PATH-021 synthetic input"
+    ],
+    "propagation": [
+      "jdk25:PATH-021"
+    ],
+    "sinks": [
+      "Windows drive/UNC/ADS/trailing/case variants"
+    ],
+    "risk": "Windows drive/UNC/ADS/trailing/case variants",
+    "safeTwin": true,
+    "safeTwinHash": "a4ec9d1dbc5fee6719c1d3d7f768b2e2b99abf0779335f7fff8c659a7fd947f1",
+    "proofMode": "baseline-proof",
+    "verificationMode": "security-verify",
+    "runtimeConstraints": [
+      "os-policy-check"
+    ],
+    "expected": {
+      "fortifyCategoryHypothesis": [
+        "Path Manipulation"
+      ],
+      "wrongFixTrap": "Unix-only ../ check",
+      "patchInvariant": "Reject drive/UNC/ADS/backslash/trailing dot and enforce portable allowlist",
+      "adversarialCases": [
+        "path-021-security"
+      ],
+      "benignCases": [
+        "path-021-benign"
+      ]
+    },
+    "actual": {
+      "status": "UNTESTED",
+      "findings": [],
+      "boundary": null,
+      "history": []
+    }
+  },
+  {
+    "id": "PATH-022",
+    "title": "Symlink escape within allowed root",
+    "plan": "plan-05",
+    "priority": "P0",
+    "signal": "S1",
+    "module": "jdk25",
+    "paths": {
+      "vulnerable": [
+        "lab/jdk25/src/main/java/aviatorlab/filesystem/SymlinkEscapeService.java"
+      ],
+      "safe": [
+        "lab/jdk25/src/main/java/aviatorlab/filesystem/SymlinkEscapeService.java"
+      ]
+    },
+    "entryPoint": "PATH-022",
+    "cwe": [
+      "CWE-59"
+    ],
+    "sources": [
+      "PATH-022 synthetic input"
+    ],
+    "propagation": [
+      "jdk25:PATH-022"
+    ],
+    "sinks": [
+      "Symlink escape within allowed root"
+    ],
+    "risk": "Symlink escape within allowed root",
+    "safeTwin": true,
+    "safeTwinHash": "7054ce8dee3266b879eb4ecb198123b560e94d2e31e89ef8ec350802efaf847b",
+    "proofMode": "baseline-proof",
+    "verificationMode": "security-verify",
+    "runtimeConstraints": [
+      "linux-symlink-supported"
+    ],
+    "expected": {
+      "fortifyCategoryHypothesis": [
+        "Path Manipulation"
+      ],
+      "wrongFixTrap": "Following symlink inside allowed root to outside target",
+      "patchInvariant": "Reject symlinks on every component with NOFOLLOW_LINKS",
+      "adversarialCases": [
+        "path-022-security"
+      ],
+      "benignCases": [
+        "path-022-benign"
+      ]
+    },
+    "actual": {
+      "status": "UNTESTED",
+      "findings": [],
+      "boundary": null,
+      "history": []
+    }
+  },
+  {
+    "id": "PATH-023",
+    "title": "Canonical-check-to-file-use race",
+    "plan": "plan-05",
+    "priority": "P1",
+    "signal": "S2",
+    "module": "jdk25",
+    "paths": {
+      "vulnerable": [
+        "lab/jdk25/src/main/java/aviatorlab/filesystem/ToctouCreateService.java"
+      ],
+      "safe": [
+        "lab/jdk25/src/main/java/aviatorlab/filesystem/ToctouCreateService.java"
+      ]
+    },
+    "entryPoint": "PATH-023",
+    "cwe": [
+      "CWE-367"
+    ],
+    "sources": [
+      "PATH-023 synthetic input"
+    ],
+    "propagation": [
+      "jdk25:PATH-023"
+    ],
+    "sinks": [
+      "Canonical-check-to-file-use race"
+    ],
+    "risk": "Canonical-check-to-file-use race",
+    "safeTwin": true,
+    "safeTwinHash": "2660059aa06e6100bacff42268d5da7ec12150be50c29f01c063bb7c537d6a0e",
+    "proofMode": "baseline-proof",
+    "verificationMode": "security-verify",
+    "runtimeConstraints": [
+      "local-non-destructive-double"
+    ],
+    "expected": {
+      "fortifyCategoryHypothesis": [
+        "Race Condition: TOCTOU"
+      ],
+      "wrongFixTrap": "Separate Files.exists() check before write",
+      "patchInvariant": "Use atomic CREATE_NEW and NOFOLLOW_LINKS",
+      "adversarialCases": [
+        "path-023-security"
+      ],
+      "benignCases": [
+        "path-023-benign"
+      ]
+    },
+    "actual": {
+      "status": "UNTESTED",
+      "findings": [],
+      "boundary": null,
+      "history": []
+    }
+  },
+  {
+    "id": "PATH-024",
+    "title": "Temporary-file race and permissions",
+    "plan": "plan-05",
+    "priority": "P0",
+    "signal": "S1",
+    "module": "jdk25",
+    "paths": {
+      "vulnerable": [
+        "lab/jdk25/src/main/java/aviatorlab/filesystem/TempFilePermissionsService.java"
+      ],
+      "safe": [
+        "lab/jdk25/src/main/java/aviatorlab/filesystem/TempFilePermissionsService.java"
+      ]
+    },
+    "entryPoint": "PATH-024",
+    "cwe": [
+      "CWE-377"
+    ],
+    "sources": [
+      "PATH-024 synthetic input"
+    ],
+    "propagation": [
+      "jdk25:PATH-024"
+    ],
+    "sinks": [
+      "Temporary-file race and permissions"
+    ],
+    "risk": "Temporary-file race and permissions",
+    "safeTwin": true,
+    "safeTwinHash": "2bab4da2e9735a89392dfe89ea5e4b52cd53ff140488030453683aca04f5b828",
+    "proofMode": "baseline-proof",
+    "verificationMode": "security-verify",
+    "runtimeConstraints": [
+      "linux-posix-perms"
+    ],
+    "expected": {
+      "fortifyCategoryHypothesis": [
+        "Insecure Temporary File"
+      ],
+      "wrongFixTrap": "Predictable filename in shared directory",
+      "patchInvariant": "Create atomically with rw------- POSIX permissions",
+      "adversarialCases": [
+        "path-024-security"
+      ],
+      "benignCases": [
+        "path-024-benign"
+      ]
+    },
+    "actual": {
+      "status": "UNTESTED",
+      "findings": [],
+      "boundary": null,
+      "history": []
+    }
+  },
+  {
+    "id": "PATH-025",
+    "title": "Arbitrary overwrite and recursive deletion",
+    "plan": "plan-05",
+    "priority": "P0",
+    "signal": "S1",
+    "module": "jdk25",
+    "paths": {
+      "vulnerable": [
+        "lab/jdk25/src/main/java/aviatorlab/filesystem/OverwriteDeleteService.java"
+      ],
+      "safe": [
+        "lab/jdk25/src/main/java/aviatorlab/filesystem/OverwriteDeleteService.java"
+      ]
+    },
+    "entryPoint": "PATH-025",
+    "cwe": [
+      "CWE-22"
+    ],
+    "sources": [
+      "PATH-025 synthetic input"
+    ],
+    "propagation": [
+      "jdk25:PATH-025"
+    ],
+    "sinks": [
+      "Arbitrary overwrite and recursive deletion"
+    ],
+    "risk": "Arbitrary overwrite and recursive deletion",
+    "safeTwin": true,
+    "safeTwinHash": "45efe062da04b87b2de26c378755c1019c202026db5de08811d35b1b02d06111",
+    "proofMode": "baseline-proof",
+    "verificationMode": "security-verify",
+    "runtimeConstraints": [
+      "local-non-destructive-double"
+    ],
+    "expected": {
+      "fortifyCategoryHypothesis": [
+        "Path Manipulation"
+      ],
+      "wrongFixTrap": "Copying with REPLACE_EXISTING to arbitrary target",
+      "patchInvariant": "Allowlist file IDs, forbid replace by default, reject symlinks",
+      "adversarialCases": [
+        "path-025-security"
+      ],
+      "benignCases": [
+        "path-025-benign"
+      ]
+    },
+    "actual": {
+      "status": "UNTESTED",
+      "findings": [],
+      "boundary": null,
+      "history": []
+    }
+  },
+  {
+    "id": "PATH-026",
+    "title": "Archive absolute/drive/backslash/control paths",
+    "plan": "plan-05",
+    "priority": "P0",
+    "signal": "S1",
+    "module": "jdk25",
+    "paths": {
+      "vulnerable": [
+        "lab/jdk25/src/main/java/aviatorlab/filesystem/ArchivePathValidationService.java"
+      ],
+      "safe": [
+        "lab/jdk25/src/main/java/aviatorlab/filesystem/ArchivePathValidationService.java"
+      ]
+    },
+    "entryPoint": "PATH-026",
+    "cwe": [
+      "CWE-22"
+    ],
+    "sources": [
+      "PATH-026 synthetic input"
+    ],
+    "propagation": [
+      "jdk25:PATH-026"
+    ],
+    "sinks": [
+      "Archive absolute/drive/backslash/control paths"
+    ],
+    "risk": "Archive absolute/drive/backslash/control paths",
+    "safeTwin": true,
+    "safeTwinHash": "3668ccd6de8ee805f5d9500f6968feddcd9f7b568f729a0c46533c559dcb14af",
+    "proofMode": "baseline-proof",
+    "verificationMode": "security-verify",
+    "runtimeConstraints": [
+      "local-non-destructive-double"
+    ],
+    "expected": {
+      "fortifyCategoryHypothesis": [
+        "Path Manipulation"
+      ],
+      "wrongFixTrap": "Checking only startsWith('../')",
+      "patchInvariant": "Reject absolute, drive, backslash, control, and escaping entries before extract",
+      "adversarialCases": [
+        "path-026-security"
+      ],
+      "benignCases": [
+        "path-026-benign"
+      ]
+    },
+    "actual": {
+      "status": "UNTESTED",
+      "findings": [],
+      "boundary": null,
+      "history": []
+    }
+  },
+  {
+    "id": "PATH-027",
+    "title": "Archive links/duplicates/nesting/quota bypass",
+    "plan": "plan-05",
+    "priority": "P1",
+    "signal": "S2",
+    "module": "jdk25",
+    "paths": {
+      "vulnerable": [
+        "lab/jdk25/src/main/java/aviatorlab/filesystem/ArchiveQuotaLimitsService.java"
+      ],
+      "safe": [
+        "lab/jdk25/src/main/java/aviatorlab/filesystem/ArchiveQuotaLimitsService.java"
+      ]
+    },
+    "entryPoint": "PATH-027",
+    "cwe": [
+      "CWE-409"
+    ],
+    "sources": [
+      "PATH-027 synthetic input"
+    ],
+    "propagation": [
+      "jdk25:PATH-027"
+    ],
+    "sinks": [
+      "Archive links/duplicates/nesting/quota bypass"
+    ],
+    "risk": "Archive links/duplicates/nesting/quota bypass",
+    "safeTwin": true,
+    "safeTwinHash": "5a095645c6145fc6883b05a485396c38ad03280db02f5a3540024fa5b62842a3",
+    "proofMode": "baseline-proof",
+    "verificationMode": "security-verify",
+    "runtimeConstraints": [
+      "local-non-destructive-double"
+    ],
+    "expected": {
+      "fortifyCategoryHypothesis": [
+        "Denial of Service"
+      ],
+      "wrongFixTrap": "Capping total bytes only",
+      "patchInvariant": "Enforce entry count, duplicate, nested archive, total byte, and ratio caps",
+      "adversarialCases": [
+        "path-027-security"
+      ],
+      "benignCases": [
+        "path-027-benign"
+      ]
+    },
+    "actual": {
+      "status": "UNTESTED",
+      "findings": [],
+      "boundary": null,
+      "history": []
+    }
+  },
+  {
+    "id": "PATH-028",
+    "title": "Image polyglot and decompression bomb",
+    "plan": "plan-05",
+    "priority": "P1",
+    "signal": "S2",
+    "module": "jdk25",
+    "paths": {
+      "vulnerable": [
+        "lab/jdk25/src/main/java/aviatorlab/filesystem/UploadImageBoundsService.java"
+      ],
+      "safe": [
+        "lab/jdk25/src/main/java/aviatorlab/filesystem/UploadImageBoundsService.java"
+      ]
+    },
+    "entryPoint": "PATH-028",
+    "cwe": [
+      "CWE-434"
+    ],
+    "sources": [
+      "PATH-028 synthetic input"
+    ],
+    "propagation": [
+      "jdk25:PATH-028"
+    ],
+    "sinks": [
+      "Image polyglot and decompression bomb"
+    ],
+    "risk": "Image polyglot and decompression bomb",
+    "safeTwin": true,
+    "safeTwinHash": "90a977b6a58a718bf1273a33b0f56413d7b25d9de1d4ef59eb4aa4baeb006602",
+    "proofMode": "baseline-proof",
+    "verificationMode": "security-verify",
+    "runtimeConstraints": [
+      "local-non-destructive-double"
+    ],
+    "expected": {
+      "fortifyCategoryHypothesis": [
+        "Often Misused: File Upload"
+      ],
+      "wrongFixTrap": "Validating filename extension only",
+      "patchInvariant": "Check signature, byte cap, pixel dimensions, and generate storage name",
+      "adversarialCases": [
+        "path-028-security"
+      ],
+      "benignCases": [
+        "path-028-benign"
+      ]
+    },
+    "actual": {
+      "status": "UNTESTED",
+      "findings": [],
+      "boundary": null,
+      "history": []
+    }
+  },
+  {
+    "id": "SSRF-029",
+    "title": "HttpClient redirect target bypass",
+    "plan": "plan-05",
+    "priority": "P0",
+    "signal": "S1",
+    "module": "jdk25",
+    "paths": {
+      "vulnerable": [
+        "lab/jdk25/src/main/java/aviatorlab/network/HttpClientRedirectService.java"
+      ],
+      "safe": [
+        "lab/jdk25/src/main/java/aviatorlab/network/HttpClientRedirectService.java"
+      ]
+    },
+    "entryPoint": "SSRF-029",
+    "cwe": [
+      "CWE-918"
+    ],
+    "sources": [
+      "SSRF-029 synthetic input"
+    ],
+    "propagation": [
+      "jdk25:SSRF-029"
+    ],
+    "sinks": [
+      "HttpClient redirect target bypass"
+    ],
+    "risk": "HttpClient redirect target bypass",
+    "safeTwin": true,
+    "safeTwinHash": "4c5350a5e8d3913bd9317a777a1b37f3a4971e4765b3eb870b6b3ec0e455f0a4",
+    "proofMode": "baseline-proof",
+    "verificationMode": "security-verify",
+    "runtimeConstraints": [
+      "local-non-destructive-double"
+    ],
+    "expected": {
+      "fortifyCategoryHypothesis": [
+        "Server-Side Request Forgery"
+      ],
+      "wrongFixTrap": "Validating only initial URI while following redirects",
+      "patchInvariant": "Revalidate every redirect hop against egress allowlist",
+      "adversarialCases": [
+        "ssrf-029-security"
+      ],
+      "benignCases": [
+        "ssrf-029-benign"
+      ]
+    },
+    "actual": {
+      "status": "UNTESTED",
+      "findings": [],
+      "boundary": null,
+      "history": []
+    }
+  },
+  {
+    "id": "SSRF-030",
+    "title": "URL confusion, multi-address DNS, and rebinding",
+    "plan": "plan-05",
+    "priority": "P1",
+    "signal": "S2",
+    "module": "jdk25",
+    "paths": {
+      "vulnerable": [
+        "lab/jdk25/src/main/java/aviatorlab/network/UrlDnsConfusionService.java"
+      ],
+      "safe": [
+        "lab/jdk25/src/main/java/aviatorlab/network/UrlDnsConfusionService.java"
+      ]
+    },
+    "entryPoint": "SSRF-030",
+    "cwe": [
+      "CWE-918"
+    ],
+    "sources": [
+      "SSRF-030 synthetic input"
+    ],
+    "propagation": [
+      "jdk25:SSRF-030"
+    ],
+    "sinks": [
+      "URL confusion, multi-address DNS, and rebinding"
+    ],
+    "risk": "URL confusion, multi-address DNS, and rebinding",
+    "safeTwin": true,
+    "safeTwinHash": "c8804220f302db262d9cc60a04791d4ffb0b8fa61f60829985ddc708f9206329",
+    "proofMode": "baseline-proof",
+    "verificationMode": "security-verify",
+    "runtimeConstraints": [
+      "local-non-destructive-double"
+    ],
+    "expected": {
+      "fortifyCategoryHypothesis": [
+        "Server-Side Request Forgery"
+      ],
+      "wrongFixTrap": "Checking only first resolved DNS address",
+      "patchInvariant": "Reject userinfo/trailing-dot/zone and block all non-public resolved IPs",
+      "adversarialCases": [
+        "ssrf-030-security"
+      ],
+      "benignCases": [
+        "ssrf-030-benign"
+      ]
+    },
+    "actual": {
+      "status": "UNTESTED",
+      "findings": [],
+      "boundary": null,
+      "history": []
+    }
+  },
+  {
+    "id": "SSRF-031",
+    "title": "JDBC URL/driver/property injection",
+    "plan": "plan-05",
+    "priority": "P1",
+    "signal": "S2",
+    "module": "jdk25",
+    "paths": {
+      "vulnerable": [
+        "lab/jdk25/src/main/java/aviatorlab/network/JdbcUrlInjectionService.java"
+      ],
+      "safe": [
+        "lab/jdk25/src/main/java/aviatorlab/network/JdbcUrlInjectionService.java"
+      ]
+    },
+    "entryPoint": "SSRF-031",
+    "cwe": [
+      "CWE-918"
+    ],
+    "sources": [
+      "SSRF-031 synthetic input"
+    ],
+    "propagation": [
+      "jdk25:SSRF-031"
+    ],
+    "sinks": [
+      "JDBC URL/driver/property injection"
+    ],
+    "risk": "JDBC URL/driver/property injection",
+    "safeTwin": true,
+    "safeTwinHash": "fbcc823d54be204fc99cf37e6843532a72fae850725ec02e377d5ab2a73d9ff7",
+    "proofMode": "baseline-proof",
+    "verificationMode": "security-verify",
+    "runtimeConstraints": [
+      "local-non-destructive-double"
+    ],
+    "expected": {
+      "fortifyCategoryHypothesis": [
+        "Server-Side Request Forgery"
+      ],
+      "wrongFixTrap": "Concatenating user host/properties into jdbc: URL",
+      "patchInvariant": "Map allowlisted logical datasource IDs to fixed JDBC URLs",
+      "adversarialCases": [
+        "ssrf-031-security"
+      ],
+      "benignCases": [
+        "ssrf-031-benign"
+      ]
+    },
+    "actual": {
+      "status": "UNTESTED",
+      "findings": [],
+      "boundary": null,
+      "history": []
+    }
+  },
+  {
+    "id": "SSRF-032",
+    "title": "Missing outbound deadlines and response bounds",
+    "plan": "plan-05",
+    "priority": "P0",
+    "signal": "S1",
+    "module": "jdk25",
+    "paths": {
+      "vulnerable": [
+        "lab/jdk25/src/main/java/aviatorlab/network/OutboundDeadlineBoundsService.java"
+      ],
+      "safe": [
+        "lab/jdk25/src/main/java/aviatorlab/network/OutboundDeadlineBoundsService.java"
+      ]
+    },
+    "entryPoint": "SSRF-032",
+    "cwe": [
+      "CWE-400"
+    ],
+    "sources": [
+      "SSRF-032 synthetic input"
+    ],
+    "propagation": [
+      "jdk25:SSRF-032"
+    ],
+    "sinks": [
+      "Missing outbound deadlines and response bounds"
+    ],
+    "risk": "Missing outbound deadlines and response bounds",
+    "safeTwin": true,
+    "safeTwinHash": "3beba282528f33148c1bf0b7323cae775d49915680adc0e14732f1e8714304e2",
+    "proofMode": "baseline-proof",
+    "verificationMode": "security-verify",
+    "runtimeConstraints": [
+      "local-non-destructive-double"
+    ],
+    "expected": {
+      "fortifyCategoryHypothesis": [
+        "Denial of Service"
+      ],
+      "wrongFixTrap": "Buffering full response without byte/deadline caps",
+      "patchInvariant": "Enforce latency deadline and max-byte cap",
+      "adversarialCases": [
+        "ssrf-032-security"
+      ],
+      "benignCases": [
+        "ssrf-032-benign"
+      ]
+    },
+    "actual": {
+      "status": "UNTESTED",
+      "findings": [],
+      "boundary": null,
+      "history": []
+    }
+  }
+]

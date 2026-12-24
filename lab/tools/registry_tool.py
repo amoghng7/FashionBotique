@@ -309,6 +309,7 @@ def cmd_check_dispatcher(args: argparse.Namespace) -> int:
             repo_root / "lab/frameworks/injection/src/main/java/aviatorlab/frameworks/injection/FrameworksInjectionDispatcher.java",
             repo_root / "lab/frameworks/web/src/main/java/aviatorlab/frameworks/web/FrameworksWebDispatcher.java",
             repo_root / "lab/frameworks/auth/src/main/java/aviatorlab/frameworks/auth/FrameworksAuthDispatcher.java",
+            repo_root / "lab/frameworks/parsers/src/main/java/aviatorlab/frameworks/parsers/FrameworksParsersDispatcher.java",
         ],
     }
     errors: list[str] = []

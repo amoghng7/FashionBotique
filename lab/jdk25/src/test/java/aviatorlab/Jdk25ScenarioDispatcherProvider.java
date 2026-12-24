@@ -6,10 +6,9 @@ import aviatorlab.harness.ScenarioDispatcherProvider;
 import aviatorlab.identity.IdentityAuthzCommerceCases;
 import aviatorlab.injection.Jdk25InjectionFormatLogRuleCases;
 import aviatorlab.injection.Jdk25InjectionSqlXmlReflectCases;
+import aviatorlab.xml.XmlDeserPathSsrfCases;
 
-/**
- * Exposes all 33 modern JDK scenarios (10 INJ + 23 AUTH/AUTHZ/BIZ) to HarnessCli via ServiceLoader.
- */
+/** Exposes all 61 jdk25 scenarios to HarnessCli via ServiceLoader. */
 public final class Jdk25ScenarioDispatcherProvider implements ScenarioDispatcherProvider {
     @Override
     public ScenarioDispatcher create() {
@@ -24,9 +23,8 @@ public final class Jdk25ScenarioDispatcherProvider implements ScenarioDispatcher
                 .register(Jdk25InjectionFormatLogRuleCases.inj022ManualXml())
                 .register(Jdk25InjectionFormatLogRuleCases.inj023LogMdc())
                 .register(Jdk25InjectionFormatLogRuleCases.inj024StoredRuleAdmin());
-        for (ScenarioCase sc : IdentityAuthzCommerceCases.all()) {
-            d.register(sc);
-        }
+        for (ScenarioCase sc : IdentityAuthzCommerceCases.all()) d.register(sc);
+        for (ScenarioCase sc : XmlDeserPathSsrfCases.all()) d.register(sc);
         return d;
     }
 }
