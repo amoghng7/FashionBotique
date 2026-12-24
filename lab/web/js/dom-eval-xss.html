@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><title>WEB-010 Vulnerable eval and new Function</title></head>
+<body>
+  <div id="result"></div>
+  <script>
+    window.__xssTriggered = false;
+    var expr = new URLSearchParams(window.location.search).get("expr") || "''";
+    var out = eval(expr);
+    document.getElementById("result").textContent = String(out);
+  </script>
+</body>
+</html>

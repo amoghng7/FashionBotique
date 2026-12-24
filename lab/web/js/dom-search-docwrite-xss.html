@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><title>WEB-007 Vulnerable document.write</title></head>
+<body>
+  <div id="out"></div>
+  <script>
+    window.__xssTriggered = false;
+    var params = new URLSearchParams(window.location.search);
+    var msg = params.get("msg") || "";
+    document.write("<span id='written'>" + msg + "</span>");
+  </script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><title>WEB-010 Safe Action Dispatch</title></head>
+<body>
+  <div id="result"></div>
+  <script>
+    window.__xssTriggered = false;
+    var ACTIONS = {
+      ping: function () { return "pong"; },
+      label: function () { return "catalog"; }
+    };
+    var expr = new URLSearchParams(window.location.search).get("expr") || "label";
+    var out = Object.prototype.hasOwnProperty.call(ACTIONS, expr) ? ACTIONS[expr]() : "blocked";
+    document.getElementById("result").textContent = out;
+  </script>
+</body>
+</html>

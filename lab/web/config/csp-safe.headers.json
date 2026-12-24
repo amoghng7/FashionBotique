@@ -1,0 +1,9 @@
+{
+  "scenarioId": "WEB-021",
+  "variant": "safe",
+  "headers": {
+    "Content-Security-Policy": "default-src 'none'; script-src 'nonce-LABNONCE2026'; style-src 'self'; base-uri 'none'; frame-ancestors 'none'",
+    "X-Frame-Options": "DENY",
+    "X-Content-Type-Options": "nosniff"
+  }
+}

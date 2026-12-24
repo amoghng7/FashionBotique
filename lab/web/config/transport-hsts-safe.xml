@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- NON-DEPLOYABLE LAB FIXTURE: WEB-022 (safe twin: CONFIDENTIAL transport guarantee + HTTPS-only HSTS) -->
+<web-app xmlns="http://java.sun.com/xml/ns/javaee" version="2.5">
+    <display-name>LabTransportSafe</display-name>
+    <security-constraint>
+        <web-resource-collection>
+            <web-resource-name>AccountArea</web-resource-name>
+            <url-pattern>/account/*</url-pattern>
+        </web-resource-collection>
+        <user-data-constraint>
+            <transport-guarantee>CONFIDENTIAL</transport-guarantee>
+        </user-data-constraint>
+    </security-constraint>
+    <context-param>
+        <param-name>hsts.emitOnHttp</param-name>
+        <param-value>false</param-value>
+    </context-param>
+    <context-param>
+        <param-name>hsts.header</param-name>
+        <param-value>max-age=31536000; includeSubDomains</param-value>
+    </context-param>
+</web-app>

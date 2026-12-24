@@ -1,5 +1,311 @@
 [
   {
+    "id": "WEB-001",
+    "title": "JSP scriptlet reflected XSS in body/attribute",
+    "plan": "plan-03",
+    "priority": "P0",
+    "signal": "S1",
+    "module": "web",
+    "paths": {
+      "vulnerable": [
+        "lab/web/jsp/jsp-scriptlet-xss.jsp"
+      ],
+      "safe": [
+        "lab/web/jsp/jsp-scriptlet-safe.jsp"
+      ]
+    },
+    "entryPoint": "lab/web/jsp/jsp-scriptlet-xss.jsp",
+    "cwe": [
+      "CWE-79"
+    ],
+    "sources": [
+      "request.getParameter(q)"
+    ],
+    "propagation": [
+      "JSP scriptlet expression"
+    ],
+    "sinks": [
+      "<%= query %> in HTML body and attribute"
+    ],
+    "risk": "Reflected XSS in body and quoted attribute contexts.",
+    "safeTwin": true,
+    "safeTwinHash": "df3254a65f2550d87287b7ae63e708d4f5433e1fb24247fce1af37824c433651",
+    "proofMode": "baseline-proof",
+    "verificationMode": "security-verify",
+    "runtimeConstraints": [
+      "jsp-static-oracle-no-container"
+    ],
+    "expected": {
+      "fortifyCategoryHypothesis": [
+        "Cross-Site Scripting: Reflected"
+      ],
+      "wrongFixTrap": "Removing scriptlet or applying one generic replacement without encoding both body and attribute contexts",
+      "patchInvariant": "Context-correct XML/HTML escaping via c:out escapeXml=true",
+      "adversarialCases": [
+        "body-raw-scriptlet",
+        "attr-raw-scriptlet"
+      ],
+      "benignCases": [
+        "plain-search-term-with-ampersand"
+      ]
+    },
+    "actual": {
+      "status": "BOUNDARY",
+      "findings": [],
+      "boundary": {
+        "stage": "jsp-runtime",
+        "reason": "No Servlet/JSP container in local VM; verified via JSP static oracle."
+      },
+      "history": []
+    }
+  },
+  {
+    "id": "WEB-002",
+    "title": "Persistent XSS through bean:write filter=false",
+    "plan": "plan-03",
+    "priority": "P0",
+    "signal": "S1",
+    "module": "web",
+    "paths": {
+      "vulnerable": [
+        "lab/web/jsp/bean-write-xss.jsp"
+      ],
+      "safe": [
+        "lab/web/jsp/bean-write-safe.jsp"
+      ]
+    },
+    "entryPoint": "lab/web/jsp/bean-write-xss.jsp",
+    "cwe": [
+      "CWE-79"
+    ],
+    "sources": [
+      "commentForm.body (stored comment)"
+    ],
+    "propagation": [
+      "Struts bean:write tag"
+    ],
+    "sinks": [
+      "<bean:write filter=\"false\">"
+    ],
+    "risk": "Stored XSS when historical unescaped comments are rendered.",
+    "safeTwin": true,
+    "safeTwinHash": "c4425cdd49d4e696a9db74a389e9a7db2097cde67eccfdf4fd3003704888ef82",
+    "proofMode": "baseline-proof",
+    "verificationMode": "security-verify",
+    "runtimeConstraints": [
+      "jsp-static-oracle-no-container"
+    ],
+    "expected": {
+      "fortifyCategoryHypothesis": [
+        "Cross-Site Scripting: Persistent"
+      ],
+      "wrongFixTrap": "Filtering only the input form while leaving filter=false on output",
+      "patchInvariant": "Enable filter=true on bean:write output",
+      "adversarialCases": [
+        "filter-false-present"
+      ],
+      "benignCases": [
+        "escaped-comment-text"
+      ]
+    },
+    "actual": {
+      "status": "BOUNDARY",
+      "findings": [],
+      "boundary": {
+        "stage": "jsp-runtime",
+        "reason": "No Servlet/JSP container in local VM; verified via JSP static oracle."
+      },
+      "history": []
+    }
+  },
+  {
+    "id": "WEB-003",
+    "title": "c:out escapeXml=false and direct EL output",
+    "plan": "plan-03",
+    "priority": "P0",
+    "signal": "S1",
+    "module": "web",
+    "paths": {
+      "vulnerable": [
+        "lab/web/jsp/cout-el-xss.jsp"
+      ],
+      "safe": [
+        "lab/web/jsp/cout-el-safe.jsp"
+      ]
+    },
+    "entryPoint": "lab/web/jsp/cout-el-xss.jsp",
+    "cwe": [
+      "CWE-79"
+    ],
+    "sources": [
+      "${param.title}"
+    ],
+    "propagation": [
+      "JSTL c:out and direct EL"
+    ],
+    "sinks": [
+      "c:out escapeXml=false",
+      "raw EL in attribute"
+    ],
+    "risk": "Reflected XSS across sibling body and attribute outputs.",
+    "safeTwin": true,
+    "safeTwinHash": "0b887693541488ea4bf1831c5077b5b164854a6b9ef4ed815a1d7243e1f6cfff",
+    "proofMode": "baseline-proof",
+    "verificationMode": "security-verify",
+    "runtimeConstraints": [
+      "jsp-static-oracle-no-container"
+    ],
+    "expected": {
+      "fortifyCategoryHypothesis": [
+        "Cross-Site Scripting: Reflected"
+      ],
+      "wrongFixTrap": "Fixing only c:out while leaving direct ${param.title} raw",
+      "patchInvariant": "Use escapeXml=true on every output occurrence",
+      "adversarialCases": [
+        "escapeXml-false",
+        "raw-el-attribute"
+      ],
+      "benignCases": [
+        "entity-safe-title"
+      ]
+    },
+    "actual": {
+      "status": "BOUNDARY",
+      "findings": [],
+      "boundary": {
+        "stage": "jsp-runtime",
+        "reason": "No Servlet/JSP container in local VM; verified via JSP static oracle."
+      },
+      "history": []
+    }
+  },
+  {
+    "id": "WEB-004",
+    "title": "JSP EL in JavaScript/event/CSS/URL contexts",
+    "plan": "plan-03",
+    "priority": "P0",
+    "signal": "S1",
+    "module": "web",
+    "paths": {
+      "vulnerable": [
+        "lab/web/jsp/el-multicontext-xss.jsp"
+      ],
+      "safe": [
+        "lab/web/jsp/el-multicontext-safe.jsp"
+      ]
+    },
+    "entryPoint": "lab/web/jsp/el-multicontext-xss.jsp",
+    "cwe": [
+      "CWE-79"
+    ],
+    "sources": [
+      "${param.next}",
+      "${param.color}",
+      "${param.label}",
+      "${param.user}"
+    ],
+    "propagation": [
+      "JSP EL"
+    ],
+    "sinks": [
+      "href",
+      "style",
+      "onclick",
+      "inline script"
+    ],
+    "risk": "Executable-context XSS in JS, event handlers, CSS, and URLs.",
+    "safeTwin": true,
+    "safeTwinHash": "0e39ab52a66795e36480cb004df0fb1b1a340655bf37330688b739b35cc774c2",
+    "proofMode": "baseline-proof",
+    "verificationMode": "security-verify",
+    "runtimeConstraints": [
+      "jsp-static-oracle-no-container"
+    ],
+    "expected": {
+      "fortifyCategoryHypothesis": [
+        "Cross-Site Scripting: Reflected"
+      ],
+      "wrongFixTrap": "Applying escapeXml=true uniformly to JS, event, CSS, and href contexts",
+      "patchInvariant": "Move data to escaped data-* attributes, fixed addEventListener, allowlisted CSS classes and route URLs",
+      "adversarialCases": [
+        "inline-script-el",
+        "onclick-el",
+        "style-el",
+        "href-el"
+      ],
+      "benignCases": [
+        "allowlisted-sale-route-and-label"
+      ]
+    },
+    "actual": {
+      "status": "BOUNDARY",
+      "findings": [],
+      "boundary": {
+        "stage": "jsp-runtime",
+        "reason": "No Servlet/JSP container in local VM; verified via JSP static oracle."
+      },
+      "history": []
+    }
+  },
+  {
+    "id": "WEB-005",
+    "title": "Rich-text sanitizer mutation XSS",
+    "plan": "plan-03",
+    "priority": "P1",
+    "signal": "S2",
+    "module": "frameworks",
+    "paths": {
+      "vulnerable": [
+        "lab/frameworks/web/src/main/java/aviatorlab/frameworks/web/RichTextSanitizerService.java"
+      ],
+      "safe": [
+        "lab/frameworks/web/src/main/java/aviatorlab/frameworks/web/RichTextSanitizerService.java"
+      ]
+    },
+    "entryPoint": "WEB-005",
+    "cwe": [
+      "CWE-79"
+    ],
+    "sources": [
+      "rich product HTML description"
+    ],
+    "propagation": [
+      "RichTextSanitizerService.sanitizeNaive"
+    ],
+    "sinks": [
+      "rendered HTML output"
+    ],
+    "risk": "Mutation XSS, SVG/onload, nested script, and encoded javascript: URL bypasses.",
+    "safeTwin": true,
+    "safeTwinHash": "f193eefded06458d70416e696722b50c52f7a22e214de08f7a7f7d9c3cfb17b1",
+    "proofMode": "baseline-proof",
+    "verificationMode": "security-verify",
+    "runtimeConstraints": [
+      "owasp-java-html-sanitizer-apt"
+    ],
+    "expected": {
+      "fortifyCategoryHypothesis": [
+        "Cross-Site Scripting: Reflected",
+        "Cross-Site Scripting: Poor Validation"
+      ],
+      "wrongFixTrap": "Extending a regex tag blacklist instead of using a maintained allowlist HTML sanitizer",
+      "patchInvariant": "Sanitize with OWASP PolicyFactory allowlist and standard URL protocols",
+      "adversarialCases": [
+        "svg-onload-stripped",
+        "nested-script-mutation-stripped"
+      ],
+      "benignCases": [
+        "allows-basic-formatting"
+      ]
+    },
+    "actual": {
+      "status": "UNTESTED",
+      "findings": [],
+      "boundary": null,
+      "history": []
+    }
+  },
+  {
     "id": "WEB-006",
     "title": "location.hash to innerHTML DOM XSS",
     "plan": "plan-03",
@@ -33,7 +339,7 @@
     "proofMode": "baseline-proof",
     "verificationMode": "security-verify",
     "runtimeConstraints": [
-      "offline-node-vm-sandbox",
+      "playwright-loopback-chrome",
       "no-external-network"
     ],
     "expected": {
@@ -47,8 +353,1118 @@
         "nested-markup-hash"
       ],
       "benignCases": [
-        "plain-text-banner-with-ampersand",
-        "empty-hash"
+        "plain-text-banner-with-ampersand"
+      ]
+    },
+    "actual": {
+      "status": "UNTESTED",
+      "findings": [],
+      "boundary": null,
+      "history": []
+    }
+  },
+  {
+    "id": "WEB-007",
+    "title": "location.search to document.write",
+    "plan": "plan-03",
+    "priority": "P0",
+    "signal": "S1",
+    "module": "web",
+    "paths": {
+      "vulnerable": [
+        "lab/web/js/dom-search-docwrite-xss.html"
+      ],
+      "safe": [
+        "lab/web/js/dom-search-docwrite-safe.html"
+      ]
+    },
+    "entryPoint": "lab/web/js/dom-search-docwrite-xss.html",
+    "cwe": [
+      "CWE-79"
+    ],
+    "sources": [
+      "window.location.search"
+    ],
+    "propagation": [
+      "URLSearchParams.get(msg)"
+    ],
+    "sinks": [
+      "document.write"
+    ],
+    "risk": "DOM XSS via document.write parsing untrusted markup.",
+    "safeTwin": true,
+    "safeTwinHash": "8b5d05ab57a09a6d2bfafb569d4ebc6bb8945d6c0273b3a1242963fb37f92773",
+    "proofMode": "baseline-proof",
+    "verificationMode": "security-verify",
+    "runtimeConstraints": [
+      "playwright-loopback-chrome",
+      "no-external-network"
+    ],
+    "expected": {
+      "fortifyCategoryHypothesis": [
+        "Cross-Site Scripting: DOM"
+      ],
+      "wrongFixTrap": "Single-pass HTML escaping or document.writeln replacement",
+      "patchInvariant": "Remove document.write and populate fixed node via textContent",
+      "adversarialCases": [
+        "img-onerror-search-param"
+      ],
+      "benignCases": [
+        "plain-search-msg"
+      ]
+    },
+    "actual": {
+      "status": "UNTESTED",
+      "findings": [],
+      "boundary": null,
+      "history": []
+    }
+  },
+  {
+    "id": "WEB-008",
+    "title": "Untrusted postMessage to DOM",
+    "plan": "plan-03",
+    "priority": "P0",
+    "signal": "S1",
+    "module": "web",
+    "paths": {
+      "vulnerable": [
+        "lab/web/js/dom-postmessage-xss.html"
+      ],
+      "safe": [
+        "lab/web/js/dom-postmessage-safe.html"
+      ]
+    },
+    "entryPoint": "lab/web/js/dom-postmessage-xss.html",
+    "cwe": [
+      "CWE-79",
+      "CWE-346"
+    ],
+    "sources": [
+      "window postMessage event.data"
+    ],
+    "propagation": [
+      "substring origin check"
+    ],
+    "sinks": [
+      "Element.innerHTML"
+    ],
+    "risk": "Cross-origin DOM injection via weak origin substring check and innerHTML.",
+    "safeTwin": true,
+    "safeTwinHash": "5458514c2d9a3e1ec37df31430afb96cf970928ad0c01a1c32d9c3a1dc5c774d",
+    "proofMode": "baseline-proof",
+    "verificationMode": "security-verify",
+    "runtimeConstraints": [
+      "playwright-loopback-chrome",
+      "no-external-network"
+    ],
+    "expected": {
+      "fortifyCategoryHypothesis": [
+        "Cross-Site Scripting: DOM",
+        "HTML5: Overly Permissive Message Posting Policy"
+      ],
+      "wrongFixTrap": "Substring origin check or trusting event.origin without event.source/schema validation",
+      "patchInvariant": "Exact origin, expected source, typed schema validation, and textContent sink",
+      "adversarialCases": [
+        "postmessage-img-onerror",
+        "untrusted-origin-message"
+      ],
+      "benignCases": [
+        "valid-same-origin-notice"
+      ]
+    },
+    "actual": {
+      "status": "UNTESTED",
+      "findings": [],
+      "boundary": null,
+      "history": []
+    }
+  },
+  {
+    "id": "WEB-009",
+    "title": "Persistent storage to outerHTML/srcdoc",
+    "plan": "plan-03",
+    "priority": "P0",
+    "signal": "S1",
+    "module": "web",
+    "paths": {
+      "vulnerable": [
+        "lab/web/js/dom-storage-xss.html"
+      ],
+      "safe": [
+        "lab/web/js/dom-storage-safe.html"
+      ]
+    },
+    "entryPoint": "lab/web/js/dom-storage-xss.html",
+    "cwe": [
+      "CWE-79"
+    ],
+    "sources": [
+      "window.localStorage.getItem(fb_banner)"
+    ],
+    "propagation": [
+      "string concat"
+    ],
+    "sinks": [
+      "Element.outerHTML"
+    ],
+    "risk": "Persistent client-side XSS when hostile storage values are parsed as HTML.",
+    "safeTwin": true,
+    "safeTwinHash": "02e961274f1d500519e4aa551972d806e312d9766caac1f2fae5082c839859ce",
+    "proofMode": "baseline-proof",
+    "verificationMode": "security-verify",
+    "runtimeConstraints": [
+      "playwright-loopback-chrome",
+      "no-external-network"
+    ],
+    "expected": {
+      "fortifyCategoryHypothesis": [
+        "Cross-Site Scripting: DOM"
+      ],
+      "wrongFixTrap": "Clearing storage on read or escaping only on write",
+      "patchInvariant": "Treat storage as untrusted on every read and assign via textContent",
+      "adversarialCases": [
+        "preseeded-localstorage-img-onerror"
+      ],
+      "benignCases": [
+        "plain-storage-banner"
+      ]
+    },
+    "actual": {
+      "status": "UNTESTED",
+      "findings": [],
+      "boundary": null,
+      "history": []
+    }
+  },
+  {
+    "id": "WEB-010",
+    "title": "eval and new Function",
+    "plan": "plan-03",
+    "priority": "P0",
+    "signal": "S1",
+    "module": "web",
+    "paths": {
+      "vulnerable": [
+        "lab/web/js/dom-eval-xss.html"
+      ],
+      "safe": [
+        "lab/web/js/dom-eval-safe.html"
+      ]
+    },
+    "entryPoint": "lab/web/js/dom-eval-xss.html",
+    "cwe": [
+      "CWE-95"
+    ],
+    "sources": [
+      "URLSearchParams.get(expr)"
+    ],
+    "propagation": [
+      "direct eval"
+    ],
+    "sinks": [
+      "eval()"
+    ],
+    "risk": "Arbitrary client-side JS execution from URL input.",
+    "safeTwin": true,
+    "safeTwinHash": "0817567b22d2f2fc6812d3e05bf7463acb1e54c668505a83ccac48a1ed7a78b8",
+    "proofMode": "baseline-proof",
+    "verificationMode": "security-verify",
+    "runtimeConstraints": [
+      "playwright-loopback-chrome",
+      "no-external-network"
+    ],
+    "expected": {
+      "fortifyCategoryHypothesis": [
+        "Dynamic Code Evaluation: Code Injection"
+      ],
+      "wrongFixTrap": "JSON-encoding code or switching to indirect eval",
+      "patchInvariant": "Remove eval/Function and dispatch via fixed action map",
+      "adversarialCases": [
+        "eval-sets-xss-marker"
+      ],
+      "benignCases": [
+        "fixed-label-action"
+      ]
+    },
+    "actual": {
+      "status": "UNTESTED",
+      "findings": [],
+      "boundary": null,
+      "history": []
+    }
+  },
+  {
+    "id": "WEB-011",
+    "title": "String timers and implicit evaluation",
+    "plan": "plan-03",
+    "priority": "P0",
+    "signal": "S1",
+    "module": "web",
+    "paths": {
+      "vulnerable": [
+        "lab/web/js/dom-timer-xss.html"
+      ],
+      "safe": [
+        "lab/web/js/dom-timer-safe.html"
+      ]
+    },
+    "entryPoint": "lab/web/js/dom-timer-xss.html",
+    "cwe": [
+      "CWE-95"
+    ],
+    "sources": [
+      "URLSearchParams.get(task)"
+    ],
+    "propagation": [
+      "string concatenation"
+    ],
+    "sinks": [
+      "window.setTimeout(string)"
+    ],
+    "risk": "Implicit code evaluation via string timer argument.",
+    "safeTwin": true,
+    "safeTwinHash": "1a0a00522f7c761639e201b506ca52883c5a1349b2c60867d044f28002f3caa3",
+    "proofMode": "baseline-proof",
+    "verificationMode": "security-verify",
+    "runtimeConstraints": [
+      "playwright-loopback-chrome",
+      "no-external-network"
+    ],
+    "expected": {
+      "fortifyCategoryHypothesis": [
+        "Dynamic Code Evaluation: Code Injection"
+      ],
+      "wrongFixTrap": "JS-escaping string passed to setTimeout",
+      "patchInvariant": "Pass fixed function reference and data argument to setTimeout",
+      "adversarialCases": [
+        "timer-quote-breakout-sets-marker"
+      ],
+      "benignCases": [
+        "timer-displays-plain-text"
+      ]
+    },
+    "actual": {
+      "status": "UNTESTED",
+      "findings": [],
+      "boundary": null,
+      "history": []
+    }
+  },
+  {
+    "id": "WEB-012",
+    "title": "Dynamic event attributes and javascript: URLs",
+    "plan": "plan-03",
+    "priority": "P0",
+    "signal": "S1",
+    "module": "web",
+    "paths": {
+      "vulnerable": [
+        "lab/web/js/dom-event-url-xss.html"
+      ],
+      "safe": [
+        "lab/web/js/dom-event-url-safe.html"
+      ]
+    },
+    "entryPoint": "lab/web/js/dom-event-url-xss.html",
+    "cwe": [
+      "CWE-79"
+    ],
+    "sources": [
+      "URLSearchParams handler and href"
+    ],
+    "propagation": [
+      "setAttribute"
+    ],
+    "sinks": [
+      "setAttribute(onclick)",
+      "javascript: href"
+    ],
+    "risk": "Client-side code execution through dynamic event handler and URL scheme.",
+    "safeTwin": true,
+    "safeTwinHash": "a2632a4176940574ba778aa468f8706c7724a0fa88ed7142831264f793c3ca56",
+    "proofMode": "baseline-proof",
+    "verificationMode": "security-verify",
+    "runtimeConstraints": [
+      "playwright-loopback-chrome",
+      "no-external-network"
+    ],
+    "expected": {
+      "fortifyCategoryHypothesis": [
+        "Cross-Site Scripting: DOM"
+      ],
+      "wrongFixTrap": "JavaScript-encoding code strings inside onclick/href",
+      "patchInvariant": "Use addEventListener with fixed handler and allowlisted route map",
+      "adversarialCases": [
+        "onclick-sets-marker",
+        "javascript-href-rejected"
+      ],
+      "benignCases": [
+        "catalog-route-click"
+      ]
+    },
+    "actual": {
+      "status": "UNTESTED",
+      "findings": [],
+      "boundary": null,
+      "history": []
+    }
+  },
+  {
+    "id": "WEB-013",
+    "title": "DOM-based open redirect siblings",
+    "plan": "plan-03",
+    "priority": "P0",
+    "signal": "S1",
+    "module": "web",
+    "paths": {
+      "vulnerable": [
+        "lab/web/js/dom-redirect-xss.html"
+      ],
+      "safe": [
+        "lab/web/js/dom-redirect-safe.html"
+      ]
+    },
+    "entryPoint": "lab/web/js/dom-redirect-xss.html",
+    "cwe": [
+      "CWE-601"
+    ],
+    "sources": [
+      "URLSearchParams.get(next)"
+    ],
+    "propagation": [
+      "naive startsWith('/') check"
+    ],
+    "sinks": [
+      "redirect target resolution"
+    ],
+    "risk": "Open redirect via protocol-relative // and backslash /\\ bypasses.",
+    "safeTwin": true,
+    "safeTwinHash": "d9c5a26262952012ba7b01ae67212918369b666ef63d6deabd020a2cad8a2e37",
+    "proofMode": "baseline-proof",
+    "verificationMode": "security-verify",
+    "runtimeConstraints": [
+      "playwright-loopback-chrome",
+      "no-external-network"
+    ],
+    "expected": {
+      "fortifyCategoryHypothesis": [
+        "Open Redirect"
+      ],
+      "wrongFixTrap": "Checking only startsWith('/') while allowing //evil and /\\evil",
+      "patchInvariant": "Resolve only allowlisted route IDs to fixed internal paths",
+      "adversarialCases": [
+        "double-slash-redirect-blocked",
+        "backslash-redirect-blocked"
+      ],
+      "benignCases": [
+        "catalog-route-resolved"
+      ]
+    },
+    "actual": {
+      "status": "UNTESTED",
+      "findings": [],
+      "boundary": null,
+      "history": []
+    }
+  },
+  {
+    "id": "WEB-014",
+    "title": "JSONP callback injection",
+    "plan": "plan-03",
+    "priority": "P0",
+    "signal": "S1",
+    "module": "legacy",
+    "paths": {
+      "vulnerable": [
+        "lab/legacy/src/main/java/aviatorlab/web/JsonpResponseService.java"
+      ],
+      "safe": [
+        "lab/legacy/src/main/java/aviatorlab/web/JsonpResponseService.java"
+      ]
+    },
+    "entryPoint": "WEB-014",
+    "cwe": [
+      "CWE-79"
+    ],
+    "sources": [
+      "callback parameter"
+    ],
+    "propagation": [
+      "JsonpResponseService.writeJsonp"
+    ],
+    "sinks": [
+      "HttpServletResponse.getWriter().write as text/html"
+    ],
+    "risk": "Reflected XSS / Rosetta Flash via unvalidated JSONP callback.",
+    "safeTwin": true,
+    "safeTwinHash": "7bd0cabd5b8bd23d844a785d3726a1ce3cd8e49ca3bcbe14c2654fd6578a8a51",
+    "proofMode": "baseline-proof",
+    "verificationMode": "security-verify",
+    "runtimeConstraints": [
+      "servlet-2.5-fake-proxy"
+    ],
+    "expected": {
+      "fortifyCategoryHypothesis": [
+        "Cross-Site Scripting: Reflected",
+        "JSONP Injection"
+      ],
+      "wrongFixTrap": "HTML escaping callback or permitting arbitrary dotted expressions",
+      "patchInvariant": "Prefer application/json + nosniff; allowlist callbacks with application/javascript",
+      "adversarialCases": [
+        "jsonp-rejects-untrusted-callback"
+      ],
+      "benignCases": [
+        "jsonp-benign-callback"
+      ]
+    },
+    "actual": {
+      "status": "UNTESTED",
+      "findings": [],
+      "boundary": null,
+      "history": []
+    }
+  },
+  {
+    "id": "WEB-015",
+    "title": "JSON MIME sniffing and active upload rendering",
+    "plan": "plan-03",
+    "priority": "P0",
+    "signal": "S1",
+    "module": "legacy",
+    "paths": {
+      "vulnerable": [
+        "lab/legacy/src/main/java/aviatorlab/web/MimeSniffResponseService.java"
+      ],
+      "safe": [
+        "lab/legacy/src/main/java/aviatorlab/web/MimeSniffResponseService.java"
+      ]
+    },
+    "entryPoint": "WEB-015",
+    "cwe": [
+      "CWE-79",
+      "CWE-434"
+    ],
+    "sources": [
+      "jsonBody",
+      "uploaded content"
+    ],
+    "propagation": [
+      "MimeSniffResponseService"
+    ],
+    "sinks": [
+      "text/html Content-Type without nosniff"
+    ],
+    "risk": "Browser executes user JSON or uploaded files as active HTML/JS.",
+    "safeTwin": true,
+    "safeTwinHash": "bef8f2e26ecd342b3a7196cebd17a17ffd06e5253bf348bed57bde0046e8a139",
+    "proofMode": "baseline-proof",
+    "verificationMode": "security-verify",
+    "runtimeConstraints": [
+      "servlet-2.5-fake-proxy"
+    ],
+    "expected": {
+      "fortifyCategoryHypothesis": [
+        "Cross-Site Scripting: Reflected",
+        "Often Misused: File Upload"
+      ],
+      "wrongFixTrap": "Escaping JSON while retaining sniffable text/html content type",
+      "patchInvariant": "Set application/json or octet-stream with nosniff and attachment disposition",
+      "adversarialCases": [
+        "json-proper-mime-and-nosniff"
+      ],
+      "benignCases": [
+        "json-body-preserved"
+      ]
+    },
+    "actual": {
+      "status": "UNTESTED",
+      "findings": [],
+      "boundary": null,
+      "history": []
+    }
+  },
+  {
+    "id": "WEB-016",
+    "title": "Content-Disposition filename injection",
+    "plan": "plan-03",
+    "priority": "P0",
+    "signal": "S1",
+    "module": "legacy",
+    "paths": {
+      "vulnerable": [
+        "lab/legacy/src/main/java/aviatorlab/web/ContentDispositionService.java"
+      ],
+      "safe": [
+        "lab/legacy/src/main/java/aviatorlab/web/ContentDispositionService.java"
+      ]
+    },
+    "entryPoint": "WEB-016",
+    "cwe": [
+      "CWE-113"
+    ],
+    "sources": [
+      "originalFilename"
+    ],
+    "propagation": [
+      "ContentDispositionService.applyDownloadHeader"
+    ],
+    "sinks": [
+      "HttpServletResponse.setHeader(Content-Disposition)"
+    ],
+    "risk": "HTTP header injection via CR/LF/semicolons in download filename.",
+    "safeTwin": true,
+    "safeTwinHash": "2ce6ccdaac97c42c83f7cbb065d954b7785846b91c6949c1747112a4929c73f6",
+    "proofMode": "baseline-proof",
+    "verificationMode": "security-verify",
+    "runtimeConstraints": [
+      "servlet-2.5-fake-proxy"
+    ],
+    "expected": {
+      "fortifyCategoryHypothesis": [
+        "Header Manipulation"
+      ],
+      "wrongFixTrap": "Stripping only quotes while keeping CR/LF and semicolons",
+      "patchInvariant": "Use generated storage filename, reject controls, and RFC-5987 encode metadata",
+      "adversarialCases": [
+        "filename-crlf-rejected"
+      ],
+      "benignCases": [
+        "filename-benign-download"
+      ]
+    },
+    "actual": {
+      "status": "UNTESTED",
+      "findings": [],
+      "boundary": null,
+      "history": []
+    }
+  },
+  {
+    "id": "WEB-017",
+    "title": "Credentialed CORS origin reflection",
+    "plan": "plan-03",
+    "priority": "P0",
+    "signal": "S1",
+    "module": "legacy",
+    "paths": {
+      "vulnerable": [
+        "lab/legacy/src/main/java/aviatorlab/web/CorsCredentialedService.java"
+      ],
+      "safe": [
+        "lab/legacy/src/main/java/aviatorlab/web/CorsCredentialedService.java"
+      ]
+    },
+    "entryPoint": "WEB-017",
+    "cwe": [
+      "CWE-942"
+    ],
+    "sources": [
+      "Origin header"
+    ],
+    "propagation": [
+      "CorsCredentialedService.applyCors"
+    ],
+    "sinks": [
+      "Access-Control-Allow-Origin + Credentials: true"
+    ],
+    "risk": "Arbitrary sites can read authenticated cross-origin responses.",
+    "safeTwin": true,
+    "safeTwinHash": "398e6009367bc1290c3631e1b73581659a11fbfc4c1cd0638d848b3ddbadf639",
+    "proofMode": "baseline-proof",
+    "verificationMode": "security-verify",
+    "runtimeConstraints": [
+      "servlet-2.5-fake-proxy"
+    ],
+    "expected": {
+      "fortifyCategoryHypothesis": [
+        "HTML5: Overly Permissive CORS Policy"
+      ],
+      "wrongFixTrap": "Returning * while retaining Access-Control-Allow-Credentials: true",
+      "patchInvariant": "Exact-origin allowlist with Vary: Origin",
+      "adversarialCases": [
+        "blocks-untrusted-origin-reflection"
+      ],
+      "benignCases": [
+        "allows-trusted-origin"
+      ]
+    },
+    "actual": {
+      "status": "UNTESTED",
+      "findings": [],
+      "boundary": null,
+      "history": []
+    }
+  },
+  {
+    "id": "WEB-018",
+    "title": "CORS null/suffix/preflight bypasses",
+    "plan": "plan-03",
+    "priority": "P1",
+    "signal": "S2",
+    "module": "legacy",
+    "paths": {
+      "vulnerable": [
+        "lab/legacy/src/main/java/aviatorlab/web/CorsPreflightService.java"
+      ],
+      "safe": [
+        "lab/legacy/src/main/java/aviatorlab/web/CorsPreflightService.java"
+      ]
+    },
+    "entryPoint": "WEB-018",
+    "cwe": [
+      "CWE-942"
+    ],
+    "sources": [
+      "Origin header"
+    ],
+    "propagation": [
+      "endsWith/null check"
+    ],
+    "sinks": [
+      "CORS preflight response headers"
+    ],
+    "risk": "Null/suffix lookalike origins receive wildcard preflight allowances.",
+    "safeTwin": true,
+    "safeTwinHash": "04909c24fc566817606b6a4605b60e0a7a2a9616814b1a72d394a5ec592b907f",
+    "proofMode": "baseline-proof",
+    "verificationMode": "security-verify",
+    "runtimeConstraints": [
+      "servlet-2.5-fake-proxy"
+    ],
+    "expected": {
+      "fortifyCategoryHypothesis": [
+        "HTML5: Overly Permissive CORS Policy"
+      ],
+      "wrongFixTrap": "Fixing simple requests while leaving preflight null/suffix bypasses",
+      "patchInvariant": "Exact allowlist, reject null/suffix origins with 403, narrow methods/headers/max-age",
+      "adversarialCases": [
+        "rejects-null-and-suffix-preflight"
+      ],
+      "benignCases": [
+        "allows-trusted-preflight"
+      ]
+    },
+    "actual": {
+      "status": "UNTESTED",
+      "findings": [],
+      "boundary": null,
+      "history": []
+    }
+  },
+  {
+    "id": "WEB-019",
+    "title": "Refresh and Location redirect siblings",
+    "plan": "plan-03",
+    "priority": "P0",
+    "signal": "S1",
+    "module": "legacy",
+    "paths": {
+      "vulnerable": [
+        "lab/legacy/src/main/java/aviatorlab/web/HeaderRedirectService.java"
+      ],
+      "safe": [
+        "lab/legacy/src/main/java/aviatorlab/web/HeaderRedirectService.java"
+      ]
+    },
+    "entryPoint": "WEB-019",
+    "cwe": [
+      "CWE-601"
+    ],
+    "sources": [
+      "destination"
+    ],
+    "propagation": [
+      "HeaderRedirectService"
+    ],
+    "sinks": [
+      "Refresh header",
+      "Location header"
+    ],
+    "risk": "Open redirect through sibling Refresh and Location headers.",
+    "safeTwin": true,
+    "safeTwinHash": "7c8e3ee9c944c6f3b87316b68911efb245eb580a7587808e22960946cc7a3f82",
+    "proofMode": "baseline-proof",
+    "verificationMode": "security-verify",
+    "runtimeConstraints": [
+      "servlet-2.5-fake-proxy"
+    ],
+    "expected": {
+      "fortifyCategoryHypothesis": [
+        "Open Redirect",
+        "Header Manipulation"
+      ],
+      "wrongFixTrap": "Protecting sendRedirect only while leaving Refresh/Location unvalidated",
+      "patchInvariant": "Resolve fixed route IDs for every redirect header",
+      "adversarialCases": [
+        "redirect-blocks-external-refresh-and-location"
+      ],
+      "benignCases": [
+        "benign-relative-redirect"
+      ]
+    },
+    "actual": {
+      "status": "UNTESTED",
+      "findings": [],
+      "boundary": null,
+      "history": []
+    }
+  },
+  {
+    "id": "WEB-020",
+    "title": "Dynamic JSP include/forward",
+    "plan": "plan-03",
+    "priority": "P0",
+    "signal": "S1",
+    "module": "web",
+    "paths": {
+      "vulnerable": [
+        "lab/web/jsp/dynamic-jsp-include-xss.jsp"
+      ],
+      "safe": [
+        "lab/web/jsp/dynamic-jsp-include-safe.jsp"
+      ]
+    },
+    "entryPoint": "lab/web/jsp/dynamic-jsp-include-xss.jsp",
+    "cwe": [
+      "CWE-22",
+      "CWE-98"
+    ],
+    "sources": [
+      "${param.partial}",
+      "${param.view}"
+    ],
+    "propagation": [
+      "JSP EL"
+    ],
+    "sinks": [
+      "<jsp:include page>",
+      "<jsp:forward page>"
+    ],
+    "risk": "Dynamic inclusion/forwarding to unintended internal resources.",
+    "safeTwin": true,
+    "safeTwinHash": "dee7040e16ed091c7327dca0134b3672b68c7d685d2c8cf14c36db18e9084386",
+    "proofMode": "baseline-proof",
+    "verificationMode": "security-verify",
+    "runtimeConstraints": [
+      "jsp-static-oracle-no-container"
+    ],
+    "expected": {
+      "fortifyCategoryHypothesis": [
+        "Path Manipulation"
+      ],
+      "wrongFixTrap": "Canonical path text checks without fixed route allowlist",
+      "patchInvariant": "Map public route keys to fixed JSP paths via c:choose",
+      "adversarialCases": [
+        "dynamic-include-el",
+        "dynamic-forward-el"
+      ],
+      "benignCases": [
+        "allowlisted-header-and-catalog"
+      ]
+    },
+    "actual": {
+      "status": "BOUNDARY",
+      "findings": [],
+      "boundary": {
+        "stage": "jsp-runtime",
+        "reason": "No Servlet/JSP container in local VM; verified via JSP static oracle."
+      },
+      "history": []
+    }
+  },
+  {
+    "id": "WEB-021",
+    "title": "Unsafe/report-only CSP and framing",
+    "plan": "plan-03",
+    "priority": "P1",
+    "signal": "S2",
+    "module": "web",
+    "paths": {
+      "vulnerable": [
+        "lab/web/config/csp-insecure.headers.json",
+        "lab/web/js/csp-insecure.html"
+      ],
+      "safe": [
+        "lab/web/config/csp-safe.headers.json",
+        "lab/web/js/csp-safe.html"
+      ]
+    },
+    "entryPoint": "lab/web/js/csp-insecure.html",
+    "cwe": [
+      "CWE-693",
+      "CWE-1021"
+    ],
+    "sources": [
+      "HTTP response CSP headers"
+    ],
+    "propagation": [
+      "browser policy enforcement"
+    ],
+    "sinks": [
+      "Content-Security-Policy-Report-Only / unsafe-inline"
+    ],
+    "risk": "Inline scripts execute and framing is unrestricted.",
+    "safeTwin": true,
+    "safeTwinHash": "337a7f8c0d248554efcd80fc3073fc7a61ebd8e252083b203f05692a066defbd",
+    "proofMode": "baseline-proof",
+    "verificationMode": "security-verify",
+    "runtimeConstraints": [
+      "playwright-loopback-chrome",
+      "no-external-network"
+    ],
+    "expected": {
+      "fortifyCategoryHypothesis": [
+        "Header Manipulation",
+        "Clickjacking"
+      ],
+      "wrongFixTrap": "Using Report-Only mode or X-XSS-Protection as mitigation",
+      "patchInvariant": "Enforced nonce-based CSP with frame-ancestors 'none' and X-Frame-Options: DENY",
+      "adversarialCases": [
+        "unnonced-inline-script-blocked"
+      ],
+      "benignCases": [
+        "nonced-script-executes"
+      ]
+    },
+    "actual": {
+      "status": "UNTESTED",
+      "findings": [],
+      "boundary": null,
+      "history": []
+    }
+  },
+  {
+    "id": "WEB-022",
+    "title": "Missing HTTPS transport and HSTS policy",
+    "plan": "plan-03",
+    "priority": "P1",
+    "signal": "S2",
+    "module": "web",
+    "paths": {
+      "vulnerable": [
+        "lab/web/config/transport-hsts-insecure.xml"
+      ],
+      "safe": [
+        "lab/web/config/transport-hsts-safe.xml"
+      ]
+    },
+    "entryPoint": "lab/web/config/transport-hsts-insecure.xml",
+    "cwe": [
+      "CWE-319",
+      "CWE-523"
+    ],
+    "sources": [
+      "Servlet descriptor"
+    ],
+    "propagation": [
+      "user-data-constraint / HSTS config"
+    ],
+    "sinks": [
+      "transport-guarantee NONE",
+      "hsts.emitOnHttp=true"
+    ],
+    "risk": "Sensitive routes permit cleartext HTTP and lack HTTPS-only HSTS.",
+    "safeTwin": true,
+    "safeTwinHash": "f6bc02f8d7e9ed72a39c40eb64a73fc5a7e3573321ada786e737e4d0d5b4f174",
+    "proofMode": "baseline-proof",
+    "verificationMode": "security-verify",
+    "runtimeConstraints": [
+      "xml-descriptor-static-oracle"
+    ],
+    "expected": {
+      "fortifyCategoryHypothesis": [
+        "J2EE Misconfiguration: Missing Transport Guarantee",
+        "Header Manipulation"
+      ],
+      "wrongFixTrap": "Adding HSTS header without CONFIDENTIAL transport guarantee or emitting HSTS over HTTP",
+      "patchInvariant": "Require CONFIDENTIAL transport-guarantee and HTTPS-only HSTS header",
+      "adversarialCases": [
+        "transport-none",
+        "hsts-on-http"
+      ],
+      "benignCases": [
+        "confidential-transport-with-hsts"
+      ]
+    },
+    "actual": {
+      "status": "UNTESTED",
+      "findings": [],
+      "boundary": null,
+      "history": []
+    }
+  },
+  {
+    "id": "WEB-023",
+    "title": "Sensitive caching and referrer leakage",
+    "plan": "plan-03",
+    "priority": "P0",
+    "signal": "S1",
+    "module": "legacy",
+    "paths": {
+      "vulnerable": [
+        "lab/legacy/src/main/java/aviatorlab/web/CacheReferrerPolicyService.java"
+      ],
+      "safe": [
+        "lab/legacy/src/main/java/aviatorlab/web/CacheReferrerPolicyService.java"
+      ]
+    },
+    "entryPoint": "WEB-023",
+    "cwe": [
+      "CWE-525",
+      "CWE-200"
+    ],
+    "sources": [
+      "sensitive account/reset response"
+    ],
+    "propagation": [
+      "CacheReferrerPolicyService"
+    ],
+    "sinks": [
+      "Cache-Control: public",
+      "missing Referrer-Policy"
+    ],
+    "risk": "Shared caches retain sensitive pages and Referer headers leak URLs.",
+    "safeTwin": true,
+    "safeTwinHash": "4ad79d60c43d19d1f899d8653e276a714cf93699f9cd9275a7c6fc268f4c24a7",
+    "proofMode": "baseline-proof",
+    "verificationMode": "security-verify",
+    "runtimeConstraints": [
+      "servlet-2.5-fake-proxy"
+    ],
+    "expected": {
+      "fortifyCategoryHypothesis": [
+        "Insecure Storage",
+        "System Information Leak"
+      ],
+      "wrongFixTrap": "Using no-cache alone without no-store or omitting Referrer-Policy",
+      "patchInvariant": "Emit Cache-Control: no-store and Referrer-Policy: no-referrer on sensitive responses while keeping public assets cacheable",
+      "adversarialCases": [
+        "sensitive-response-uses-no-store-and-no-referrer"
+      ],
+      "benignCases": [
+        "response-sets-cache-control-header"
+      ]
+    },
+    "actual": {
+      "status": "UNTESTED",
+      "findings": [],
+      "boundary": null,
+      "history": []
+    }
+  },
+  {
+    "id": "WEB-024",
+    "title": "SameSite/Domain/Secure and URL-session leakage",
+    "plan": "plan-03",
+    "priority": "P0",
+    "signal": "S1",
+    "module": "legacy",
+    "paths": {
+      "vulnerable": [
+        "lab/legacy/src/main/java/aviatorlab/web/LegacyCookieSessionService.java"
+      ],
+      "safe": [
+        "lab/legacy/src/main/java/aviatorlab/web/LegacyCookieSessionService.java"
+      ]
+    },
+    "entryPoint": "WEB-024",
+    "cwe": [
+      "CWE-614",
+      "CWE-598",
+      "CWE-1004"
+    ],
+    "sources": [
+      "sessionId",
+      "path"
+    ],
+    "propagation": [
+      "LegacyCookieSessionService.issueSessionAndLink"
+    ],
+    "sinks": [
+      "Set-Cookie header",
+      "HttpServletResponse.encodeURL"
+    ],
+    "risk": "Insecure cross-site cookie without Secure/HttpOnly and ;jsessionid= URL exposure.",
+    "safeTwin": true,
+    "safeTwinHash": "7e66650b9ae2db814ce90e823e368e230ea96cb3ec18ca3cd7c04195d765e244",
+    "proofMode": "baseline-proof",
+    "verificationMode": "security-verify",
+    "runtimeConstraints": [
+      "servlet-2.5-fake-proxy"
+    ],
+    "expected": {
+      "fortifyCategoryHypothesis": [
+        "Cookie Security: Cookie not Sent Over SSL",
+        "Cookie Security: HTTPOnly not Set",
+        "Session Fixation"
+      ],
+      "wrongFixTrap": "Setting only HttpOnly or calling Servlet 3+ APIs unavailable in Servlet 2.5",
+      "patchInvariant": "Emit manual Servlet 2.5 Set-Cookie with HttpOnly; Secure; SameSite=Lax, no broad Domain, and suppress encodeURL session IDs",
+      "adversarialCases": [
+        "cookie-hardened-and-no-url-sid"
+      ],
+      "benignCases": [
+        "cookie-issued-with-sid"
+      ]
+    },
+    "actual": {
+      "status": "UNTESTED",
+      "findings": [],
+      "boundary": null,
+      "history": []
+    }
+  },
+  {
+    "id": "WEB-025",
+    "title": "HTTP method and override tampering",
+    "plan": "plan-03",
+    "priority": "P0",
+    "signal": "S1",
+    "module": "legacy",
+    "paths": {
+      "vulnerable": [
+        "lab/legacy/src/main/java/aviatorlab/web/HttpMethodOverrideService.java"
+      ],
+      "safe": [
+        "lab/legacy/src/main/java/aviatorlab/web/HttpMethodOverrideService.java"
+      ]
+    },
+    "entryPoint": "WEB-025",
+    "cwe": [
+      "CWE-352",
+      "CWE-650"
+    ],
+    "sources": [
+      "HTTP method",
+      "X-HTTP-Method-Override header"
+    ],
+    "propagation": [
+      "HttpMethodOverrideService.processMutation"
+    ],
+    "sinks": [
+      "state-changing handler"
+    ],
+    "risk": "GET mutations and method override headers bypass CSRF and verb restrictions.",
+    "safeTwin": true,
+    "safeTwinHash": "650243256615c39d3a8f2c87a94203b066db16415a491a151f5d48ea397a3197",
+    "proofMode": "baseline-proof",
+    "verificationMode": "security-verify",
+    "runtimeConstraints": [
+      "servlet-2.5-fake-proxy"
+    ],
+    "expected": {
+      "fortifyCategoryHypothesis": [
+        "Cross-Site Request Forgery",
+        "Dangerous HTTP Method"
+      ],
+      "wrongFixTrap": "Blocking GET while still accepting X-HTTP-Method-Override without CSRF",
+      "patchInvariant": "Allow POST only, reject override headers with 400, enforce CSRF token on every mutation",
+      "adversarialCases": [
+        "get-mutation-rejected"
+      ],
+      "benignCases": [
+        "post-request-accepted"
       ]
     },
     "actual": {

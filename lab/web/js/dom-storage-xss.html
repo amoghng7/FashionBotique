@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><title>WEB-009 Vulnerable Storage to outerHTML</title></head>
+<body>
+  <div id="slot"></div>
+  <script>
+    window.__xssTriggered = false;
+    var saved = window.localStorage.getItem("fb_banner") || "";
+    document.getElementById("slot").outerHTML = "<div id='slot'>" + saved + "</div>";
+  </script>
+</body>
+</html>

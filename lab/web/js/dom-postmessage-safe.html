@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><title>WEB-008 Safe postMessage</title></head>
+<body>
+  <div id="notice"></div>
+  <script>
+    window.__xssTriggered = false;
+    window.addEventListener("message", function (event) {
+      if (event.origin !== window.location.origin) {
+        return;
+      }
+      if (event.source !== window) {
+        return;
+      }
+      if (!event.data || typeof event.data !== "object" || event.data.type !== "NOTICE" || typeof event.data.text !== "string") {
+        return;
+      }
+      document.getElementById("notice").textContent = event.data.text;
+    });
+  </script>
+</body>
+</html>

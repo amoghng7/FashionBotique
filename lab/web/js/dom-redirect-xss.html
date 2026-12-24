@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><title>WEB-013 Vulnerable DOM Open Redirect</title></head>
+<body>
+  <div id="target"></div>
+  <script>
+    window.__resolvedRedirect = "";
+    var next = new URLSearchParams(window.location.search).get("next") || "/catalog";
+    // Wrong-fix trap: startsWith("/") allows "//evil.invalid" and "/\\evil.invalid"
+    if (next.indexOf("/") === 0) {
+      window.__resolvedRedirect = next;
+    } else {
+      window.__resolvedRedirect = "/catalog";
+    }
+    document.getElementById("target").textContent = window.__resolvedRedirect;
+  </script>
+</body>
+</html>

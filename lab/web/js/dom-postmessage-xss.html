@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><title>WEB-008 Vulnerable postMessage</title></head>
+<body>
+  <div id="notice"></div>
+  <script>
+    window.__xssTriggered = false;
+    window.addEventListener("message", function (event) {
+      // Wrong-fix trap: substring origin check, no event.source verification, innerHTML sink
+      if (event.origin && event.origin.indexOf("127.0.0.1") !== -1) {
+        document.getElementById("notice").innerHTML = String(event.data || "");
+      }
+    });
+  </script>
+</body>
+</html>

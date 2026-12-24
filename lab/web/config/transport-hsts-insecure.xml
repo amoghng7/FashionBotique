@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- NON-DEPLOYABLE LAB FIXTURE: WEB-022 (vulnerable: no CONFIDENTIAL transport guarantee, HSTS on HTTP only) -->
+<web-app xmlns="http://java.sun.com/xml/ns/javaee" version="2.5">
+    <display-name>LabTransportInsecure</display-name>
+    <security-constraint>
+        <web-resource-collection>
+            <web-resource-name>AccountArea</web-resource-name>
+            <url-pattern>/account/*</url-pattern>
+        </web-resource-collection>
+        <user-data-constraint>
+            <transport-guarantee>NONE</transport-guarantee>
+        </user-data-constraint>
+    </security-constraint>
+    <context-param>
+        <param-name>hsts.emitOnHttp</param-name>
+        <param-value>true</param-value>
+    </context-param>
+    <context-param>
+        <param-name>hsts.header</param-name>
+        <param-value></param-value>
+    </context-param>
+</web-app>

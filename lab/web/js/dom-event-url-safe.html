@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><title>WEB-012 Safe addEventListener and Route Map</title></head>
+<body>
+  <a id="cta" href="/catalog">Open</a>
+  <script>
+    window.__xssTriggered = false;
+    var ROUTES = { catalog: "/catalog", sale: "/sale" };
+    var params = new URLSearchParams(window.location.search);
+    var routeKey = params.get("href") || "catalog";
+    var cta = document.getElementById("cta");
+    cta.setAttribute("href", Object.prototype.hasOwnProperty.call(ROUTES, routeKey) ? ROUTES[routeKey] : "/catalog");
+    cta.addEventListener("click", function (ev) {
+      ev.preventDefault();
+      document.body.setAttribute("data-clicked", cta.getAttribute("href"));
+    });
+  </script>
+</body>
+</html>

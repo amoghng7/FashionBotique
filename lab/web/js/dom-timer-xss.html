@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><title>WEB-011 Vulnerable String Timer</title></head>
+<body>
+  <div id="timerOut">pending</div>
+  <script>
+    window.__xssTriggered = false;
+    var payload = new URLSearchParams(window.location.search).get("task") || "done";
+    window.setTimeout("document.getElementById('timerOut').textContent = '" + payload + "'", 5);
+  </script>
+</body>
+</html>

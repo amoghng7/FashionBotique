@@ -37,6 +37,15 @@ public final class LegacyScenarioDispatcher {
         ids.add("INJ-003");
         ids.add("INJ-008");
         ids.add("INJ-019");
+        ids.add("WEB-014");
+        ids.add("WEB-015");
+        ids.add("WEB-016");
+        ids.add("WEB-017");
+        ids.add("WEB-018");
+        ids.add("WEB-019");
+        ids.add("WEB-023");
+        ids.add("WEB-024");
+        ids.add("WEB-025");
         REGISTERED_IDS = Collections.unmodifiableSet(ids);
     }
 

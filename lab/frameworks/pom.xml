@@ -17,5 +17,6 @@
 
     <modules>
         <module>injection</module>
+        <module>web</module>
     </modules>
 </project>

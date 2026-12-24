@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><title>WEB-013 Safe Allowlisted Redirect</title></head>
+<body>
+  <div id="target"></div>
+  <script>
+    window.__resolvedRedirect = "";
+    var ROUTES = { catalog: "/catalog", cart: "/cart", home: "/home" };
+    var next = new URLSearchParams(window.location.search).get("next") || "catalog";
+    window.__resolvedRedirect = Object.prototype.hasOwnProperty.call(ROUTES, next) ? ROUTES[next] : "/catalog";
+    document.getElementById("target").textContent = window.__resolvedRedirect;
+  </script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><title>WEB-007 Safe textContent</title></head>
+<body>
+  <div id="out"><span id="written"></span></div>
+  <script>
+    window.__xssTriggered = false;
+    var params = new URLSearchParams(window.location.search);
+    var msg = params.get("msg") || "";
+    document.getElementById("written").textContent = msg;
+  </script>
+</body>
+</html>

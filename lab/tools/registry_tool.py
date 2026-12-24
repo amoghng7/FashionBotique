@@ -303,18 +303,27 @@ def cmd_check_dispatcher(args: argparse.Namespace) -> int:
     scenarios = data["scenarios"]
 
     module_dispatchers = {
-        "legacy": repo_root / "lab/legacy/src/main/java/aviatorlab/LegacyScenarioDispatcher.java",
-        "jdk25": repo_root / "lab/jdk25/src/main/java/aviatorlab/Jdk25ScenarioDispatcher.java",
-        "frameworks": repo_root / "lab/frameworks/injection/src/main/java/aviatorlab/frameworks/injection/FrameworksInjectionDispatcher.java",
+        "legacy": [repo_root / "lab/legacy/src/main/java/aviatorlab/LegacyScenarioDispatcher.java"],
+        "jdk25": [repo_root / "lab/jdk25/src/main/java/aviatorlab/Jdk25ScenarioDispatcher.java"],
+        "frameworks": [
+            repo_root / "lab/frameworks/injection/src/main/java/aviatorlab/frameworks/injection/FrameworksInjectionDispatcher.java",
+            repo_root / "lab/frameworks/web/src/main/java/aviatorlab/frameworks/web/FrameworksWebDispatcher.java",
+        ],
     }
     errors: list[str] = []
-    for mod, disp_path in module_dispatchers.items():
-        if not disp_path.exists():
-            if mod == "frameworks":
+    for mod, disp_paths in module_dispatchers.items():
+        actual_ids: set[str] = set()
+        found_any = False
+        for disp_path in disp_paths:
+            if not disp_path.exists():
+                if mod == "frameworks":
+                    continue
+                errors.append(f"Missing dispatcher for module '{mod}': {disp_path}")
                 continue
-            errors.append(f"Missing dispatcher for module '{mod}': {disp_path}")
+            found_any = True
+            actual_ids.update(extract_dispatcher_ids(disp_path))
+        if mod == "frameworks" and not found_any:
             continue
-        actual_ids = extract_dispatcher_ids(disp_path)
         expected_ids = {s["entryPoint"] for s in scenarios if s["module"] == mod}
         missing = sorted(expected_ids - actual_ids)
         extra = sorted(actual_ids - expected_ids)
@@ -326,7 +335,7 @@ def cmd_check_dispatcher(args: argparse.Namespace) -> int:
         for err in errors:
             print(f"[ERROR] {err}", file=sys.stderr)
         return 1
-    print("DISPATCHER CHECK OK: registry entry points match legacy and jdk25 dispatchers")
+    print("DISPATCHER CHECK OK: registry entry points match legacy, jdk25, and frameworks dispatchers")
     return 0
 
 

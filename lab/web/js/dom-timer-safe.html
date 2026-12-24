@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><title>WEB-011 Safe Closure Timer</title></head>
+<body>
+  <div id="timerOut">pending</div>
+  <script>
+    window.__xssTriggered = false;
+    var payload = new URLSearchParams(window.location.search).get("task") || "done";
+    window.setTimeout(function (value) {
+      document.getElementById("timerOut").textContent = String(value);
+    }, 5, payload);
+  </script>
+</body>
+</html>

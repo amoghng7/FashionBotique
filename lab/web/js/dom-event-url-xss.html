@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><title>WEB-012 Vulnerable Event Attribute and javascript: URL</title></head>
+<body>
+  <a id="cta" href="#">Open</a>
+  <script>
+    window.__xssTriggered = false;
+    var params = new URLSearchParams(window.location.search);
+    var handler = params.get("handler") || "";
+    var target = params.get("href") || "#";
+    var cta = document.getElementById("cta");
+    if (handler) { cta.setAttribute("onclick", handler); }
+    cta.setAttribute("href", target);
+  </script>
+</body>
+</html>

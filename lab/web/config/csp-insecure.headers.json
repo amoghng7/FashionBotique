@@ -1,0 +1,7 @@
+{
+  "scenarioId": "WEB-021",
+  "variant": "vulnerable",
+  "headers": {
+    "Content-Security-Policy-Report-Only": "default-src 'self' 'unsafe-inline' 'unsafe-eval' *"
+  }
+}
