@@ -305,10 +305,13 @@ def cmd_check_dispatcher(args: argparse.Namespace) -> int:
     module_dispatchers = {
         "legacy": repo_root / "lab/legacy/src/main/java/aviatorlab/LegacyScenarioDispatcher.java",
         "jdk25": repo_root / "lab/jdk25/src/main/java/aviatorlab/Jdk25ScenarioDispatcher.java",
+        "frameworks": repo_root / "lab/frameworks/injection/src/main/java/aviatorlab/frameworks/injection/FrameworksInjectionDispatcher.java",
     }
     errors: list[str] = []
     for mod, disp_path in module_dispatchers.items():
         if not disp_path.exists():
+            if mod == "frameworks":
+                continue
             errors.append(f"Missing dispatcher for module '{mod}': {disp_path}")
             continue
         actual_ids = extract_dispatcher_ids(disp_path)

@@ -13,5 +13,9 @@
     <artifactId>aviator-lab-frameworks</artifactId>
     <packaging>pom</packaging>
     <name>FashionBotique Aviator Lab — Optional Frameworks</name>
-    <description>Placeholder aggregator for optional framework modules (JPA, Mongo, EL, Spring, Struts 2, Templates, Mail, JWT/OIDC/SAML, JAXB, Jackson, SnakeYAML, XStream).</description>
+    <description>Optional framework-specific vulnerability modules (activated via -Pframeworks).</description>
+
+    <modules>
+        <module>injection</module>
+    </modules>
 </project>

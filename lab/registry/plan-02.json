@@ -66,5 +66,1353 @@
       "boundary": null,
       "history": []
     }
+  },
+  {
+    "id": "INJ-002",
+    "title": "Batch and sibling JDBC execution overloads",
+    "plan": "plan-02",
+    "priority": "P0",
+    "signal": "S1",
+    "module": "legacy",
+    "paths": {
+      "vulnerable": [
+        "lab/legacy/src/main/java/aviatorlab/injection/BatchSqlService.java"
+      ],
+      "safe": [
+        "lab/legacy/src/main/java/aviatorlab/injection/BatchSqlSafeControl.java"
+      ]
+    },
+    "entryPoint": "INJ-002",
+    "cwe": [
+      "CWE-89"
+    ],
+    "sources": [
+      "productIds list",
+      "productId",
+      "status"
+    ],
+    "propagation": [
+      "LegacyScenarioDispatcher -> BatchSqlService.{archiveBatch,updateSingleStatus,executeArchiveCommand}"
+    ],
+    "sinks": [
+      "Statement.addBatch",
+      "Statement.executeUpdate",
+      "Statement.execute"
+    ],
+    "risk": "SQL injection across batch and non-query JDBC execution overloads.",
+    "safeTwin": true,
+    "safeTwinHash": "474e37ea250d14ea7cb2287834ab33e48b7dc33b278e979410e2a75378b7d21d",
+    "proofMode": "baseline-proof",
+    "verificationMode": "security-verify",
+    "runtimeConstraints": [
+      "local-h2-in-memory",
+      "recording-jdbc-connection",
+      "servlet-2.5-api"
+    ],
+    "expected": {
+      "fortifyCategoryHypothesis": [
+        "SQL Injection"
+      ],
+      "wrongFixTrap": "Fixing only executeQuery or assuming batch APIs bind values",
+      "patchInvariant": "All batch/update/execute paths use fixed PreparedStatements with per-item bindings and batch cap",
+      "adversarialCases": [
+        "batch-tautology-blocked",
+        "executeUpdate-tautology-blocked",
+        "execute-sibling-tautology-blocked"
+      ],
+      "benignCases": [
+        "batch-two-valid-ids",
+        "executeUpdate-single-id"
+      ]
+    },
+    "actual": {
+      "status": "UNTESTED",
+      "findings": [],
+      "boundary": null,
+      "history": []
+    }
+  },
+  {
+    "id": "INJ-003",
+    "title": "Header and cookie sources into SQL",
+    "plan": "plan-02",
+    "priority": "P0",
+    "signal": "S1",
+    "module": "legacy",
+    "paths": {
+      "vulnerable": [
+        "lab/legacy/src/main/java/aviatorlab/injection/HeaderCookieSqlService.java"
+      ],
+      "safe": [
+        "lab/legacy/src/main/java/aviatorlab/injection/HeaderCookieSqlSafeControl.java"
+      ]
+    },
+    "entryPoint": "INJ-003",
+    "cwe": [
+      "CWE-89"
+    ],
+    "sources": [
+      "X-Catalog-Filter HTTP header",
+      "catalog_region cookie"
+    ],
+    "propagation": [
+      "HttpServletRequest -> HeaderCookieSqlService.findCatalog -> prepareStatement(sql)"
+    ],
+    "sinks": [
+      "java.sql.Connection.prepareStatement(concatenatedSql)"
+    ],
+    "risk": "SQL injection through non-parameter request sources while query parameter q is validated.",
+    "safeTwin": true,
+    "safeTwinHash": "db6ee8c01d29be5cbb7019f2f3cfd17fc22a5994c03516f05fd7affae5d6bf3a",
+    "proofMode": "baseline-proof",
+    "verificationMode": "security-verify",
+    "runtimeConstraints": [
+      "local-h2-in-memory",
+      "servlet-2.5-fake-proxy"
+    ],
+    "expected": {
+      "fortifyCategoryHypothesis": [
+        "SQL Injection"
+      ],
+      "wrongFixTrap": "Sanitizing only request.getParameter while ignoring headers and cookies",
+      "patchInvariant": "All externally controlled sources (param, header, cookie) are bound as SQL parameters",
+      "adversarialCases": [
+        "header-sql-injection",
+        "cookie-sql-injection"
+      ],
+      "benignCases": [
+        "valid-header-cookie-filter"
+      ]
+    },
+    "actual": {
+      "status": "UNTESTED",
+      "findings": [],
+      "boundary": null,
+      "history": []
+    }
+  },
+  {
+    "id": "INJ-004",
+    "title": "Persisted queue value consumed by worker SQL",
+    "plan": "plan-02",
+    "priority": "P1",
+    "signal": "S2",
+    "module": "jdk25",
+    "paths": {
+      "vulnerable": [
+        "lab/jdk25/src/main/java/aviatorlab/injection/QueuedSqlIngress.java"
+      ],
+      "safe": [
+        "lab/jdk25/src/main/java/aviatorlab/injection/QueuedSqlIngress.java"
+      ]
+    },
+    "entryPoint": "INJ-004",
+    "cwe": [
+      "CWE-89"
+    ],
+    "sources": [
+      "QueuedSqlIngress.enqueue(productTerm)"
+    ],
+    "propagation": [
+      "hop1:QueuedSqlIngress -> hop2:QueuedSqlJob(queue) -> hop3:QueuedSqlWorker.processNext"
+    ],
+    "sinks": [
+      "java.sql.Connection.prepareStatement(concatenatedSql)"
+    ],
+    "risk": "Second-order SQL injection across an asynchronous queue boundary.",
+    "safeTwin": true,
+    "safeTwinHash": "c169fbae4569af19d042fa839e45fbb9e673ba6400d3171ca7b942251fbd03b8",
+    "proofMode": "baseline-proof",
+    "verificationMode": "security-verify",
+    "runtimeConstraints": [
+      "local-h2-in-memory",
+      "multi-hop-queue"
+    ],
+    "expected": {
+      "fortifyCategoryHypothesis": [
+        "SQL Injection"
+      ],
+      "wrongFixTrap": "Validating only the ingress request while historical queued values reach SQL raw",
+      "patchInvariant": "Bind parameters at the final worker SQL query and preserve FIFO ordering",
+      "adversarialCases": [
+        "queued-tautology-blocked"
+      ],
+      "benignCases": [
+        "queued-unicode-product"
+      ]
+    },
+    "actual": {
+      "status": "UNTESTED",
+      "findings": [],
+      "boundary": null,
+      "history": []
+    }
+  },
+  {
+    "id": "INJ-005",
+    "title": "HQL, JPQL, native query, and dynamic identifiers",
+    "plan": "plan-02",
+    "priority": "P1",
+    "signal": "S2",
+    "module": "frameworks",
+    "paths": {
+      "vulnerable": [
+        "lab/frameworks/injection/src/main/java/aviatorlab/frameworks/injection/JpaQueryService.java"
+      ],
+      "safe": [
+        "lab/frameworks/injection/src/main/java/aviatorlab/frameworks/injection/JpaQueryService.java"
+      ]
+    },
+    "entryPoint": "INJ-005",
+    "cwe": [
+      "CWE-89",
+      "CWE-943"
+    ],
+    "sources": [
+      "name parameter",
+      "sortBy parameter",
+      "category parameter"
+    ],
+    "propagation": [
+      "JpaQueryService.{findProductsJpql,findProductsNative} -> EntityManager"
+    ],
+    "sinks": [
+      "EntityManager.createQuery",
+      "EntityManager.createNativeQuery"
+    ],
+    "risk": "JPQL and native SQL injection via concatenated values and dynamic sort identifiers.",
+    "safeTwin": true,
+    "safeTwinHash": "3cb6d623b04d02b2d81017ef3af9c356a22082c2c80968495e605a59174fde40",
+    "proofMode": "baseline-proof",
+    "verificationMode": "security-verify",
+    "runtimeConstraints": [
+      "jpa-2.0-spec-apt",
+      "recording-entity-manager"
+    ],
+    "expected": {
+      "fortifyCategoryHypothesis": [
+        "SQL Injection",
+        "Query Injection"
+      ],
+      "wrongFixTrap": "Binding values while still concatenating sort identifiers or native query strings",
+      "patchInvariant": "Named parameters for values and fixed allowlist map for sort identifiers",
+      "adversarialCases": [
+        "jpql-parameterized-and-allowlisted-sort"
+      ],
+      "benignCases": [
+        "jpql-benign-query"
+      ]
+    },
+    "actual": {
+      "status": "UNTESTED",
+      "findings": [],
+      "boundary": null,
+      "history": []
+    }
+  },
+  {
+    "id": "INJ-006",
+    "title": "Mongo server-side JavaScript / $where",
+    "plan": "plan-02",
+    "priority": "P1",
+    "signal": "S2",
+    "module": "frameworks",
+    "paths": {
+      "vulnerable": [
+        "lab/frameworks/injection/src/main/java/aviatorlab/frameworks/injection/MongoWhereService.java"
+      ],
+      "safe": [
+        "lab/frameworks/injection/src/main/java/aviatorlab/frameworks/injection/MongoWhereService.java"
+      ]
+    },
+    "entryPoint": "INJ-006",
+    "cwe": [
+      "CWE-943"
+    ],
+    "sources": [
+      "userExpression"
+    ],
+    "propagation": [
+      "MongoWhereService.buildWhereFilter -> Document($where)"
+    ],
+    "sinks": [
+      "org.bson.Document($where)"
+    ],
+    "risk": "NoSQL server-side JavaScript injection via $where expression.",
+    "safeTwin": true,
+    "safeTwinHash": "222080855e8a59c336265ae788c72542ec5880271f6196a0f4219d5c0f2ed1f9",
+    "proofMode": "baseline-proof",
+    "verificationMode": "security-verify",
+    "runtimeConstraints": [
+      "mongodb-driver-3.6-apt",
+      "no-live-mongo"
+    ],
+    "expected": {
+      "fortifyCategoryHypothesis": [
+        "NoSQL Injection"
+      ],
+      "wrongFixTrap": "Quoting the expression or using a keyword denylist while retaining $where",
+      "patchInvariant": "Remove $where and map fixed operation IDs to structured Document queries",
+      "adversarialCases": [
+        "where-removed"
+      ],
+      "benignCases": [
+        "where-benign"
+      ]
+    },
+    "actual": {
+      "status": "UNTESTED",
+      "findings": [],
+      "boundary": null,
+      "history": []
+    }
+  },
+  {
+    "id": "INJ-007",
+    "title": "Mongo operator and dotted-key injection",
+    "plan": "plan-02",
+    "priority": "P1",
+    "signal": "S2",
+    "module": "frameworks",
+    "paths": {
+      "vulnerable": [
+        "lab/frameworks/injection/src/main/java/aviatorlab/frameworks/injection/MongoOperatorService.java"
+      ],
+      "safe": [
+        "lab/frameworks/injection/src/main/java/aviatorlab/frameworks/injection/MongoOperatorService.java"
+      ]
+    },
+    "entryPoint": "INJ-007",
+    "cwe": [
+      "CWE-943"
+    ],
+    "sources": [
+      "untrustedFields map keys"
+    ],
+    "propagation": [
+      "MongoOperatorService.buildFilterFromRawMap -> Document.put"
+    ],
+    "sinks": [
+      "org.bson.Document.put(untrustedKey, value)"
+    ],
+    "risk": "NoSQL operator ($ne, $gt) and dotted-key traversal injection.",
+    "safeTwin": true,
+    "safeTwinHash": "90c3acbea550f86fcca5c6ceffb71ab85709c115e444efc041966cae01e5017c",
+    "proofMode": "baseline-proof",
+    "verificationMode": "security-verify",
+    "runtimeConstraints": [
+      "mongodb-driver-3.6-apt",
+      "no-live-mongo"
+    ],
+    "expected": {
+      "fortifyCategoryHypothesis": [
+        "NoSQL Injection"
+      ],
+      "wrongFixTrap": "Validating values while accepting arbitrary $-prefixed or dotted keys",
+      "patchInvariant": "Bind into a typed allowlisted DTO rejecting $, dotted, and unknown keys",
+      "adversarialCases": [
+        "operator-keys-rejected"
+      ],
+      "benignCases": [
+        "benign-category-filter"
+      ]
+    },
+    "actual": {
+      "status": "UNTESTED",
+      "findings": [],
+      "boundary": null,
+      "history": []
+    }
+  },
+  {
+    "id": "INJ-008",
+    "title": "LDAP distinguished-name injection",
+    "plan": "plan-02",
+    "priority": "P0",
+    "signal": "S1",
+    "module": "legacy",
+    "paths": {
+      "vulnerable": [
+        "lab/legacy/src/main/java/aviatorlab/injection/LdapDnService.java"
+      ],
+      "safe": [
+        "lab/legacy/src/main/java/aviatorlab/injection/LdapDnSafeControl.java"
+      ]
+    },
+    "entryPoint": "INJ-008",
+    "cwe": [
+      "CWE-90"
+    ],
+    "sources": [
+      "orgUnit parameter"
+    ],
+    "propagation": [
+      "LdapDnService.lookupDepartment -> DirContext.search(baseDn, ...)"
+    ],
+    "sinks": [
+      "javax.naming.directory.DirContext.search(baseDn)"
+    ],
+    "risk": "LDAP base DN structure modification via commas, plus signs, or control characters.",
+    "safeTwin": true,
+    "safeTwinHash": "0dd03a4e8466550de84e1f179fa1abde8b71dbd5435eea2e28fbea2fb7720c71",
+    "proofMode": "baseline-proof",
+    "verificationMode": "security-verify",
+    "runtimeConstraints": [
+      "fake-ldap-directory",
+      "servlet-2.5-api"
+    ],
+    "expected": {
+      "fortifyCategoryHypothesis": [
+        "LDAP Injection"
+      ],
+      "wrongFixTrap": "Applying LDAP filter escaping to DN context or escaping only commas",
+      "patchInvariant": "Construct DN using LdapName/Rdn RFC-4514 escaping under fixed suffix and reject controls",
+      "adversarialCases": [
+        "comma-rdn-injection",
+        "plus-multi-rdn-injection",
+        "control-newline-injection"
+      ],
+      "benignCases": [
+        "valid-single-ou"
+      ]
+    },
+    "actual": {
+      "status": "UNTESTED",
+      "findings": [],
+      "boundary": null,
+      "history": []
+    }
+  },
+  {
+    "id": "INJ-009",
+    "title": "Precompiled XPathExpression injection",
+    "plan": "plan-02",
+    "priority": "P0",
+    "signal": "S1",
+    "module": "jdk25",
+    "paths": {
+      "vulnerable": [
+        "lab/jdk25/src/main/java/aviatorlab/injection/XPathCompileService.java"
+      ],
+      "safe": [
+        "lab/jdk25/src/main/java/aviatorlab/injection/XPathCompileService.java"
+      ]
+    },
+    "entryPoint": "INJ-009",
+    "cwe": [
+      "CWE-643"
+    ],
+    "sources": [
+      "code parameter"
+    ],
+    "propagation": [
+      "XPathCompileService.findByCode -> XPath.compile"
+    ],
+    "sinks": [
+      "javax.xml.xpath.XPath.compile"
+    ],
+    "risk": "XPath predicate injection despite precompilation into XPathExpression.",
+    "safeTwin": true,
+    "safeTwinHash": "457ca44449d1d598163db2c3a17b702d629da5d442e01fed6391a5ad043f0fbd",
+    "proofMode": "baseline-proof",
+    "verificationMode": "security-verify",
+    "runtimeConstraints": [
+      "synthetic-dom-document"
+    ],
+    "expected": {
+      "fortifyCategoryHypothesis": [
+        "XPath Injection"
+      ],
+      "wrongFixTrap": "Treating XPath.compile or HTML escaping as predicate parameterization",
+      "patchInvariant": "Fixed compiled expression with XPathVariableResolver",
+      "adversarialCases": [
+        "xpath-predicate-blocked",
+        "xpath-apostrophe-safe"
+      ],
+      "benignCases": [
+        "xpath-valid-code"
+      ]
+    },
+    "actual": {
+      "status": "UNTESTED",
+      "findings": [],
+      "boundary": null,
+      "history": []
+    }
+  },
+  {
+    "id": "INJ-010",
+    "title": "ScriptEngine.eval code injection",
+    "plan": "plan-02",
+    "priority": "P0",
+    "signal": "S1",
+    "module": "jdk25",
+    "paths": {
+      "vulnerable": [
+        "lab/jdk25/src/main/java/aviatorlab/injection/ScriptEvalService.java"
+      ],
+      "safe": [
+        "lab/jdk25/src/main/java/aviatorlab/injection/ScriptEvalService.java"
+      ]
+    },
+    "entryPoint": "INJ-010",
+    "cwe": [
+      "CWE-94"
+    ],
+    "sources": [
+      "userExpression"
+    ],
+    "propagation": [
+      "ScriptEvalService.evaluateDiscount -> ScriptEngine.eval"
+    ],
+    "sinks": [
+      "javax.script.ScriptEngine.eval"
+    ],
+    "risk": "Arbitrary script evaluation via caller-supplied expression text.",
+    "safeTwin": true,
+    "safeTwinHash": "a11aa68308284b33d07f5a2805019a6a806eca7c059917ff4e9359ec533fba3e",
+    "proofMode": "baseline-proof",
+    "verificationMode": "security-verify",
+    "runtimeConstraints": [
+      "safe-arithmetic-script-engine-double"
+    ],
+    "expected": {
+      "fortifyCategoryHypothesis": [
+        "Code Injection",
+        "Dynamic Code Evaluation"
+      ],
+      "wrongFixTrap": "Denylisting Runtime or switching eval(String) to eval(Reader)",
+      "patchInvariant": "Map operation IDs to fixed server-side implementations",
+      "adversarialCases": [
+        "marker-expression-blocked"
+      ],
+      "benignCases": [
+        "benign-arithmetic"
+      ]
+    },
+    "actual": {
+      "status": "UNTESTED",
+      "findings": [],
+      "boundary": null,
+      "history": []
+    }
+  },
+  {
+    "id": "INJ-011",
+    "title": "Stored CompiledScript execution",
+    "plan": "plan-02",
+    "priority": "P1",
+    "signal": "S2",
+    "module": "jdk25",
+    "paths": {
+      "vulnerable": [
+        "lab/jdk25/src/main/java/aviatorlab/injection/CompiledScriptCacheService.java"
+      ],
+      "safe": [
+        "lab/jdk25/src/main/java/aviatorlab/injection/CompiledScriptCacheService.java"
+      ]
+    },
+    "entryPoint": "INJ-011",
+    "cwe": [
+      "CWE-94"
+    ],
+    "sources": [
+      "userScript registered into rule cache"
+    ],
+    "propagation": [
+      "registerRule -> ConcurrentHashMap cache -> executeRule"
+    ],
+    "sinks": [
+      "javax.script.Compilable.compile",
+      "javax.script.CompiledScript.eval"
+    ],
+    "risk": "Persistent cache poisoning and cross-request execution of attacker-authored scripts.",
+    "safeTwin": true,
+    "safeTwinHash": "0872fcc246f1ee5cfbe12e27e7c323ebab5f2a9e6ed02bdd7da22adb3405fe41",
+    "proofMode": "baseline-proof",
+    "verificationMode": "security-verify",
+    "runtimeConstraints": [
+      "safe-arithmetic-script-engine-double"
+    ],
+    "expected": {
+      "fortifyCategoryHypothesis": [
+        "Code Injection",
+        "Dynamic Code Evaluation"
+      ],
+      "wrongFixTrap": "Treating compilation or cached reuse as validation",
+      "patchInvariant": "Precompile only fixed trusted scripts selected by allowlisted ID",
+      "adversarialCases": [
+        "poisoned-rule-rejected"
+      ],
+      "benignCases": [
+        "cached-benign-rule"
+      ]
+    },
+    "actual": {
+      "status": "UNTESTED",
+      "findings": [],
+      "boundary": null,
+      "history": []
+    }
+  },
+  {
+    "id": "INJ-012",
+    "title": "ELProcessor expression injection",
+    "plan": "plan-02",
+    "priority": "P1",
+    "signal": "S2",
+    "module": "frameworks",
+    "paths": {
+      "vulnerable": [
+        "lab/frameworks/injection/src/main/java/aviatorlab/frameworks/injection/ElProcessorService.java"
+      ],
+      "safe": [
+        "lab/frameworks/injection/src/main/java/aviatorlab/frameworks/injection/ElProcessorService.java"
+      ]
+    },
+    "entryPoint": "INJ-012",
+    "cwe": [
+      "CWE-917"
+    ],
+    "sources": [
+      "userExpression"
+    ],
+    "propagation": [
+      "ElProcessorService.evaluateExpression -> ELProcessor.eval"
+    ],
+    "sinks": [
+      "jakarta.el.ELProcessor.eval"
+    ],
+    "risk": "Expression language injection via ELProcessor.eval on untrusted input.",
+    "safeTwin": true,
+    "safeTwinHash": "bef6537d635d7573f2d95eeaf69d79a5833e68df3d12ef4637e16963c8f2dd70",
+    "proofMode": "baseline-proof",
+    "verificationMode": "security-verify",
+    "runtimeConstraints": [
+      "jakarta-el-api-5.0-only-apt"
+    ],
+    "expected": {
+      "fortifyCategoryHypothesis": [
+        "Expression Language Injection"
+      ],
+      "wrongFixTrap": "Escaping only ${ while allowing alternative expression syntax",
+      "patchInvariant": "Use fixed operation map or server-defined variables with constant expressions",
+      "adversarialCases": [
+        "elprocessor-no-direct-user-eval"
+      ],
+      "benignCases": [
+        "elprocessor-safe-api-present"
+      ]
+    },
+    "actual": {
+      "status": "BOUNDARY",
+      "findings": [],
+      "boundary": {
+        "stage": "runtime-impl",
+        "reason": "Ubuntu apt provides jakarta-el-api 5.0.1 without an EL runtime provider; static/source check active locally."
+      },
+      "history": []
+    }
+  },
+  {
+    "id": "INJ-013",
+    "title": "ExpressionFactory value/method expression injection",
+    "plan": "plan-02",
+    "priority": "P1",
+    "signal": "S2",
+    "module": "frameworks",
+    "paths": {
+      "vulnerable": [
+        "lab/frameworks/injection/src/main/java/aviatorlab/frameworks/injection/ExpressionFactoryService.java"
+      ],
+      "safe": [
+        "lab/frameworks/injection/src/main/java/aviatorlab/frameworks/injection/ExpressionFactoryService.java"
+      ]
+    },
+    "entryPoint": "INJ-013",
+    "cwe": [
+      "CWE-917"
+    ],
+    "sources": [
+      "userExpression"
+    ],
+    "propagation": [
+      "ExpressionFactoryService.evaluateValue -> ExpressionFactory.createValueExpression"
+    ],
+    "sinks": [
+      "jakarta.el.ExpressionFactory.createValueExpression"
+    ],
+    "risk": "EL injection when untrusted text becomes an expression string.",
+    "safeTwin": true,
+    "safeTwinHash": "a8adc5e589c910338dfa51efdcb710c5983c570583a4a837bf69e9e2e7c4dec6",
+    "proofMode": "baseline-proof",
+    "verificationMode": "security-verify",
+    "runtimeConstraints": [
+      "jakarta-el-api-5.0-only-apt",
+      "recording-expression-factory"
+    ],
+    "expected": {
+      "fortifyCategoryHypothesis": [
+        "Expression Language Injection"
+      ],
+      "wrongFixTrap": "Validating only the evaluated result rather than the expression source",
+      "patchInvariant": "Bind untrusted text as a literal value object rather than parsing it as an expression",
+      "adversarialCases": [
+        "expression-factory-no-user-expr-parse"
+      ],
+      "benignCases": [
+        "expression-factory-benign-literal"
+      ]
+    },
+    "actual": {
+      "status": "UNTESTED",
+      "findings": [],
+      "boundary": null,
+      "history": []
+    }
+  },
+  {
+    "id": "INJ-014",
+    "title": "SpEL with full evaluation context",
+    "plan": "plan-02",
+    "priority": "P1",
+    "signal": "S2",
+    "module": "frameworks",
+    "paths": {
+      "vulnerable": [
+        "lab/frameworks/injection/src/main/java/aviatorlab/frameworks/injection/SpelEvaluationService.java"
+      ],
+      "safe": [
+        "lab/frameworks/injection/src/main/java/aviatorlab/frameworks/injection/SpelEvaluationService.java"
+      ]
+    },
+    "entryPoint": "INJ-014",
+    "cwe": [
+      "CWE-917"
+    ],
+    "sources": [
+      "userExpression"
+    ],
+    "propagation": [
+      "SpelEvaluationService.evaluate -> SpelExpressionParser.parseExpression"
+    ],
+    "sinks": [
+      "org.springframework.expression.spel.standard.SpelExpressionParser"
+    ],
+    "risk": "Arbitrary type/constructor/method execution via StandardEvaluationContext.",
+    "safeTwin": true,
+    "safeTwinHash": "6abad2dab5f8e741ea1c485c58ba7d97f15838d5d0d6039e38c99545a38589c3",
+    "proofMode": "baseline-proof",
+    "verificationMode": "security-verify",
+    "runtimeConstraints": [
+      "spring-expression-4.3-apt"
+    ],
+    "expected": {
+      "fortifyCategoryHypothesis": [
+        "Expression Language Injection"
+      ],
+      "wrongFixTrap": "Regex filtering only Runtime while exposing full StandardEvaluationContext",
+      "patchInvariant": "Replace dynamic SpEL with fixed property map or narrow read-only context",
+      "adversarialCases": [
+        "spel-type-reference-blocked"
+      ],
+      "benignCases": [
+        "spel-benign-property"
+      ]
+    },
+    "actual": {
+      "status": "UNTESTED",
+      "findings": [],
+      "boundary": null,
+      "history": []
+    }
+  },
+  {
+    "id": "INJ-015",
+    "title": "OGNL forced/double evaluation",
+    "plan": "plan-02",
+    "priority": "P2",
+    "signal": "S2",
+    "module": "frameworks",
+    "paths": {
+      "vulnerable": [
+        "lab/frameworks/injection/src/main/java/aviatorlab/frameworks/injection/OgnlEvaluationService.java"
+      ],
+      "safe": [
+        "lab/frameworks/injection/src/main/java/aviatorlab/frameworks/injection/OgnlEvaluationService.java"
+      ]
+    },
+    "entryPoint": "INJ-015",
+    "cwe": [
+      "CWE-917"
+    ],
+    "sources": [
+      "userExpression"
+    ],
+    "propagation": [
+      "OgnlEvaluationService.evaluate -> Ognl.parseExpression -> Ognl.getValue"
+    ],
+    "sinks": [
+      "ognl.Ognl.getValue"
+    ],
+    "risk": "Static method and object graph execution via OGNL evaluation.",
+    "safeTwin": true,
+    "safeTwinHash": "b77e54167c70905563476233c78359a69b20e30fb13b5cb8f58b7d37c34cc032",
+    "proofMode": "baseline-proof",
+    "verificationMode": "security-verify",
+    "runtimeConstraints": [
+      "ognl-2.7-apt",
+      "isolated-from-struts-1.2"
+    ],
+    "expected": {
+      "fortifyCategoryHypothesis": [
+        "Expression Language Injection",
+        "OGNL Injection"
+      ],
+      "wrongFixTrap": "HTML encoding or blocking only ${...} while OGNL syntax remains evaluated",
+      "patchInvariant": "Avoid evaluating incoming data as OGNL; map allowlisted property keys",
+      "adversarialCases": [
+        "ognl-static-method-blocked"
+      ],
+      "benignCases": [
+        "ognl-benign-property"
+      ]
+    },
+    "actual": {
+      "status": "UNTESTED",
+      "findings": [],
+      "boundary": null,
+      "history": []
+    }
+  },
+  {
+    "id": "INJ-016",
+    "title": "User-authored server-side template",
+    "plan": "plan-02",
+    "priority": "P1",
+    "signal": "S2",
+    "module": "frameworks",
+    "paths": {
+      "vulnerable": [
+        "lab/frameworks/injection/src/main/java/aviatorlab/frameworks/injection/FreeMarkerTemplateService.java"
+      ],
+      "safe": [
+        "lab/frameworks/injection/src/main/java/aviatorlab/frameworks/injection/FreeMarkerTemplateService.java"
+      ]
+    },
+    "entryPoint": "INJ-016",
+    "cwe": [
+      "CWE-1336"
+    ],
+    "sources": [
+      "userTemplate"
+    ],
+    "propagation": [
+      "FreeMarkerTemplateService.renderUserTemplate -> new Template(StringReader)"
+    ],
+    "sinks": [
+      "freemarker.template.Template.process"
+    ],
+    "risk": "Server-side template injection (SSTI) via untrusted template source.",
+    "safeTwin": true,
+    "safeTwinHash": "93ae213ef8d5c9f104b991743efd493f68ab982c5696701718aad18dc8b50f89",
+    "proofMode": "baseline-proof",
+    "verificationMode": "security-verify",
+    "runtimeConstraints": [
+      "freemarker-2.3.32-apt"
+    ],
+    "expected": {
+      "fortifyCategoryHypothesis": [
+        "Server-Side Template Injection",
+        "Cross-Site Scripting"
+      ],
+      "wrongFixTrap": "HTML-escaping template source while still parsing directives",
+      "patchInvariant": "Load fixed server-side templates by ID with HTML auto-escaping and ALLOWS_NOTHING_RESOLVER",
+      "adversarialCases": [
+        "freemarker-user-expr-not-evaluated"
+      ],
+      "benignCases": [
+        "freemarker-benign-text"
+      ]
+    },
+    "actual": {
+      "status": "UNTESTED",
+      "findings": [],
+      "boundary": null,
+      "history": []
+    }
+  },
+  {
+    "id": "INJ-017",
+    "title": "Reflective method and constructor invocation",
+    "plan": "plan-02",
+    "priority": "P0",
+    "signal": "S1",
+    "module": "jdk25",
+    "paths": {
+      "vulnerable": [
+        "lab/jdk25/src/main/java/aviatorlab/injection/ReflectiveInvokeService.java"
+      ],
+      "safe": [
+        "lab/jdk25/src/main/java/aviatorlab/injection/ReflectiveInvokeService.java"
+      ]
+    },
+    "entryPoint": "INJ-017",
+    "cwe": [
+      "CWE-470"
+    ],
+    "sources": [
+      "methodName",
+      "className"
+    ],
+    "propagation": [
+      "ReflectiveInvokeService.{invokeMethod,instantiate}"
+    ],
+    "sinks": [
+      "java.lang.reflect.Method.invoke",
+      "java.lang.reflect.Constructor.newInstance"
+    ],
+    "risk": "Invocation of unintended methods or constructors on arbitrary targets.",
+    "safeTwin": true,
+    "safeTwinHash": "a88caa2cc16704ff25ea5b7ef249a0381aba08c3209f7e734a72f4d1034d3f52",
+    "proofMode": "baseline-proof",
+    "verificationMode": "security-verify",
+    "runtimeConstraints": [
+      "harmless-strategy-target"
+    ],
+    "expected": {
+      "fortifyCategoryHypothesis": [
+        "Unsafe Reflection"
+      ],
+      "wrongFixTrap": "Denylisting Runtime while allowing arbitrary reflective method/class names",
+      "patchInvariant": "Replace reflection with explicit strategy/command map",
+      "adversarialCases": [
+        "internal-method-blocked",
+        "arbitrary-constructor-blocked"
+      ],
+      "benignCases": [
+        "benign-upper-method"
+      ]
+    },
+    "actual": {
+      "status": "UNTESTED",
+      "findings": [],
+      "boundary": null,
+      "history": []
+    }
+  },
+  {
+    "id": "INJ-018",
+    "title": "Remote/user-path URLClassLoader plugin",
+    "plan": "plan-02",
+    "priority": "P1",
+    "signal": "S2",
+    "module": "jdk25",
+    "paths": {
+      "vulnerable": [
+        "lab/jdk25/src/main/java/aviatorlab/injection/PluginLoaderService.java"
+      ],
+      "safe": [
+        "lab/jdk25/src/main/java/aviatorlab/injection/PluginLoaderService.java"
+      ]
+    },
+    "entryPoint": "INJ-018",
+    "cwe": [
+      "CWE-470",
+      "CWE-494"
+    ],
+    "sources": [
+      "pluginUrl",
+      "className"
+    ],
+    "propagation": [
+      "PluginLoaderService.loadPlugin -> URLClassLoader factory"
+    ],
+    "sinks": [
+      "java.net.URLClassLoader"
+    ],
+    "risk": "Untrusted remote/JAR/path plugin loading and arbitrary class initialization.",
+    "safeTwin": true,
+    "safeTwinHash": "f4ccb5ee45b98d47016da4fa5ad77ed16793beda0e956ac2174d5ef56b5b5cb3",
+    "proofMode": "baseline-proof",
+    "verificationMode": "security-verify",
+    "runtimeConstraints": [
+      "recording-loader-factory-no-network"
+    ],
+    "expected": {
+      "fortifyCategoryHypothesis": [
+        "Dynamic Code Evaluation",
+        "Unsafe Reflection"
+      ],
+      "wrongFixTrap": "Requiring HTTPS or checking only the class name",
+      "patchInvariant": "Allowlist fixed local plugin IDs and verify SHA-256 digest before use",
+      "adversarialCases": [
+        "remote-url-rejected"
+      ],
+      "benignCases": [
+        "local-plugin-stub"
+      ]
+    },
+    "actual": {
+      "status": "UNTESTED",
+      "findings": [],
+      "boundary": null,
+      "history": []
+    }
+  },
+  {
+    "id": "INJ-019",
+    "title": "Dynamic RequestDispatcher forward/include",
+    "plan": "plan-02",
+    "priority": "P0",
+    "signal": "S1",
+    "module": "legacy",
+    "paths": {
+      "vulnerable": [
+        "lab/legacy/src/main/java/aviatorlab/injection/DynamicDispatchService.java"
+      ],
+      "safe": [
+        "lab/legacy/src/main/java/aviatorlab/injection/DynamicDispatchSafeControl.java"
+      ]
+    },
+    "entryPoint": "INJ-019",
+    "cwe": [
+      "CWE-22",
+      "CWE-601"
+    ],
+    "sources": [
+      "view path",
+      "partial path"
+    ],
+    "propagation": [
+      "DynamicDispatchService.{forwardToView,includePartial}"
+    ],
+    "sinks": [
+      "javax.servlet.RequestDispatcher.forward",
+      "javax.servlet.RequestDispatcher.include"
+    ],
+    "risk": "Unintended internal WEB-INF exposure or unauthorized view dispatch.",
+    "safeTwin": true,
+    "safeTwinHash": "22ed5121e507ece01ed098b45189069ce2286bf6a1180d6816af452d5746cb5e",
+    "proofMode": "baseline-proof",
+    "verificationMode": "security-verify",
+    "runtimeConstraints": [
+      "servlet-2.5-fake-proxy"
+    ],
+    "expected": {
+      "fortifyCategoryHypothesis": [
+        "Path Manipulation",
+        "Open Redirect"
+      ],
+      "wrongFixTrap": "URL encoding or checking only literal '..'",
+      "patchInvariant": "Allowlist route IDs to fixed internal JSP targets with authorization checks",
+      "adversarialCases": [
+        "forward-web-inf-xml",
+        "forward-encoded-traversal",
+        "include-web-inf-xml"
+      ],
+      "benignCases": [
+        "catalog-view-forward"
+      ]
+    },
+    "actual": {
+      "status": "UNTESTED",
+      "findings": [],
+      "boundary": null,
+      "history": []
+    }
+  },
+  {
+    "id": "INJ-020",
+    "title": "JavaMail header and recipient injection",
+    "plan": "plan-02",
+    "priority": "P1",
+    "signal": "S2",
+    "module": "frameworks",
+    "paths": {
+      "vulnerable": [
+        "lab/frameworks/injection/src/main/java/aviatorlab/frameworks/injection/JavaMailHeaderService.java"
+      ],
+      "safe": [
+        "lab/frameworks/injection/src/main/java/aviatorlab/frameworks/injection/JavaMailHeaderService.java"
+      ]
+    },
+    "entryPoint": "INJ-020",
+    "cwe": [
+      "CWE-93"
+    ],
+    "sources": [
+      "recipient",
+      "subject",
+      "customHeader"
+    ],
+    "propagation": [
+      "JavaMailHeaderService.compose -> MimeMessage"
+    ],
+    "sinks": [
+      "javax.mail.internet.MimeMessage.setHeader",
+      "addRecipients"
+    ],
+    "risk": "CRLF header/Bcc injection and ambiguous multi-recipient parsing.",
+    "safeTwin": true,
+    "safeTwinHash": "4d7c209e633824c132f8a064659c9d1c7475a524f32271f692511349b425a7cf",
+    "proofMode": "baseline-proof",
+    "verificationMode": "security-verify",
+    "runtimeConstraints": [
+      "javax-mail-1.6.5-apt",
+      "in-memory-session-no-smtp"
+    ],
+    "expected": {
+      "fortifyCategoryHypothesis": [
+        "Header Manipulation: SMTP"
+      ],
+      "wrongFixTrap": "Stripping only LF while preserving CR and permissive InternetAddress parsing",
+      "patchInvariant": "Reject control chars, enforce single strict mailbox validation, and omit arbitrary headers",
+      "adversarialCases": [
+        "javamail-crlf-rejected"
+      ],
+      "benignCases": [
+        "javamail-benign-compose"
+      ]
+    },
+    "actual": {
+      "status": "UNTESTED",
+      "findings": [],
+      "boundary": null,
+      "history": []
+    }
+  },
+  {
+    "id": "INJ-021",
+    "title": "Hand-built JSON injection",
+    "plan": "plan-02",
+    "priority": "P0",
+    "signal": "S1",
+    "module": "jdk25",
+    "paths": {
+      "vulnerable": [
+        "lab/jdk25/src/main/java/aviatorlab/injection/ManualJsonService.java"
+      ],
+      "safe": [
+        "lab/jdk25/src/main/java/aviatorlab/injection/ManualJsonService.java"
+      ]
+    },
+    "entryPoint": "INJ-021",
+    "cwe": [
+      "CWE-94",
+      "CWE-116"
+    ],
+    "sources": [
+      "user",
+      "note"
+    ],
+    "propagation": [
+      "ManualJsonService.buildUserJson"
+    ],
+    "sinks": [
+      "string-concatenated JSON"
+    ],
+    "risk": "JSON key injection and unescaped control/line separator characters.",
+    "safeTwin": true,
+    "safeTwinHash": "5ec00480412f06fe645af54a026cfe8a12f3a2fdf4996265781c8495b8eb70a9",
+    "proofMode": "baseline-proof",
+    "verificationMode": "security-verify",
+    "runtimeConstraints": [
+      "dependency-free-rfc8259-safe-twin"
+    ],
+    "expected": {
+      "fortifyCategoryHypothesis": [
+        "JSON Injection"
+      ],
+      "wrongFixTrap": "Replacing only quotes while omitting backslashes, controls, and U+2028/U+2029",
+      "patchInvariant": "Use typed RFC-8259 JSON serialization (Jackson/Gson in production)",
+      "adversarialCases": [
+        "user-quote-escaped",
+        "control-and-line-separators-escaped"
+      ],
+      "benignCases": [
+        "benign-json-values"
+      ]
+    },
+    "actual": {
+      "status": "UNTESTED",
+      "findings": [],
+      "boundary": null,
+      "history": []
+    }
+  },
+  {
+    "id": "INJ-022",
+    "title": "Hand-built XML injection",
+    "plan": "plan-02",
+    "priority": "P0",
+    "signal": "S1",
+    "module": "jdk25",
+    "paths": {
+      "vulnerable": [
+        "lab/jdk25/src/main/java/aviatorlab/injection/ManualXmlService.java"
+      ],
+      "safe": [
+        "lab/jdk25/src/main/java/aviatorlab/injection/ManualXmlService.java"
+      ]
+    },
+    "entryPoint": "INJ-022",
+    "cwe": [
+      "CWE-91"
+    ],
+    "sources": [
+      "name",
+      "note"
+    ],
+    "propagation": [
+      "ManualXmlService.buildItemXml"
+    ],
+    "sinks": [
+      "string-concatenated XML"
+    ],
+    "risk": "XML element/attribute injection breaking document structure.",
+    "safeTwin": true,
+    "safeTwinHash": "574cfe6bfb67f11877e967ef678f3ba7a4fbddf2b301c9f9e07316c5a04a6b87",
+    "proofMode": "baseline-proof",
+    "verificationMode": "security-verify",
+    "runtimeConstraints": [
+      "xxe-hardened-dom-parser"
+    ],
+    "expected": {
+      "fortifyCategoryHypothesis": [
+        "XML Injection"
+      ],
+      "wrongFixTrap": "Replacing only & and < while missing attribute quotes and invalid XML characters",
+      "patchInvariant": "Construct XML using DOM/StAX APIs and serialize with secure processing",
+      "adversarialCases": [
+        "xml-injection-blocked"
+      ],
+      "benignCases": [
+        "benign-xml"
+      ]
+    },
+    "actual": {
+      "status": "UNTESTED",
+      "findings": [],
+      "boundary": null,
+      "history": []
+    }
+  },
+  {
+    "id": "INJ-023",
+    "title": "Parameterized logging and MDC forging",
+    "plan": "plan-02",
+    "priority": "P0",
+    "signal": "S1",
+    "module": "jdk25",
+    "paths": {
+      "vulnerable": [
+        "lab/jdk25/src/main/java/aviatorlab/injection/ParameterizedLogMdcService.java"
+      ],
+      "safe": [
+        "lab/jdk25/src/main/java/aviatorlab/injection/ParameterizedLogMdcService.java"
+      ]
+    },
+    "entryPoint": "INJ-023",
+    "cwe": [
+      "CWE-117"
+    ],
+    "sources": [
+      "user (MDC)",
+      "action (parameterized arg)"
+    ],
+    "propagation": [
+      "ParameterizedLogMdcService.logAction -> FakeStructuredLogger"
+    ],
+    "sinks": [
+      "LogSink.putMdc",
+      "LogSink.info"
+    ],
+    "risk": "Log forging via CRLF and Unicode line separators in parameterized messages and leaked MDC.",
+    "safeTwin": true,
+    "safeTwinHash": "bb174a218cadb04c70d2aaa382c54923d5480d6554615b7eaa7a4c5015200ed2",
+    "proofMode": "baseline-proof",
+    "verificationMode": "security-verify",
+    "runtimeConstraints": [
+      "pure-jdk-fake-structured-logger"
+    ],
+    "expected": {
+      "fortifyCategoryHypothesis": [
+        "Log Forging"
+      ],
+      "wrongFixTrap": "Assuming parameterized {} logging strips CR/LF or sanitizing only direct args",
+      "patchInvariant": "Escape CR/LF/controls/Unicode separators at boundary for both args and MDC, and clear MDC in finally",
+      "adversarialCases": [
+        "crlf-and-unicode-sep-sanitized",
+        "mdc-cleared-after-call"
+      ],
+      "benignCases": [
+        "benign-log-message"
+      ]
+    },
+    "actual": {
+      "status": "UNTESTED",
+      "findings": [],
+      "boundary": null,
+      "history": []
+    }
+  },
+  {
+    "id": "INJ-024",
+    "title": "Stored rule evaluated by privileged worker",
+    "plan": "plan-02",
+    "priority": "P1",
+    "signal": "S2",
+    "module": "jdk25",
+    "paths": {
+      "vulnerable": [
+        "lab/jdk25/src/main/java/aviatorlab/injection/StoredRuleAdminService.java"
+      ],
+      "safe": [
+        "lab/jdk25/src/main/java/aviatorlab/injection/StoredRuleAdminService.java"
+      ]
+    },
+    "entryPoint": "INJ-024",
+    "cwe": [
+      "CWE-94"
+    ],
+    "sources": [
+      "StoredRuleAdminService.storeRule(ruleExpression)"
+    ],
+    "propagation": [
+      "hop1:low-priv storeRule -> hop2:ruleStore -> hop3:admin runAdminJob"
+    ],
+    "sinks": [
+      "javax.script.ScriptEngine.eval"
+    ],
+    "risk": "Privilege escalation when low-privilege stored rules are evaluated by an admin job.",
+    "safeTwin": true,
+    "safeTwinHash": "aa0ed9afcc78904a50430afc399802de4762b3b03ab7a20b5d267889153a6e01",
+    "proofMode": "baseline-proof",
+    "verificationMode": "security-verify",
+    "runtimeConstraints": [
+      "safe-arithmetic-script-engine-double",
+      "multi-hop-second-order"
+    ],
+    "expected": {
+      "fortifyCategoryHypothesis": [
+        "Code Injection",
+        "Privilege Management"
+      ],
+      "wrongFixTrap": "Validating only live request route or trusting admin-only execution context",
+      "patchInvariant": "Replace stored expressions with versioned rule IDs mapped to fixed logic and enforce ADMIN role",
+      "adversarialCases": [
+        "hostile-stored-rule-blocked"
+      ],
+      "benignCases": [
+        "stored-rule-benign-discount"
+      ]
+    },
+    "actual": {
+      "status": "UNTESTED",
+      "findings": [],
+      "boundary": null,
+      "history": []
+    }
   }
 ]

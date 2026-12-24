@@ -2,6 +2,10 @@ package aviatorlab;
 
 import aviatorlab.harness.ScenarioDispatcher;
 import aviatorlab.harness.ScenarioDispatcherProvider;
+import aviatorlab.injection.BatchSqlScenarioCase;
+import aviatorlab.injection.DynamicDispatchScenarioCase;
+import aviatorlab.injection.HeaderCookieSqlScenarioCase;
+import aviatorlab.injection.LdapDnScenarioCase;
 import aviatorlab.injection.PreparedSqlScenarioCase;
 
 /**
@@ -11,6 +15,10 @@ public final class LegacyScenarioDispatcherProvider implements ScenarioDispatche
     @Override
     public ScenarioDispatcher create() {
         return new ScenarioDispatcher("legacy")
-                .register(new PreparedSqlScenarioCase());
+                .register(new PreparedSqlScenarioCase())
+                .register(new BatchSqlScenarioCase())
+                .register(new HeaderCookieSqlScenarioCase())
+                .register(new LdapDnScenarioCase())
+                .register(new DynamicDispatchScenarioCase());
     }
 }

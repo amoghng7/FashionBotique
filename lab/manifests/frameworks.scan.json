@@ -1,11 +1,11 @@
 {
   "module": "frameworks",
-  "enabled": false,
+  "enabled": true,
   "language": "java",
-  "apiContract": "Optional frameworks (JPA, Mongo, EL, Spring, Struts 2, Templates, Mail, JWT/OIDC/SAML, JAXB, Jackson, SnakeYAML, XStream)",
-  "includePaths": ["lab/frameworks"],
+  "apiContract": "Optional frameworks (JPA 2.0, MongoDB 3.6, Jakarta EL 5.0 API, Spring SpEL 4.3, OGNL 2.7, FreeMarker 2.3, JavaMail 1.6)",
+  "includePaths": ["lab/frameworks/injection/src/main/java"],
   "excludePaths": ["**/target", "**/src/test"],
   "requiredExtensions": [".java"],
-  "fortifyTranslationNotes": "Enable only when -Pframeworks dependencies are resolved.",
-  "skipReason": "Optional framework modules are not yet populated in Plan 01."
+  "fortifyTranslationNotes": "Include installed framework JARs on classpath; Maven profile -Pframeworks targets Maven Central, Ubuntu apt JARs used for offline verification.",
+  "skipReason": null
 }

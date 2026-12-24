@@ -135,7 +135,7 @@ public final class LocalH2Database implements AutoCloseable {
                             maxParam[0] = idx;
                         }
                     }
-                    if ("executeQuery".equals(m) || "executeUpdate".equals(m) || "execute".equals(m)) {
+                    if ("executeQuery".equals(m) || "executeUpdate".equals(m) || "execute".equals(m) || "addBatch".equals(m)) {
                         executions.add(new SqlExecution(sql, true, maxParam[0]));
                     }
                     try {

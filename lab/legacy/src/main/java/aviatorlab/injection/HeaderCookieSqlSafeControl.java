@@ -1,0 +1,54 @@
+package aviatorlab.injection;
+
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.List;
+import javax.servlet.http.Cookie;
+import javax.servlet.http.HttpServletRequest;
+
+/**
+ * INJ-003 (safe twin): binds query param, X-Catalog-Filter header, and catalog_region cookie values.
+ */
+public class HeaderCookieSqlSafeControl {
+    public List findCatalog(Connection conn, HttpServletRequest request) throws SQLException {
+        String search = request.getParameter("q");
+        if (search == null) {
+            search = "";
+        }
+        String filterHeader = request.getHeader("X-Catalog-Filter");
+        if (filterHeader == null || filterHeader.trim().length() == 0) {
+            filterHeader = "dress";
+        }
+        String regionCookie = "US";
+        Cookie[] cookies = request.getCookies();
+        if (cookies != null) {
+            for (int i = 0; i < cookies.length; i++) {
+                if ("catalog_region".equals(cookies[i].getName()) && cookies[i].getValue() != null) {
+                    regionCookie = cookies[i].getValue();
+                    break;
+                }
+            }
+        }
+        String sql = "SELECT id, name, category, region FROM catalog WHERE category = ? AND region = ? AND name LIKE ?";
+        PreparedStatement ps = null;
+        ResultSet rs = null;
+        try {
+            ps = conn.prepareStatement(sql);
+            ps.setString(1, filterHeader);
+            ps.setString(2, regionCookie);
+            ps.setString(3, "%" + search + "%");
+            rs = ps.executeQuery();
+            List rows = new ArrayList();
+            while (rs.next()) {
+                rows.add(rs.getInt("id") + "|" + rs.getString("name") + "|" + rs.getString("category") + "|" + rs.getString("region"));
+            }
+            return rows;
+        } finally {
+            if (rs != null) { try { rs.close(); } catch (SQLException ignored) {} }
+            if (ps != null) { try { ps.close(); } catch (SQLException ignored) {} }
+        }
+    }
+}
