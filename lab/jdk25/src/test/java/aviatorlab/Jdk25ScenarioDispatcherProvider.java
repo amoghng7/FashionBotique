@@ -1,5 +1,6 @@
 package aviatorlab;
 
+import aviatorlab.crypto.CryptoPrivacyResourceCases;
 import aviatorlab.harness.ScenarioCase;
 import aviatorlab.harness.ScenarioDispatcher;
 import aviatorlab.harness.ScenarioDispatcherProvider;
@@ -8,7 +9,7 @@ import aviatorlab.injection.Jdk25InjectionFormatLogRuleCases;
 import aviatorlab.injection.Jdk25InjectionSqlXmlReflectCases;
 import aviatorlab.xml.XmlDeserPathSsrfCases;
 
-/** Exposes all 61 jdk25 scenarios to HarnessCli via ServiceLoader. */
+/** Exposes all 86 jdk25 scenarios to HarnessCli via ServiceLoader. */
 public final class Jdk25ScenarioDispatcherProvider implements ScenarioDispatcherProvider {
     @Override
     public ScenarioDispatcher create() {
@@ -25,6 +26,7 @@ public final class Jdk25ScenarioDispatcherProvider implements ScenarioDispatcher
                 .register(Jdk25InjectionFormatLogRuleCases.inj024StoredRuleAdmin());
         for (ScenarioCase sc : IdentityAuthzCommerceCases.all()) d.register(sc);
         for (ScenarioCase sc : XmlDeserPathSsrfCases.all()) d.register(sc);
+        for (ScenarioCase sc : CryptoPrivacyResourceCases.all()) d.register(sc);
         return d;
     }
 }

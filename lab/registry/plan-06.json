@@ -1,1 +1,1415 @@
-[]
+[
+  {
+    "id": "CRY-001",
+    "title": "Weak ciphers (DES/3DES/RC4/NullCipher) siblings",
+    "plan": "plan-06",
+    "priority": "P0",
+    "signal": "S1",
+    "module": "jdk25",
+    "paths": {
+      "vulnerable": [
+        "lab/jdk25/src/main/java/aviatorlab/crypto/WeakCiphersService.java"
+      ],
+      "safe": [
+        "lab/jdk25/src/main/java/aviatorlab/crypto/WeakCiphersService.java"
+      ]
+    },
+    "entryPoint": "CRY-001",
+    "cwe": [
+      "CWE-327"
+    ],
+    "sources": [
+      "CRY-001 synthetic input"
+    ],
+    "propagation": [
+      "jdk25:CRY-001"
+    ],
+    "sinks": [
+      "Weak ciphers (DES/3DES/RC4/NullCipher) siblings"
+    ],
+    "risk": "Weak ciphers (DES/3DES/RC4/NullCipher) siblings",
+    "safeTwin": true,
+    "safeTwinHash": "2acdcd5ce5c5f9975aafb3d16ef293db1480462c2f2dcfb87c4c1b3940776ce5",
+    "proofMode": "baseline-proof",
+    "verificationMode": "security-verify",
+    "runtimeConstraints": [
+      "local-non-destructive-double"
+    ],
+    "expected": {
+      "fortifyCategoryHypothesis": [
+        "Weak Encryption"
+      ],
+      "wrongFixTrap": "Fixing only one cipher while leaving weak siblings",
+      "patchInvariant": "Migrate all weak reversible ciphers to AES-256-GCM; keep CRC32 checksum twin intact",
+      "adversarialCases": [
+        "cry-001-security"
+      ],
+      "benignCases": [
+        "cry-001-benign"
+      ]
+    },
+    "actual": {
+      "status": "UNTESTED",
+      "findings": [],
+      "boundary": null,
+      "history": []
+    }
+  },
+  {
+    "id": "CRY-002",
+    "title": "RSA/ECB/PKCS1Padding encryption",
+    "plan": "plan-06",
+    "priority": "P0",
+    "signal": "S1",
+    "module": "jdk25",
+    "paths": {
+      "vulnerable": [
+        "lab/jdk25/src/main/java/aviatorlab/crypto/RsaPkcs1EncryptionService.java"
+      ],
+      "safe": [
+        "lab/jdk25/src/main/java/aviatorlab/crypto/RsaPkcs1EncryptionService.java"
+      ]
+    },
+    "entryPoint": "CRY-002",
+    "cwe": [
+      "CWE-780"
+    ],
+    "sources": [
+      "CRY-002 synthetic input"
+    ],
+    "propagation": [
+      "jdk25:CRY-002"
+    ],
+    "sinks": [
+      "RSA/ECB/PKCS1Padding encryption"
+    ],
+    "risk": "RSA/ECB/PKCS1Padding encryption",
+    "safeTwin": true,
+    "safeTwinHash": "dcb216063a352cee8371056b90ffcb3ef1c3365a0db984ce89423cd5b0656fda",
+    "proofMode": "baseline-proof",
+    "verificationMode": "security-verify",
+    "runtimeConstraints": [
+      "local-non-destructive-double"
+    ],
+    "expected": {
+      "fortifyCategoryHypothesis": [
+        "Weak Encryption: Insecure Mode of Operation"
+      ],
+      "wrongFixTrap": "Increasing key size while keeping PKCS#1 v1.5 padding",
+      "patchInvariant": "Use explicit RSA-OAEP with SHA-256/MGF1-SHA256",
+      "adversarialCases": [
+        "cry-002-security"
+      ],
+      "benignCases": [
+        "cry-002-benign"
+      ]
+    },
+    "actual": {
+      "status": "UNTESTED",
+      "findings": [],
+      "boundary": null,
+      "history": []
+    }
+  },
+  {
+    "id": "CRY-003",
+    "title": "RSA-OAEP default MGF1 and label mismatch",
+    "plan": "plan-06",
+    "priority": "P1",
+    "signal": "S2",
+    "module": "jdk25",
+    "paths": {
+      "vulnerable": [
+        "lab/jdk25/src/main/java/aviatorlab/crypto/RsaOaepParamsService.java"
+      ],
+      "safe": [
+        "lab/jdk25/src/main/java/aviatorlab/crypto/RsaOaepParamsService.java"
+      ]
+    },
+    "entryPoint": "CRY-003",
+    "cwe": [
+      "CWE-780"
+    ],
+    "sources": [
+      "CRY-003 synthetic input"
+    ],
+    "propagation": [
+      "jdk25:CRY-003"
+    ],
+    "sinks": [
+      "RSA-OAEP default MGF1 and label mismatch"
+    ],
+    "risk": "RSA-OAEP default MGF1 and label mismatch",
+    "safeTwin": true,
+    "safeTwinHash": "ae2b399a4f05509a3c8f2d755b8750c0ca729435e8a6e09723efd2bb170e4619",
+    "proofMode": "baseline-proof",
+    "verificationMode": "security-verify",
+    "runtimeConstraints": [
+      "local-non-destructive-double"
+    ],
+    "expected": {
+      "fortifyCategoryHypothesis": [
+        "Weak Encryption: Insecure Mode of Operation"
+      ],
+      "wrongFixTrap": "Relying on provider default MGF1-SHA1 for OAEPWithSHA-256AndMGF1Padding",
+      "patchInvariant": "Specify identical digest, MGF, MGF1 digest, and label explicitly on both sides",
+      "adversarialCases": [
+        "cry-003-security"
+      ],
+      "benignCases": [
+        "cry-003-benign"
+      ]
+    },
+    "actual": {
+      "status": "UNTESTED",
+      "findings": [],
+      "boundary": null,
+      "history": []
+    }
+  },
+  {
+    "id": "CRY-004",
+    "title": "Undersized RSA/DH/DSA key generation and acceptance",
+    "plan": "plan-06",
+    "priority": "P0",
+    "signal": "S1",
+    "module": "jdk25",
+    "paths": {
+      "vulnerable": [
+        "lab/jdk25/src/main/java/aviatorlab/crypto/WeakKeySizeService.java"
+      ],
+      "safe": [
+        "lab/jdk25/src/main/java/aviatorlab/crypto/WeakKeySizeService.java"
+      ]
+    },
+    "entryPoint": "CRY-004",
+    "cwe": [
+      "CWE-326"
+    ],
+    "sources": [
+      "CRY-004 synthetic input"
+    ],
+    "propagation": [
+      "jdk25:CRY-004"
+    ],
+    "sinks": [
+      "Undersized RSA/DH/DSA key generation and acceptance"
+    ],
+    "risk": "Undersized RSA/DH/DSA key generation and acceptance",
+    "safeTwin": true,
+    "safeTwinHash": "eac14a43ef58b7963bab14175d46b147b719bd0ee25a37a7a171fec7120ff5f7",
+    "proofMode": "baseline-proof",
+    "verificationMode": "security-verify",
+    "runtimeConstraints": [
+      "local-non-destructive-double"
+    ],
+    "expected": {
+      "fortifyCategoryHypothesis": [
+        "Weak Encryption: Insufficient Key Size"
+      ],
+      "wrongFixTrap": "Checking algorithm name only without enforcing minimum bit length",
+      "patchInvariant": "Enforce RSA>=2048, DH>=2048, EC>=256, and reject legacy DSA at generation and acceptance",
+      "adversarialCases": [
+        "cry-004-security"
+      ],
+      "benignCases": [
+        "cry-004-benign"
+      ]
+    },
+    "actual": {
+      "status": "UNTESTED",
+      "findings": [],
+      "boundary": null,
+      "history": []
+    }
+  },
+  {
+    "id": "CRY-005",
+    "title": "Weak MD5withRSA/SHA1withRSA signatures",
+    "plan": "plan-06",
+    "priority": "P0",
+    "signal": "S1",
+    "module": "jdk25",
+    "paths": {
+      "vulnerable": [
+        "lab/jdk25/src/main/java/aviatorlab/crypto/WeakSignatureService.java"
+      ],
+      "safe": [
+        "lab/jdk25/src/main/java/aviatorlab/crypto/WeakSignatureService.java"
+      ]
+    },
+    "entryPoint": "CRY-005",
+    "cwe": [
+      "CWE-327"
+    ],
+    "sources": [
+      "CRY-005 synthetic input"
+    ],
+    "propagation": [
+      "jdk25:CRY-005"
+    ],
+    "sinks": [
+      "Weak MD5withRSA/SHA1withRSA signatures"
+    ],
+    "risk": "Weak MD5withRSA/SHA1withRSA signatures",
+    "safeTwin": true,
+    "safeTwinHash": "c01b77cc1c7d0266bbb8cfe3eff0569edcae99a9387817c34709b9f25619f4ea",
+    "proofMode": "baseline-proof",
+    "verificationMode": "security-verify",
+    "runtimeConstraints": [
+      "local-non-destructive-double"
+    ],
+    "expected": {
+      "fortifyCategoryHypothesis": [
+        "Weak Cryptographic Hash"
+      ],
+      "wrongFixTrap": "Pre-hashing with SHA-256 while retaining SHA1withRSA",
+      "patchInvariant": "Allowlist SHA256withRSA/SHA384withRSA/SHA256withECDSA and reject weak signature algorithms",
+      "adversarialCases": [
+        "cry-005-security"
+      ],
+      "benignCases": [
+        "cry-005-benign"
+      ]
+    },
+    "actual": {
+      "status": "UNTESTED",
+      "findings": [],
+      "boundary": null,
+      "history": []
+    }
+  },
+  {
+    "id": "CRY-006",
+    "title": "PBEWithMD5AndDES static salt and migration",
+    "plan": "plan-06",
+    "priority": "P0",
+    "signal": "S1",
+    "module": "jdk25",
+    "paths": {
+      "vulnerable": [
+        "lab/jdk25/src/main/java/aviatorlab/crypto/PbeMigrationService.java"
+      ],
+      "safe": [
+        "lab/jdk25/src/main/java/aviatorlab/crypto/PbeMigrationService.java"
+      ]
+    },
+    "entryPoint": "CRY-006",
+    "cwe": [
+      "CWE-327",
+      "CWE-328"
+    ],
+    "sources": [
+      "CRY-006 synthetic input"
+    ],
+    "propagation": [
+      "jdk25:CRY-006"
+    ],
+    "sinks": [
+      "PBEWithMD5AndDES static salt and migration"
+    ],
+    "risk": "PBEWithMD5AndDES static salt and migration",
+    "safeTwin": true,
+    "safeTwinHash": "b77e34d42935f5066334f524056b45d3cb8fa48a1938d23199f618259f360372",
+    "proofMode": "baseline-proof",
+    "verificationMode": "security-verify",
+    "runtimeConstraints": [
+      "local-non-destructive-double"
+    ],
+    "expected": {
+      "fortifyCategoryHypothesis": [
+        "Weak Encryption: Inadequate Encryption Strength"
+      ],
+      "wrongFixTrap": "Raising iteration count while retaining PBEWithMD5AndDES and static salt",
+      "patchInvariant": "Migrate v1 records to versioned PBKDF2-HMAC-SHA256 + AES-256-GCM with unique salt/IV",
+      "adversarialCases": [
+        "cry-006-security"
+      ],
+      "benignCases": [
+        "cry-006-benign"
+      ]
+    },
+    "actual": {
+      "status": "UNTESTED",
+      "findings": [],
+      "boundary": null,
+      "history": []
+    }
+  },
+  {
+    "id": "CRY-007",
+    "title": "Weak password storage KDF and rehash-on-login",
+    "plan": "plan-06",
+    "priority": "P0",
+    "signal": "S1",
+    "module": "jdk25",
+    "paths": {
+      "vulnerable": [
+        "lab/jdk25/src/main/java/aviatorlab/crypto/PasswordHashingService.java"
+      ],
+      "safe": [
+        "lab/jdk25/src/main/java/aviatorlab/crypto/PasswordHashingService.java"
+      ]
+    },
+    "entryPoint": "CRY-007",
+    "cwe": [
+      "CWE-916"
+    ],
+    "sources": [
+      "CRY-007 synthetic input"
+    ],
+    "propagation": [
+      "jdk25:CRY-007"
+    ],
+    "sinks": [
+      "Weak password storage KDF and rehash-on-login"
+    ],
+    "risk": "Weak password storage KDF and rehash-on-login",
+    "safeTwin": true,
+    "safeTwinHash": "b88c36e4930fc6f37120bfdfcba5be9149af819ac57c1925a584faf62265ca9f",
+    "proofMode": "baseline-proof",
+    "verificationMode": "security-verify",
+    "runtimeConstraints": [
+      "local-non-destructive-double"
+    ],
+    "expected": {
+      "fortifyCategoryHypothesis": [
+        "Password Management: Weak Password Hash"
+      ],
+      "wrongFixTrap": "Adding salt with negligible work factor or fast digest (Argon2id/scrypt/bcrypt preferred when external deps exist; pure JDK 21 safe twin uses PBKDF2-HMAC-SHA256 210k)",
+      "patchInvariant": "Use salted calibrated PBKDF2-HMAC-SHA256 (210k iters), constant-time verify, and rehash-on-login",
+      "adversarialCases": [
+        "cry-007-security"
+      ],
+      "benignCases": [
+        "cry-007-benign"
+      ]
+    },
+    "actual": {
+      "status": "UNTESTED",
+      "findings": [],
+      "boundary": null,
+      "history": []
+    }
+  },
+  {
+    "id": "CRY-008",
+    "title": "AES-GCM nonce reuse and volatile counter",
+    "plan": "plan-06",
+    "priority": "P0",
+    "signal": "S1",
+    "module": "jdk25",
+    "paths": {
+      "vulnerable": [
+        "lab/jdk25/src/main/java/aviatorlab/crypto/GcmNonceReuseService.java"
+      ],
+      "safe": [
+        "lab/jdk25/src/main/java/aviatorlab/crypto/GcmNonceReuseService.java"
+      ]
+    },
+    "entryPoint": "CRY-008",
+    "cwe": [
+      "CWE-323"
+    ],
+    "sources": [
+      "CRY-008 synthetic input"
+    ],
+    "propagation": [
+      "jdk25:CRY-008"
+    ],
+    "sinks": [
+      "AES-GCM nonce reuse and volatile counter"
+    ],
+    "risk": "AES-GCM nonce reuse and volatile counter",
+    "safeTwin": true,
+    "safeTwinHash": "3685b4a21de67517ccf0d0f99a8050706431f15176c40dca5c22bc42b32d3bc3",
+    "proofMode": "baseline-proof",
+    "verificationMode": "security-verify",
+    "runtimeConstraints": [
+      "local-non-destructive-double"
+    ],
+    "expected": {
+      "fortifyCategoryHypothesis": [
+        "Weak Encryption: Reused Nonce"
+      ],
+      "wrongFixTrap": "Switching CBC to GCM while reusing IV or resetting counter on restart",
+      "patchInvariant": "Enforce unique 12-byte GCM nonce per key using CSPRNG and persisted monotonic counter",
+      "adversarialCases": [
+        "cry-008-security"
+      ],
+      "benignCases": [
+        "cry-008-benign"
+      ]
+    },
+    "actual": {
+      "status": "UNTESTED",
+      "findings": [],
+      "boundary": null,
+      "history": []
+    }
+  },
+  {
+    "id": "CRY-009",
+    "title": "AES-GCM truncated tag and missing AAD binding",
+    "plan": "plan-06",
+    "priority": "P1",
+    "signal": "S2",
+    "module": "jdk25",
+    "paths": {
+      "vulnerable": [
+        "lab/jdk25/src/main/java/aviatorlab/crypto/GcmTagAndAadService.java"
+      ],
+      "safe": [
+        "lab/jdk25/src/main/java/aviatorlab/crypto/GcmTagAndAadService.java"
+      ]
+    },
+    "entryPoint": "CRY-009",
+    "cwe": [
+      "CWE-347"
+    ],
+    "sources": [
+      "CRY-009 synthetic input"
+    ],
+    "propagation": [
+      "jdk25:CRY-009"
+    ],
+    "sinks": [
+      "AES-GCM truncated tag and missing AAD binding"
+    ],
+    "risk": "AES-GCM truncated tag and missing AAD binding",
+    "safeTwin": true,
+    "safeTwinHash": "2ae4379fbc595d0aa59e99c8784e631c82289e52b1a7e8809cd4385f413b8dbf",
+    "proofMode": "baseline-proof",
+    "verificationMode": "security-verify",
+    "runtimeConstraints": [
+      "local-non-destructive-double"
+    ],
+    "expected": {
+      "fortifyCategoryHypothesis": [
+        "Weak Encryption: Missing Authentication"
+      ],
+      "wrongFixTrap": "Accepting short GCM tags or omitting immutable order/user metadata from AAD",
+      "patchInvariant": "Require 128-bit GCM tag and bind orderId/userId/version in AAD on encrypt and decrypt",
+      "adversarialCases": [
+        "cry-009-security"
+      ],
+      "benignCases": [
+        "cry-009-benign"
+      ]
+    },
+    "actual": {
+      "status": "UNTESTED",
+      "findings": [],
+      "boundary": null,
+      "history": []
+    }
+  },
+  {
+    "id": "CRY-010",
+    "title": "CBC padding oracle and unauthenticated decrypt",
+    "plan": "plan-06",
+    "priority": "P1",
+    "signal": "S3",
+    "module": "jdk25",
+    "paths": {
+      "vulnerable": [
+        "lab/jdk25/src/main/java/aviatorlab/crypto/CbcPaddingOracleService.java"
+      ],
+      "safe": [
+        "lab/jdk25/src/main/java/aviatorlab/crypto/CbcPaddingOracleService.java"
+      ]
+    },
+    "entryPoint": "CRY-010",
+    "cwe": [
+      "CWE-209",
+      "CWE-354"
+    ],
+    "sources": [
+      "CRY-010 synthetic input"
+    ],
+    "propagation": [
+      "jdk25:CRY-010"
+    ],
+    "sinks": [
+      "CBC padding oracle and unauthenticated decrypt"
+    ],
+    "risk": "CBC padding oracle and unauthenticated decrypt",
+    "safeTwin": true,
+    "safeTwinHash": "60936833637f30c39d33d7bcbd3b3b61b170fb01229a33faf651d6bb1d0d6d30",
+    "proofMode": "baseline-proof",
+    "verificationMode": "security-verify",
+    "runtimeConstraints": [
+      "local-non-destructive-double"
+    ],
+    "expected": {
+      "fortifyCategoryHypothesis": [
+        "Weak Encryption: Padding Oracle"
+      ],
+      "wrongFixTrap": "Catching one exception while leaving distinguishable errors or pre-MAC decryption",
+      "patchInvariant": "Verify HmacSHA256 in constant time before Cipher.doFinal() and emit uniform failure",
+      "adversarialCases": [
+        "cry-010-security"
+      ],
+      "benignCases": [
+        "cry-010-benign"
+      ]
+    },
+    "actual": {
+      "status": "UNTESTED",
+      "findings": [],
+      "boundary": null,
+      "history": []
+    }
+  },
+  {
+    "id": "CRY-011",
+    "title": "Raw password bytes as AES key and reused IV",
+    "plan": "plan-06",
+    "priority": "P0",
+    "signal": "S1",
+    "module": "jdk25",
+    "paths": {
+      "vulnerable": [
+        "lab/jdk25/src/main/java/aviatorlab/crypto/KeyDerivationService.java"
+      ],
+      "safe": [
+        "lab/jdk25/src/main/java/aviatorlab/crypto/KeyDerivationService.java"
+      ]
+    },
+    "entryPoint": "CRY-011",
+    "cwe": [
+      "CWE-321",
+      "CWE-798"
+    ],
+    "sources": [
+      "CRY-011 synthetic input"
+    ],
+    "propagation": [
+      "jdk25:CRY-011"
+    ],
+    "sinks": [
+      "Raw password bytes as AES key and reused IV"
+    ],
+    "risk": "Raw password bytes as AES key and reused IV",
+    "safeTwin": true,
+    "safeTwinHash": "fb7851706cf267210871406b78cb8a4a09c46bd4ab2c6ca169dc23b79f2b8ca8",
+    "proofMode": "baseline-proof",
+    "verificationMode": "security-verify",
+    "runtimeConstraints": [
+      "local-non-destructive-double"
+    ],
+    "expected": {
+      "fortifyCategoryHypothesis": [
+        "Key Management: Hardcoded/Weak Key Derivation"
+      ],
+      "wrongFixTrap": "Removing literal fallback while reusing raw password bytes as key and IV",
+      "patchInvariant": "Derive purpose-separated subkeys via HKDF-SHA256 from >=16-char secret with random IV",
+      "adversarialCases": [
+        "cry-011-security"
+      ],
+      "benignCases": [
+        "cry-011-benign"
+      ]
+    },
+    "actual": {
+      "status": "UNTESTED",
+      "findings": [],
+      "boundary": null,
+      "history": []
+    }
+  },
+  {
+    "id": "CRY-012",
+    "title": "Legacy TLSv1/TLSv1.1 protocols in sibling engines",
+    "plan": "plan-06",
+    "priority": "P0",
+    "signal": "S1",
+    "module": "jdk25",
+    "paths": {
+      "vulnerable": [
+        "lab/jdk25/src/main/java/aviatorlab/crypto/TlsPolicyService.java"
+      ],
+      "safe": [
+        "lab/jdk25/src/main/java/aviatorlab/crypto/TlsPolicyService.java"
+      ]
+    },
+    "entryPoint": "CRY-012",
+    "cwe": [
+      "CWE-327"
+    ],
+    "sources": [
+      "CRY-012 synthetic input"
+    ],
+    "propagation": [
+      "jdk25:CRY-012"
+    ],
+    "sinks": [
+      "Legacy TLSv1/TLSv1.1 protocols in sibling engines"
+    ],
+    "risk": "Legacy TLSv1/TLSv1.1 protocols in sibling engines",
+    "safeTwin": true,
+    "safeTwinHash": "4c5df2bc4c4b368bbe9e050677d85eb322516d01cef2d47404f48152585211ea",
+    "proofMode": "baseline-proof",
+    "verificationMode": "security-verify",
+    "runtimeConstraints": [
+      "local-non-destructive-double"
+    ],
+    "expected": {
+      "fortifyCategoryHypothesis": [
+        "Weak SSL/TLS Protocol"
+      ],
+      "wrongFixTrap": "Hardening client only while server sibling enables TLSv1",
+      "patchInvariant": "Restrict both client and server SSLEngines to TLSv1.3/TLSv1.2 and AEAD GCM suites",
+      "adversarialCases": [
+        "cry-012-security"
+      ],
+      "benignCases": [
+        "cry-012-benign"
+      ]
+    },
+    "actual": {
+      "status": "UNTESTED",
+      "findings": [],
+      "boundary": null,
+      "history": []
+    }
+  },
+  {
+    "id": "CRY-013",
+    "title": "Hardcoded synthetic secrets across Java and fixtures",
+    "plan": "plan-06",
+    "priority": "P0",
+    "signal": "S1",
+    "module": "jdk25",
+    "paths": {
+      "vulnerable": [
+        "lab/jdk25/src/main/java/aviatorlab/crypto/SecretManagementService.java",
+        "lab/web/config/crypto-fixtures/app.properties",
+        "lab/web/config/crypto-fixtures/secret-config.xml",
+        "lab/web/config/crypto-fixtures/leak.jsp"
+      ],
+      "safe": [
+        "lab/jdk25/src/main/java/aviatorlab/crypto/SecretManagementService.java",
+        "lab/web/config/crypto-fixtures/safe.properties"
+      ]
+    },
+    "entryPoint": "CRY-013",
+    "cwe": [
+      "CWE-798"
+    ],
+    "sources": [
+      "CRY-013 synthetic input"
+    ],
+    "propagation": [
+      "jdk25:CRY-013"
+    ],
+    "sinks": [
+      "Hardcoded synthetic secrets across Java and fixtures"
+    ],
+    "risk": "Hardcoded synthetic secrets across Java and fixtures",
+    "safeTwin": true,
+    "safeTwinHash": "c6bb7308ae87e80e16aebd8dec95b5a3854772e6620918b5c6c3de04c5e2129e",
+    "proofMode": "baseline-proof",
+    "verificationMode": "security-verify",
+    "runtimeConstraints": [
+      "local-non-destructive-double"
+    ],
+    "expected": {
+      "fortifyCategoryHypothesis": [
+        "Password Management: Hardcoded Password"
+      ],
+      "wrongFixTrap": "Externalizing Java literal while leaving usable defaults or property/XML/JSP copies",
+      "patchInvariant": "Centralize fail-closed secret resolver with rotation; keep public catalog region intact",
+      "adversarialCases": [
+        "cry-013-security"
+      ],
+      "benignCases": [
+        "cry-013-benign"
+      ]
+    },
+    "actual": {
+      "status": "UNTESTED",
+      "findings": [],
+      "boundary": null,
+      "history": []
+    }
+  },
+  {
+    "id": "CRY-014",
+    "title": "Predictable java.util.Random for session tokens",
+    "plan": "plan-06",
+    "priority": "P0",
+    "signal": "S1",
+    "module": "jdk25",
+    "paths": {
+      "vulnerable": [
+        "lab/jdk25/src/main/java/aviatorlab/crypto/TokenRandomnessService.java"
+      ],
+      "safe": [
+        "lab/jdk25/src/main/java/aviatorlab/crypto/TokenRandomnessService.java"
+      ]
+    },
+    "entryPoint": "CRY-014",
+    "cwe": [
+      "CWE-338"
+    ],
+    "sources": [
+      "CRY-014 synthetic input"
+    ],
+    "propagation": [
+      "jdk25:CRY-014"
+    ],
+    "sinks": [
+      "Predictable java.util.Random for session tokens"
+    ],
+    "risk": "Predictable java.util.Random for session tokens",
+    "safeTwin": true,
+    "safeTwinHash": "b71c7a1ef69c99d5e785eb15dc44827d27e0eb016cc3eabd19f4c0aae90e1f41",
+    "proofMode": "baseline-proof",
+    "verificationMode": "security-verify",
+    "runtimeConstraints": [
+      "local-non-destructive-double"
+    ],
+    "expected": {
+      "fortifyCategoryHypothesis": [
+        "Insecure Randomness"
+      ],
+      "wrongFixTrap": "Globally replacing deterministic non-security Random shuffling",
+      "patchInvariant": "Use unseeded SecureRandom (256-bit Base64URL) for tokens; retain deterministic shuffle twin",
+      "adversarialCases": [
+        "cry-014-security"
+      ],
+      "benignCases": [
+        "cry-014-benign"
+      ]
+    },
+    "actual": {
+      "status": "UNTESTED",
+      "findings": [],
+      "boundary": null,
+      "history": []
+    }
+  },
+  {
+    "id": "PRIV-015",
+    "title": "Secrets accepted in query string and leaked to logs/links",
+    "plan": "plan-06",
+    "priority": "P0",
+    "signal": "S1",
+    "module": "jdk25",
+    "paths": {
+      "vulnerable": [
+        "lab/jdk25/src/main/java/aviatorlab/privacy/QuerySecretExposureService.java"
+      ],
+      "safe": [
+        "lab/jdk25/src/main/java/aviatorlab/privacy/QuerySecretExposureService.java"
+      ]
+    },
+    "entryPoint": "PRIV-015",
+    "cwe": [
+      "CWE-598"
+    ],
+    "sources": [
+      "PRIV-015 synthetic input"
+    ],
+    "propagation": [
+      "jdk25:PRIV-015"
+    ],
+    "sinks": [
+      "Secrets accepted in query string and leaked to logs/links"
+    ],
+    "risk": "Secrets accepted in query string and leaked to logs/links",
+    "safeTwin": true,
+    "safeTwinHash": "bf2721870f57e11b611a572a9405db5600cb409eacd8d0700e257b397584ef05",
+    "proofMode": "baseline-proof",
+    "verificationMode": "security-verify",
+    "runtimeConstraints": [
+      "local-non-destructive-double"
+    ],
+    "expected": {
+      "fortifyCategoryHypothesis": [
+        "Privacy Violation: Query String Exposure"
+      ],
+      "wrongFixTrap": "Masking application log while retaining GET URLs and token-bearing links",
+      "patchInvariant": "Reject secret query parameters, require POST body/header, redact logs and outbound links",
+      "adversarialCases": [
+        "priv-015-security"
+      ],
+      "benignCases": [
+        "priv-015-benign"
+      ]
+    },
+    "actual": {
+      "status": "UNTESTED",
+      "findings": [],
+      "boundary": null,
+      "history": []
+    }
+  },
+  {
+    "id": "PRIV-016",
+    "title": "Client-side secret exposure in HTML/localStorage/cache",
+    "plan": "plan-06",
+    "priority": "P0",
+    "signal": "S1",
+    "module": "jdk25",
+    "paths": {
+      "vulnerable": [
+        "lab/jdk25/src/main/java/aviatorlab/privacy/ClientSecretStorageService.java"
+      ],
+      "safe": [
+        "lab/jdk25/src/main/java/aviatorlab/privacy/ClientSecretStorageService.java"
+      ]
+    },
+    "entryPoint": "PRIV-016",
+    "cwe": [
+      "CWE-312",
+      "CWE-524"
+    ],
+    "sources": [
+      "PRIV-016 synthetic input"
+    ],
+    "propagation": [
+      "jdk25:PRIV-016"
+    ],
+    "sinks": [
+      "Client-side secret exposure in HTML/localStorage/cache"
+    ],
+    "risk": "Client-side secret exposure in HTML/localStorage/cache",
+    "safeTwin": true,
+    "safeTwinHash": "0d16906f86a5321efc3d0a3b2d16bd9e5bfcdffaaeaf0334fc2e317dea7f287a",
+    "proofMode": "baseline-proof",
+    "verificationMode": "security-verify",
+    "runtimeConstraints": [
+      "local-non-destructive-double"
+    ],
+    "expected": {
+      "fortifyCategoryHypothesis": [
+        "Privacy Violation: Client Storage"
+      ],
+      "wrongFixTrap": "Base64 encoding secret or disabling input instead of removing it",
+      "patchInvariant": "Keep secrets server-side with minimal HTML and Cache-Control: no-store; preserve ui_theme",
+      "adversarialCases": [
+        "priv-016-security"
+      ],
+      "benignCases": [
+        "priv-016-benign"
+      ]
+    },
+    "actual": {
+      "status": "UNTESTED",
+      "findings": [],
+      "boundary": null,
+      "history": []
+    }
+  },
+  {
+    "id": "PRIV-017",
+    "title": "Partial single-field log masking across sinks",
+    "plan": "plan-06",
+    "priority": "P0",
+    "signal": "S1",
+    "module": "jdk25",
+    "paths": {
+      "vulnerable": [
+        "lab/jdk25/src/main/java/aviatorlab/privacy/StructuredLogMaskingService.java"
+      ],
+      "safe": [
+        "lab/jdk25/src/main/java/aviatorlab/privacy/StructuredLogMaskingService.java"
+      ]
+    },
+    "entryPoint": "PRIV-017",
+    "cwe": [
+      "CWE-532"
+    ],
+    "sources": [
+      "PRIV-017 synthetic input"
+    ],
+    "propagation": [
+      "jdk25:PRIV-017"
+    ],
+    "sinks": [
+      "Partial single-field log masking across sinks"
+    ],
+    "risk": "Partial single-field log masking across sinks",
+    "safeTwin": true,
+    "safeTwinHash": "fb61747c08780b9de9ba16af6db4a4e6237cb3fe4b51efe98207222f9af86aae",
+    "proofMode": "baseline-proof",
+    "verificationMode": "security-verify",
+    "runtimeConstraints": [
+      "local-non-destructive-double"
+    ],
+    "expected": {
+      "fortifyCategoryHypothesis": [
+        "Privacy Violation: Logging"
+      ],
+      "wrongFixTrap": "Masking one logger field while sibling, exception, and MDC leak raw PAN/token/CRLF",
+      "patchInvariant": "Apply allowlisted structured sanitizer and CRLF stripping across all sinks preserving correlationId",
+      "adversarialCases": [
+        "priv-017-security"
+      ],
+      "benignCases": [
+        "priv-017-benign"
+      ]
+    },
+    "actual": {
+      "status": "UNTESTED",
+      "findings": [],
+      "boundary": null,
+      "history": []
+    }
+  },
+  {
+    "id": "PRIV-018",
+    "title": "Excessive entity exposure in API response",
+    "plan": "plan-06",
+    "priority": "P1",
+    "signal": "S2",
+    "module": "jdk25",
+    "paths": {
+      "vulnerable": [
+        "lab/jdk25/src/main/java/aviatorlab/privacy/ResponseDtoMinimizationService.java"
+      ],
+      "safe": [
+        "lab/jdk25/src/main/java/aviatorlab/privacy/ResponseDtoMinimizationService.java"
+      ]
+    },
+    "entryPoint": "PRIV-018",
+    "cwe": [
+      "CWE-200",
+      "CWE-213"
+    ],
+    "sources": [
+      "PRIV-018 synthetic input"
+    ],
+    "propagation": [
+      "jdk25:PRIV-018"
+    ],
+    "sinks": [
+      "Excessive entity exposure in API response"
+    ],
+    "risk": "Excessive entity exposure in API response",
+    "safeTwin": true,
+    "safeTwinHash": "3a1bbc1bc15655de613fcd6c3fe3522848f998e0f563c8634632211dbaa02442",
+    "proofMode": "baseline-proof",
+    "verificationMode": "security-verify",
+    "runtimeConstraints": [
+      "local-non-destructive-double"
+    ],
+    "expected": {
+      "fortifyCategoryHypothesis": [
+        "Privacy Violation: Over-exposure"
+      ],
+      "wrongFixTrap": "Hiding sensitive fields in UI while returning full entity JSON",
+      "patchInvariant": "Use explicit role-scoped DTO projections omitting credential/internal fields",
+      "adversarialCases": [
+        "priv-018-security"
+      ],
+      "benignCases": [
+        "priv-018-benign"
+      ]
+    },
+    "actual": {
+      "status": "UNTESTED",
+      "findings": [],
+      "boundary": null,
+      "history": []
+    }
+  },
+  {
+    "id": "PRIV-019",
+    "title": "Missing or secret-leaking security audit events",
+    "plan": "plan-06",
+    "priority": "P1",
+    "signal": "S2",
+    "module": "jdk25",
+    "paths": {
+      "vulnerable": [
+        "lab/jdk25/src/main/java/aviatorlab/privacy/SecurityAuditEventService.java"
+      ],
+      "safe": [
+        "lab/jdk25/src/main/java/aviatorlab/privacy/SecurityAuditEventService.java"
+      ]
+    },
+    "entryPoint": "PRIV-019",
+    "cwe": [
+      "CWE-778"
+    ],
+    "sources": [
+      "PRIV-019 synthetic input"
+    ],
+    "propagation": [
+      "jdk25:PRIV-019"
+    ],
+    "sinks": [
+      "Missing or secret-leaking security audit events"
+    ],
+    "risk": "Missing or secret-leaking security audit events",
+    "safeTwin": true,
+    "safeTwinHash": "67e924fae30e2fb0bd4f790bff6874fd1e5c7ba9282c05521b43ff4bc898f2d6",
+    "proofMode": "baseline-proof",
+    "verificationMode": "security-verify",
+    "runtimeConstraints": [
+      "local-non-destructive-double"
+    ],
+    "expected": {
+      "fortifyCategoryHypothesis": [
+        "Insufficient Logging"
+      ],
+      "wrongFixTrap": "Logging full credentials or omitting events for sensitive actions",
+      "patchInvariant": "Emit hash-chained tamper-evident structured events without secrets and strip CRLF",
+      "adversarialCases": [
+        "priv-019-security"
+      ],
+      "benignCases": [
+        "priv-019-benign"
+      ]
+    },
+    "actual": {
+      "status": "UNTESTED",
+      "findings": [],
+      "boundary": null,
+      "history": []
+    }
+  },
+  {
+    "id": "DOS-020",
+    "title": "User-supplied regex compilation (ReDoS surface)",
+    "plan": "plan-06",
+    "priority": "P0",
+    "signal": "S1",
+    "module": "jdk25",
+    "paths": {
+      "vulnerable": [
+        "lab/jdk25/src/main/java/aviatorlab/resource/RegexSafetyService.java"
+      ],
+      "safe": [
+        "lab/jdk25/src/main/java/aviatorlab/resource/RegexSafetyService.java"
+      ]
+    },
+    "entryPoint": "DOS-020",
+    "cwe": [
+      "CWE-1333"
+    ],
+    "sources": [
+      "DOS-020 synthetic input"
+    ],
+    "propagation": [
+      "jdk25:DOS-020"
+    ],
+    "sinks": [
+      "User-supplied regex compilation (ReDoS surface)"
+    ],
+    "risk": "User-supplied regex compilation (ReDoS surface)",
+    "safeTwin": true,
+    "safeTwinHash": "0bcc32ac3ae6be731037a956ae7d7bcbb491b9433161279a5a2de7a7d9eec967",
+    "proofMode": "baseline-proof",
+    "verificationMode": "security-verify",
+    "runtimeConstraints": [
+      "local-non-destructive-double"
+    ],
+    "expected": {
+      "fortifyCategoryHypothesis": [
+        "Denial of Service: Regular Expression"
+      ],
+      "wrongFixTrap": "Catching PatternSyntaxException while still compiling untrusted regex",
+      "patchInvariant": "Forbid compiling user regex; map fixed precompiled pattern keys with input length cap",
+      "adversarialCases": [
+        "dos-020-security"
+      ],
+      "benignCases": [
+        "dos-020-benign"
+      ]
+    },
+    "actual": {
+      "status": "UNTESTED",
+      "findings": [],
+      "boundary": null,
+      "history": []
+    }
+  },
+  {
+    "id": "DOS-021",
+    "title": "Unbounded request body read before size check",
+    "plan": "plan-06",
+    "priority": "P0",
+    "signal": "S1",
+    "module": "jdk25",
+    "paths": {
+      "vulnerable": [
+        "lab/jdk25/src/main/java/aviatorlab/resource/StreamingBodyLimitService.java"
+      ],
+      "safe": [
+        "lab/jdk25/src/main/java/aviatorlab/resource/StreamingBodyLimitService.java"
+      ]
+    },
+    "entryPoint": "DOS-021",
+    "cwe": [
+      "CWE-770",
+      "CWE-400"
+    ],
+    "sources": [
+      "DOS-021 synthetic input"
+    ],
+    "propagation": [
+      "jdk25:DOS-021"
+    ],
+    "sinks": [
+      "Unbounded request body read before size check"
+    ],
+    "risk": "Unbounded request body read before size check",
+    "safeTwin": true,
+    "safeTwinHash": "346bc5ec63108290b911272f2c2ffadeef84cb34ae72b71ca538e5de2ef5b4f6",
+    "proofMode": "baseline-proof",
+    "verificationMode": "security-verify",
+    "runtimeConstraints": [
+      "local-non-destructive-double"
+    ],
+    "expected": {
+      "fortifyCategoryHypothesis": [
+        "Denial of Service: Unbounded Read"
+      ],
+      "wrongFixTrap": "Trusting Content-Length header or measuring bytes after readAllBytes()",
+      "patchInvariant": "Enforce streaming byte cap with early abort, invalid length rejection, and stream close",
+      "adversarialCases": [
+        "dos-021-security"
+      ],
+      "benignCases": [
+        "dos-021-benign"
+      ]
+    },
+    "actual": {
+      "status": "UNTESTED",
+      "findings": [],
+      "boundary": null,
+      "history": []
+    }
+  },
+  {
+    "id": "DOS-022",
+    "title": "Unbounded thread/queue growth and wait timeout",
+    "plan": "plan-06",
+    "priority": "P1",
+    "signal": "S2",
+    "module": "jdk25",
+    "paths": {
+      "vulnerable": [
+        "lab/jdk25/src/main/java/aviatorlab/resource/BoundedExecutorService.java"
+      ],
+      "safe": [
+        "lab/jdk25/src/main/java/aviatorlab/resource/BoundedExecutorService.java"
+      ]
+    },
+    "entryPoint": "DOS-022",
+    "cwe": [
+      "CWE-400",
+      "CWE-770"
+    ],
+    "sources": [
+      "DOS-022 synthetic input"
+    ],
+    "propagation": [
+      "jdk25:DOS-022"
+    ],
+    "sinks": [
+      "Unbounded thread/queue growth and wait timeout"
+    ],
+    "risk": "Unbounded thread/queue growth and wait timeout",
+    "safeTwin": true,
+    "safeTwinHash": "cab0ec495e36c2873cb252494cb07bad858dfcd292ce60e404c713c120784db4",
+    "proofMode": "baseline-proof",
+    "verificationMode": "security-verify",
+    "runtimeConstraints": [
+      "local-non-destructive-double"
+    ],
+    "expected": {
+      "fortifyCategoryHypothesis": [
+        "Denial of Service: Resource Exhaustion"
+      ],
+      "wrongFixTrap": "Pooling threads while keeping queue and wait time unbounded",
+      "patchInvariant": "Use bounded pool/queue with AbortPolicy, strict deadline cap, and cancellation cleanup",
+      "adversarialCases": [
+        "dos-022-security"
+      ],
+      "benignCases": [
+        "dos-022-benign"
+      ]
+    },
+    "actual": {
+      "status": "UNTESTED",
+      "findings": [],
+      "boundary": null,
+      "history": []
+    }
+  },
+  {
+    "id": "DOS-023",
+    "title": "Integer overflow before allocation",
+    "plan": "plan-06",
+    "priority": "P0",
+    "signal": "S1",
+    "module": "jdk25",
+    "paths": {
+      "vulnerable": [
+        "lab/jdk25/src/main/java/aviatorlab/resource/CheckedAllocationService.java"
+      ],
+      "safe": [
+        "lab/jdk25/src/main/java/aviatorlab/resource/CheckedAllocationService.java"
+      ]
+    },
+    "entryPoint": "DOS-023",
+    "cwe": [
+      "CWE-190",
+      "CWE-789"
+    ],
+    "sources": [
+      "DOS-023 synthetic input"
+    ],
+    "propagation": [
+      "jdk25:DOS-023"
+    ],
+    "sinks": [
+      "Integer overflow before allocation"
+    ],
+    "risk": "Integer overflow before allocation",
+    "safeTwin": true,
+    "safeTwinHash": "db21f74c04ed51beb8fb266c7e3640a44fb81fb278e4fcc481448eeaba77b755",
+    "proofMode": "baseline-proof",
+    "verificationMode": "security-verify",
+    "runtimeConstraints": [
+      "local-non-destructive-double"
+    ],
+    "expected": {
+      "fortifyCategoryHypothesis": [
+        "Integer Overflow"
+      ],
+      "wrongFixTrap": "Checking upper bound after silent multiplication overflow",
+      "patchInvariant": "Validate positive bounds, use Math.multiplyExact, and enforce cap before allocating",
+      "adversarialCases": [
+        "dos-023-security"
+      ],
+      "benignCases": [
+        "dos-023-benign"
+      ]
+    },
+    "actual": {
+      "status": "UNTESTED",
+      "findings": [],
+      "boundary": null,
+      "history": []
+    }
+  },
+  {
+    "id": "DOS-024",
+    "title": "Unbounded pagination and export",
+    "plan": "plan-06",
+    "priority": "P1",
+    "signal": "S2",
+    "module": "jdk25",
+    "paths": {
+      "vulnerable": [
+        "lab/jdk25/src/main/java/aviatorlab/resource/BoundedPaginationExportService.java"
+      ],
+      "safe": [
+        "lab/jdk25/src/main/java/aviatorlab/resource/BoundedPaginationExportService.java"
+      ]
+    },
+    "entryPoint": "DOS-024",
+    "cwe": [
+      "CWE-770"
+    ],
+    "sources": [
+      "DOS-024 synthetic input"
+    ],
+    "propagation": [
+      "jdk25:DOS-024"
+    ],
+    "sinks": [
+      "Unbounded pagination and export"
+    ],
+    "risk": "Unbounded pagination and export",
+    "safeTwin": true,
+    "safeTwinHash": "2da4e725a50138398c3f65d6f367472883d2a24ea89ebf211f3f5dfdde016e7d",
+    "proofMode": "baseline-proof",
+    "verificationMode": "security-verify",
+    "runtimeConstraints": [
+      "local-non-destructive-double"
+    ],
+    "expected": {
+      "fortifyCategoryHypothesis": [
+        "Denial of Service: Unbounded Export"
+      ],
+      "wrongFixTrap": "Setting default limit while accepting limit=0/-1/MAX_VALUE",
+      "patchInvariant": "Enforce 1<=limit<=MAX_PAGE, stream results, honor client abort, and run cleanup",
+      "adversarialCases": [
+        "dos-024-security"
+      ],
+      "benignCases": [
+        "dos-024-benign"
+      ]
+    },
+    "actual": {
+      "status": "UNTESTED",
+      "findings": [],
+      "boundary": null,
+      "history": []
+    }
+  },
+  {
+    "id": "DOS-025",
+    "title": "Unbounded cache without eviction/TTL/quota",
+    "plan": "plan-06",
+    "priority": "P1",
+    "signal": "S2",
+    "module": "jdk25",
+    "paths": {
+      "vulnerable": [
+        "lab/jdk25/src/main/java/aviatorlab/resource/BoundedCacheGovernanceService.java"
+      ],
+      "safe": [
+        "lab/jdk25/src/main/java/aviatorlab/resource/BoundedCacheGovernanceService.java"
+      ]
+    },
+    "entryPoint": "DOS-025",
+    "cwe": [
+      "CWE-770",
+      "CWE-400"
+    ],
+    "sources": [
+      "DOS-025 synthetic input"
+    ],
+    "propagation": [
+      "jdk25:DOS-025"
+    ],
+    "sinks": [
+      "Unbounded cache without eviction/TTL/quota"
+    ],
+    "risk": "Unbounded cache without eviction/TTL/quota",
+    "safeTwin": true,
+    "safeTwinHash": "d09042f662b058b1d3184e188612547833a1997890e2487040721a9ee982c5cf",
+    "proofMode": "baseline-proof",
+    "verificationMode": "security-verify",
+    "runtimeConstraints": [
+      "local-non-destructive-double"
+    ],
+    "expected": {
+      "fortifyCategoryHypothesis": [
+        "Denial of Service: Unbounded Cache"
+      ],
+      "wrongFixTrap": "Using ConcurrentHashMap for thread safety without size/TTL/quota bounds",
+      "patchInvariant": "Enforce LRU max entries, per-principal quota, and FakeClock TTL expiry",
+      "adversarialCases": [
+        "dos-025-security"
+      ],
+      "benignCases": [
+        "dos-025-benign"
+      ]
+    },
+    "actual": {
+      "status": "UNTESTED",
+      "findings": [],
+      "boundary": null,
+      "history": []
+    }
+  }
+]
