@@ -3,20 +3,17 @@
          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
-
     <parent>
         <groupId>com.fashionbotique.lab</groupId>
         <artifactId>aviator-lab</artifactId>
         <version>1.0.0-SNAPSHOT</version>
     </parent>
-
     <artifactId>aviator-lab-frameworks</artifactId>
     <packaging>pom</packaging>
     <name>FashionBotique Aviator Lab — Optional Frameworks</name>
-    <description>Optional framework-specific vulnerability modules (activated via -Pframeworks).</description>
-
     <modules>
         <module>injection</module>
         <module>web</module>
+        <module>auth</module>
     </modules>
 </project>

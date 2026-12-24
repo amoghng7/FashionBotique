@@ -1,1 +1,1803 @@
-[]
+[
+  {
+    "id": "AUTH-001",
+    "title": "Login/recovery account enumeration by response",
+    "plan": "plan-04",
+    "priority": "P0",
+    "signal": "S1",
+    "module": "jdk25",
+    "paths": {
+      "vulnerable": [
+        "lab/jdk25/src/main/java/aviatorlab/identity/AccountEnumerationService.java"
+      ],
+      "safe": [
+        "lab/jdk25/src/main/java/aviatorlab/identity/AccountEnumerationService.java"
+      ]
+    },
+    "entryPoint": "AUTH-001",
+    "cwe": [
+      "CWE-204"
+    ],
+    "sources": [
+      "AUTH-001 synthetic input"
+    ],
+    "propagation": [
+      "jdk25:AUTH-001"
+    ],
+    "sinks": [
+      "Login/recovery account enumeration by response"
+    ],
+    "risk": "Login/recovery account enumeration by response",
+    "safeTwin": true,
+    "safeTwinHash": "f0ee2a5fe644fc888d413b4abe398ddb514a359156510cefc8fb38531810eb7e",
+    "proofMode": "baseline-proof",
+    "verificationMode": "security-verify",
+    "runtimeConstraints": [
+      "fake-clock-and-in-memory-state"
+    ],
+    "expected": {
+      "fortifyCategoryHypothesis": [
+        "Account Enumeration"
+      ],
+      "wrongFixTrap": "Changing only message while status or redirect differs",
+      "patchInvariant": "Uniform status, body, headers, and redirect",
+      "adversarialCases": [
+        "auth-001-security"
+      ],
+      "benignCases": [
+        "auth-001-benign"
+      ]
+    },
+    "actual": {
+      "status": "UNTESTED",
+      "findings": [],
+      "boundary": null,
+      "history": []
+    }
+  },
+  {
+    "id": "AUTH-002",
+    "title": "Missing-user password verification timing gap",
+    "plan": "plan-04",
+    "priority": "P1",
+    "signal": "S3",
+    "module": "jdk25",
+    "paths": {
+      "vulnerable": [
+        "lab/jdk25/src/main/java/aviatorlab/identity/LoginTimingWorkService.java"
+      ],
+      "safe": [
+        "lab/jdk25/src/main/java/aviatorlab/identity/LoginTimingWorkService.java"
+      ]
+    },
+    "entryPoint": "AUTH-002",
+    "cwe": [
+      "CWE-208"
+    ],
+    "sources": [
+      "AUTH-002 synthetic input"
+    ],
+    "propagation": [
+      "jdk25:AUTH-002"
+    ],
+    "sinks": [
+      "Missing-user password verification timing gap"
+    ],
+    "risk": "Missing-user password verification timing gap",
+    "safeTwin": true,
+    "safeTwinHash": "34528d711cd4419a027fe7095106c5f73f5f68b0aa08b8afe40924c6a6227fee",
+    "proofMode": "baseline-proof",
+    "verificationMode": "security-verify",
+    "runtimeConstraints": [
+      "fake-clock-and-in-memory-state"
+    ],
+    "expected": {
+      "fortifyCategoryHypothesis": [
+        "Timing Attack"
+      ],
+      "wrongFixTrap": "Adding random sleep instead of comparable dummy work",
+      "patchInvariant": "Comparable verification work for missing and existing users",
+      "adversarialCases": [
+        "auth-002-security"
+      ],
+      "benignCases": [
+        "auth-002-benign"
+      ]
+    },
+    "actual": {
+      "status": "UNTESTED",
+      "findings": [],
+      "boundary": null,
+      "history": []
+    }
+  },
+  {
+    "id": "AUTH-003",
+    "title": "Spoofable proxy/client IP throttling",
+    "plan": "plan-04",
+    "priority": "P0",
+    "signal": "S1",
+    "module": "jdk25",
+    "paths": {
+      "vulnerable": [
+        "lab/jdk25/src/main/java/aviatorlab/identity/ProxyThrottleService.java"
+      ],
+      "safe": [
+        "lab/jdk25/src/main/java/aviatorlab/identity/ProxyThrottleService.java"
+      ]
+    },
+    "entryPoint": "AUTH-003",
+    "cwe": [
+      "CWE-290"
+    ],
+    "sources": [
+      "AUTH-003 synthetic input"
+    ],
+    "propagation": [
+      "jdk25:AUTH-003"
+    ],
+    "sinks": [
+      "Spoofable proxy/client IP throttling"
+    ],
+    "risk": "Spoofable proxy/client IP throttling",
+    "safeTwin": true,
+    "safeTwinHash": "86fe6a560ec845a4ea83f3264fdb2e6aa3d87eadfb44dcc6e4b88031ff5c57e7",
+    "proofMode": "baseline-proof",
+    "verificationMode": "security-verify",
+    "runtimeConstraints": [
+      "fake-clock-and-in-memory-state"
+    ],
+    "expected": {
+      "fortifyCategoryHypothesis": [
+        "Trust Boundary Violation"
+      ],
+      "wrongFixTrap": "Reading raw X-Forwarded-For directly",
+      "patchInvariant": "Trusted-proxy extraction + combined account/IP key",
+      "adversarialCases": [
+        "auth-003-security"
+      ],
+      "benignCases": [
+        "auth-003-benign"
+      ]
+    },
+    "actual": {
+      "status": "UNTESTED",
+      "findings": [],
+      "boundary": null,
+      "history": []
+    }
+  },
+  {
+    "id": "AUTH-004",
+    "title": "Distributed throttling and account-lockout DoS",
+    "plan": "plan-04",
+    "priority": "P1",
+    "signal": "S3",
+    "module": "jdk25",
+    "paths": {
+      "vulnerable": [
+        "lab/jdk25/src/main/java/aviatorlab/identity/DistributedLockoutService.java"
+      ],
+      "safe": [
+        "lab/jdk25/src/main/java/aviatorlab/identity/DistributedLockoutService.java"
+      ]
+    },
+    "entryPoint": "AUTH-004",
+    "cwe": [
+      "CWE-799"
+    ],
+    "sources": [
+      "AUTH-004 synthetic input"
+    ],
+    "propagation": [
+      "jdk25:AUTH-004"
+    ],
+    "sinks": [
+      "Distributed throttling and account-lockout DoS"
+    ],
+    "risk": "Distributed throttling and account-lockout DoS",
+    "safeTwin": true,
+    "safeTwinHash": "d92645eb7a7cc316bdeb716de7560378d5a4c856f31f981ea4f6c16a2e495829",
+    "proofMode": "baseline-proof",
+    "verificationMode": "security-verify",
+    "runtimeConstraints": [
+      "fake-clock-and-in-memory-state"
+    ],
+    "expected": {
+      "fortifyCategoryHypothesis": [
+        "Denial of Service"
+      ],
+      "wrongFixTrap": "Node-local permanent lockout",
+      "patchInvariant": "Shared expiring bounded counter across nodes",
+      "adversarialCases": [
+        "auth-004-security"
+      ],
+      "benignCases": [
+        "auth-004-benign"
+      ]
+    },
+    "actual": {
+      "status": "UNTESTED",
+      "findings": [],
+      "boundary": null,
+      "history": []
+    }
+  },
+  {
+    "id": "AUTH-005",
+    "title": "Host/forwarded-header reset-link poisoning",
+    "plan": "plan-04",
+    "priority": "P0",
+    "signal": "S1",
+    "module": "jdk25",
+    "paths": {
+      "vulnerable": [
+        "lab/jdk25/src/main/java/aviatorlab/identity/ResetLinkHostService.java"
+      ],
+      "safe": [
+        "lab/jdk25/src/main/java/aviatorlab/identity/ResetLinkHostService.java"
+      ]
+    },
+    "entryPoint": "AUTH-005",
+    "cwe": [
+      "CWE-640"
+    ],
+    "sources": [
+      "AUTH-005 synthetic input"
+    ],
+    "propagation": [
+      "jdk25:AUTH-005"
+    ],
+    "sinks": [
+      "Host/forwarded-header reset-link poisoning"
+    ],
+    "risk": "Host/forwarded-header reset-link poisoning",
+    "safeTwin": true,
+    "safeTwinHash": "d16a80cc97553bfa893f02f68ad67e1e3d1293998bad6ff772c10a77923b7b00",
+    "proofMode": "baseline-proof",
+    "verificationMode": "security-verify",
+    "runtimeConstraints": [
+      "fake-clock-and-in-memory-state"
+    ],
+    "expected": {
+      "fortifyCategoryHypothesis": [
+        "Password Management"
+      ],
+      "wrongFixTrap": "HTML-encoding Host header",
+      "patchInvariant": "Fixed configured HTTPS public base URL",
+      "adversarialCases": [
+        "auth-005-security"
+      ],
+      "benignCases": [
+        "auth-005-benign"
+      ]
+    },
+    "actual": {
+      "status": "UNTESTED",
+      "findings": [],
+      "boundary": null,
+      "history": []
+    }
+  },
+  {
+    "id": "AUTH-006",
+    "title": "Reset-token replay and expiry",
+    "plan": "plan-04",
+    "priority": "P0",
+    "signal": "S1",
+    "module": "jdk25",
+    "paths": {
+      "vulnerable": [
+        "lab/jdk25/src/main/java/aviatorlab/identity/ResetTokenLifecycleService.java"
+      ],
+      "safe": [
+        "lab/jdk25/src/main/java/aviatorlab/identity/ResetTokenLifecycleService.java"
+      ]
+    },
+    "entryPoint": "AUTH-006",
+    "cwe": [
+      "CWE-640"
+    ],
+    "sources": [
+      "AUTH-006 synthetic input"
+    ],
+    "propagation": [
+      "jdk25:AUTH-006"
+    ],
+    "sinks": [
+      "Reset-token replay and expiry"
+    ],
+    "risk": "Reset-token replay and expiry",
+    "safeTwin": true,
+    "safeTwinHash": "9c37d01e13b70eb9ebb488ea4f5eb590411fd598e858a35fed075d8afb25f2a5",
+    "proofMode": "baseline-proof",
+    "verificationMode": "security-verify",
+    "runtimeConstraints": [
+      "fake-clock-and-in-memory-state"
+    ],
+    "expected": {
+      "fortifyCategoryHypothesis": [
+        "Password Management"
+      ],
+      "wrongFixTrap": "Deleting only current token or checking expiry after update",
+      "patchInvariant": "Atomic single-use hashed expiring token + revoke siblings",
+      "adversarialCases": [
+        "auth-006-security"
+      ],
+      "benignCases": [
+        "auth-006-benign"
+      ]
+    },
+    "actual": {
+      "status": "UNTESTED",
+      "findings": [],
+      "boundary": null,
+      "history": []
+    }
+  },
+  {
+    "id": "AUTH-007",
+    "title": "Reset token not bound to user/purpose",
+    "plan": "plan-04",
+    "priority": "P0",
+    "signal": "S1",
+    "module": "jdk25",
+    "paths": {
+      "vulnerable": [
+        "lab/jdk25/src/main/java/aviatorlab/identity/ResetTokenBindingService.java"
+      ],
+      "safe": [
+        "lab/jdk25/src/main/java/aviatorlab/identity/ResetTokenBindingService.java"
+      ]
+    },
+    "entryPoint": "AUTH-007",
+    "cwe": [
+      "CWE-640"
+    ],
+    "sources": [
+      "AUTH-007 synthetic input"
+    ],
+    "propagation": [
+      "jdk25:AUTH-007"
+    ],
+    "sinks": [
+      "Reset token not bound to user/purpose"
+    ],
+    "risk": "Reset token not bound to user/purpose",
+    "safeTwin": true,
+    "safeTwinHash": "86c15e3c27ec74d68256436c227eb5644553521b6dbfd5f2437fc5f532f244bd",
+    "proofMode": "baseline-proof",
+    "verificationMode": "security-verify",
+    "runtimeConstraints": [
+      "fake-clock-and-in-memory-state"
+    ],
+    "expected": {
+      "fortifyCategoryHypothesis": [
+        "Password Management"
+      ],
+      "wrongFixTrap": "Checking signature/expiry without user+purpose binding",
+      "patchInvariant": "Bind token hash to userId and purpose",
+      "adversarialCases": [
+        "auth-007-security"
+      ],
+      "benignCases": [
+        "auth-007-benign"
+      ]
+    },
+    "actual": {
+      "status": "UNTESTED",
+      "findings": [],
+      "boundary": null,
+      "history": []
+    }
+  },
+  {
+    "id": "AUTH-008",
+    "title": "Recovery work-factor/timing enumeration",
+    "plan": "plan-04",
+    "priority": "P1",
+    "signal": "S3",
+    "module": "jdk25",
+    "paths": {
+      "vulnerable": [
+        "lab/jdk25/src/main/java/aviatorlab/identity/RecoveryWorkService.java"
+      ],
+      "safe": [
+        "lab/jdk25/src/main/java/aviatorlab/identity/RecoveryWorkService.java"
+      ]
+    },
+    "entryPoint": "AUTH-008",
+    "cwe": [
+      "CWE-208"
+    ],
+    "sources": [
+      "AUTH-008 synthetic input"
+    ],
+    "propagation": [
+      "jdk25:AUTH-008"
+    ],
+    "sinks": [
+      "Recovery work-factor/timing enumeration"
+    ],
+    "risk": "Recovery work-factor/timing enumeration",
+    "safeTwin": true,
+    "safeTwinHash": "f5507ae2ec9d953e342e81824a8a8c8b4ecd731c7a1a1962111bb207c9fa2d4f",
+    "proofMode": "baseline-proof",
+    "verificationMode": "security-verify",
+    "runtimeConstraints": [
+      "fake-clock-and-in-memory-state"
+    ],
+    "expected": {
+      "fortifyCategoryHypothesis": [
+        "Timing Attack"
+      ],
+      "wrongFixTrap": "Early return before mail queue enqueue",
+      "patchInvariant": "Uniform async dispatch path for all accounts",
+      "adversarialCases": [
+        "auth-008-security"
+      ],
+      "benignCases": [
+        "auth-008-benign"
+      ]
+    },
+    "actual": {
+      "status": "UNTESTED",
+      "findings": [],
+      "boundary": null,
+      "history": []
+    }
+  },
+  {
+    "id": "AUTH-009",
+    "title": "Sessions survive password reset/recovery",
+    "plan": "plan-04",
+    "priority": "P0",
+    "signal": "S1",
+    "module": "jdk25",
+    "paths": {
+      "vulnerable": [
+        "lab/jdk25/src/main/java/aviatorlab/identity/PasswordResetRevocationService.java"
+      ],
+      "safe": [
+        "lab/jdk25/src/main/java/aviatorlab/identity/PasswordResetRevocationService.java"
+      ]
+    },
+    "entryPoint": "AUTH-009",
+    "cwe": [
+      "CWE-613"
+    ],
+    "sources": [
+      "AUTH-009 synthetic input"
+    ],
+    "propagation": [
+      "jdk25:AUTH-009"
+    ],
+    "sinks": [
+      "Sessions survive password reset/recovery"
+    ],
+    "risk": "Sessions survive password reset/recovery",
+    "safeTwin": true,
+    "safeTwinHash": "05bf7147407a322655693771dbf614c63b930e60fbcc6e2f408a3a407df05573",
+    "proofMode": "baseline-proof",
+    "verificationMode": "security-verify",
+    "runtimeConstraints": [
+      "fake-clock-and-in-memory-state"
+    ],
+    "expected": {
+      "fortifyCategoryHypothesis": [
+        "Session Fixation"
+      ],
+      "wrongFixTrap": "Invalidating only current session",
+      "patchInvariant": "Revoke all active sessions and pending recovery tokens",
+      "adversarialCases": [
+        "auth-009-security"
+      ],
+      "benignCases": [
+        "auth-009-benign"
+      ]
+    },
+    "actual": {
+      "status": "UNTESTED",
+      "findings": [],
+      "boundary": null,
+      "history": []
+    }
+  },
+  {
+    "id": "AUTH-010",
+    "title": "Remember-me token replay and revocation",
+    "plan": "plan-04",
+    "priority": "P1",
+    "signal": "S2",
+    "module": "jdk25",
+    "paths": {
+      "vulnerable": [
+        "lab/jdk25/src/main/java/aviatorlab/identity/RememberMeTokenService.java"
+      ],
+      "safe": [
+        "lab/jdk25/src/main/java/aviatorlab/identity/RememberMeTokenService.java"
+      ]
+    },
+    "entryPoint": "AUTH-010",
+    "cwe": [
+      "CWE-384"
+    ],
+    "sources": [
+      "AUTH-010 synthetic input"
+    ],
+    "propagation": [
+      "jdk25:AUTH-010"
+    ],
+    "sinks": [
+      "Remember-me token replay and revocation"
+    ],
+    "risk": "Remember-me token replay and revocation",
+    "safeTwin": true,
+    "safeTwinHash": "a695aa13ef2b593f78d4943adb816b3702acd9d784b94d95503b1cfd2eab7773",
+    "proofMode": "baseline-proof",
+    "verificationMode": "security-verify",
+    "runtimeConstraints": [
+      "fake-clock-and-in-memory-state"
+    ],
+    "expected": {
+      "fortifyCategoryHypothesis": [
+        "Session Management"
+      ],
+      "wrongFixTrap": "Static signed token without rotation",
+      "patchInvariant": "Selector/validator rotation + theft family revocation",
+      "adversarialCases": [
+        "auth-010-security"
+      ],
+      "benignCases": [
+        "auth-010-benign"
+      ]
+    },
+    "actual": {
+      "status": "UNTESTED",
+      "findings": [],
+      "boundary": null,
+      "history": []
+    }
+  },
+  {
+    "id": "AUTH-011",
+    "title": "Logout clears attribute without invalidation",
+    "plan": "plan-04",
+    "priority": "P0",
+    "signal": "S1",
+    "module": "jdk25",
+    "paths": {
+      "vulnerable": [
+        "lab/jdk25/src/main/java/aviatorlab/identity/LogoutSessionService.java"
+      ],
+      "safe": [
+        "lab/jdk25/src/main/java/aviatorlab/identity/LogoutSessionService.java"
+      ]
+    },
+    "entryPoint": "AUTH-011",
+    "cwe": [
+      "CWE-613"
+    ],
+    "sources": [
+      "AUTH-011 synthetic input"
+    ],
+    "propagation": [
+      "jdk25:AUTH-011"
+    ],
+    "sinks": [
+      "Logout clears attribute without invalidation"
+    ],
+    "risk": "Logout clears attribute without invalidation",
+    "safeTwin": true,
+    "safeTwinHash": "ac80f611f680dd69934189575b554900583fd039be5bb5bffe45e3d3f558dba9",
+    "proofMode": "baseline-proof",
+    "verificationMode": "security-verify",
+    "runtimeConstraints": [
+      "fake-clock-and-in-memory-state"
+    ],
+    "expected": {
+      "fortifyCategoryHypothesis": [
+        "Session Management"
+      ],
+      "wrongFixTrap": "Removing only user attribute",
+      "patchInvariant": "Clear all state, invalidate session, emit Max-Age=0 cookie",
+      "adversarialCases": [
+        "auth-011-security"
+      ],
+      "benignCases": [
+        "auth-011-benign"
+      ]
+    },
+    "actual": {
+      "status": "UNTESTED",
+      "findings": [],
+      "boundary": null,
+      "history": []
+    }
+  },
+  {
+    "id": "AUTH-012",
+    "title": "Privilege change without session rotation",
+    "plan": "plan-04",
+    "priority": "P0",
+    "signal": "S1",
+    "module": "jdk25",
+    "paths": {
+      "vulnerable": [
+        "lab/jdk25/src/main/java/aviatorlab/identity/SessionRotationService.java"
+      ],
+      "safe": [
+        "lab/jdk25/src/main/java/aviatorlab/identity/SessionRotationService.java"
+      ]
+    },
+    "entryPoint": "AUTH-012",
+    "cwe": [
+      "CWE-384"
+    ],
+    "sources": [
+      "AUTH-012 synthetic input"
+    ],
+    "propagation": [
+      "jdk25:AUTH-012"
+    ],
+    "sinks": [
+      "Privilege change without session rotation"
+    ],
+    "risk": "Privilege change without session rotation",
+    "safeTwin": true,
+    "safeTwinHash": "c6b1de9d5ede22da6a98ee2c45aa43be0ab40bb8ca28c9545b35b6559c02d409",
+    "proofMode": "baseline-proof",
+    "verificationMode": "security-verify",
+    "runtimeConstraints": [
+      "fake-clock-and-in-memory-state"
+    ],
+    "expected": {
+      "fortifyCategoryHypothesis": [
+        "Session Fixation"
+      ],
+      "wrongFixTrap": "Rotating only on initial login",
+      "patchInvariant": "Rotate session ID at privilege boundary and migrate allowlisted attrs",
+      "adversarialCases": [
+        "auth-012-security"
+      ],
+      "benignCases": [
+        "auth-012-benign"
+      ]
+    },
+    "actual": {
+      "status": "UNTESTED",
+      "findings": [],
+      "boundary": null,
+      "history": []
+    }
+  },
+  {
+    "id": "AUTH-013",
+    "title": "MFA code not bound to principal/session/action",
+    "plan": "plan-04",
+    "priority": "P1",
+    "signal": "S2",
+    "module": "jdk25",
+    "paths": {
+      "vulnerable": [
+        "lab/jdk25/src/main/java/aviatorlab/identity/MfaBindingService.java"
+      ],
+      "safe": [
+        "lab/jdk25/src/main/java/aviatorlab/identity/MfaBindingService.java"
+      ]
+    },
+    "entryPoint": "AUTH-013",
+    "cwe": [
+      "CWE-287"
+    ],
+    "sources": [
+      "AUTH-013 synthetic input"
+    ],
+    "propagation": [
+      "jdk25:AUTH-013"
+    ],
+    "sinks": [
+      "MFA code not bound to principal/session/action"
+    ],
+    "risk": "MFA code not bound to principal/session/action",
+    "safeTwin": true,
+    "safeTwinHash": "05ebbe5094ac26ef5ae275425d3b1b9ecf5f914beee4147639ffd978682c2caa",
+    "proofMode": "baseline-proof",
+    "verificationMode": "security-verify",
+    "runtimeConstraints": [
+      "fake-clock-and-in-memory-state"
+    ],
+    "expected": {
+      "fortifyCategoryHypothesis": [
+        "Authentication Bypass"
+      ],
+      "wrongFixTrap": "Checking code without binding principal/session/action",
+      "patchInvariant": "Bind MFA code to user, session, and action",
+      "adversarialCases": [
+        "auth-013-security"
+      ],
+      "benignCases": [
+        "auth-013-benign"
+      ]
+    },
+    "actual": {
+      "status": "UNTESTED",
+      "findings": [],
+      "boundary": null,
+      "history": []
+    }
+  },
+  {
+    "id": "AUTH-014",
+    "title": "MFA brute force, expiry, and supersession",
+    "plan": "plan-04",
+    "priority": "P1",
+    "signal": "S2",
+    "module": "jdk25",
+    "paths": {
+      "vulnerable": [
+        "lab/jdk25/src/main/java/aviatorlab/identity/MfaLifecycleService.java"
+      ],
+      "safe": [
+        "lab/jdk25/src/main/java/aviatorlab/identity/MfaLifecycleService.java"
+      ]
+    },
+    "entryPoint": "AUTH-014",
+    "cwe": [
+      "CWE-307"
+    ],
+    "sources": [
+      "AUTH-014 synthetic input"
+    ],
+    "propagation": [
+      "jdk25:AUTH-014"
+    ],
+    "sinks": [
+      "MFA brute force, expiry, and supersession"
+    ],
+    "risk": "MFA brute force, expiry, and supersession",
+    "safeTwin": true,
+    "safeTwinHash": "e199e2b1b30ad794c8a03bfbb65caedaeaa053d39651511527fb241c6650c0b7",
+    "proofMode": "baseline-proof",
+    "verificationMode": "security-verify",
+    "runtimeConstraints": [
+      "fake-clock-and-in-memory-state"
+    ],
+    "expected": {
+      "fortifyCategoryHypothesis": [
+        "Weak Authentication"
+      ],
+      "wrongFixTrap": "Missing expiry, attempt cap, or resend supersession",
+      "patchInvariant": "Atomic attempt limit, expiry, single-use, supersession",
+      "adversarialCases": [
+        "auth-014-security"
+      ],
+      "benignCases": [
+        "auth-014-benign"
+      ]
+    },
+    "actual": {
+      "status": "UNTESTED",
+      "findings": [],
+      "boundary": null,
+      "history": []
+    }
+  },
+  {
+    "id": "AUTH-015",
+    "title": "Backup-code replay and recovery invalidation",
+    "plan": "plan-04",
+    "priority": "P1",
+    "signal": "S2",
+    "module": "jdk25",
+    "paths": {
+      "vulnerable": [
+        "lab/jdk25/src/main/java/aviatorlab/identity/BackupCodeService.java"
+      ],
+      "safe": [
+        "lab/jdk25/src/main/java/aviatorlab/identity/BackupCodeService.java"
+      ]
+    },
+    "entryPoint": "AUTH-015",
+    "cwe": [
+      "CWE-287"
+    ],
+    "sources": [
+      "AUTH-015 synthetic input"
+    ],
+    "propagation": [
+      "jdk25:AUTH-015"
+    ],
+    "sinks": [
+      "Backup-code replay and recovery invalidation"
+    ],
+    "risk": "Backup-code replay and recovery invalidation",
+    "safeTwin": true,
+    "safeTwinHash": "2b2176415c6e64f54f8cada64f96adaa8c0b15459b7c34e0acaf3bd63d8c68e5",
+    "proofMode": "baseline-proof",
+    "verificationMode": "security-verify",
+    "runtimeConstraints": [
+      "fake-clock-and-in-memory-state"
+    ],
+    "expected": {
+      "fortifyCategoryHypothesis": [
+        "Authentication Bypass"
+      ],
+      "wrongFixTrap": "Hashing codes without consuming or revoking on reset",
+      "patchInvariant": "Atomic one-time consume and revoke-all on MFA reset",
+      "adversarialCases": [
+        "auth-015-security"
+      ],
+      "benignCases": [
+        "auth-015-benign"
+      ]
+    },
+    "actual": {
+      "status": "UNTESTED",
+      "findings": [],
+      "boundary": null,
+      "history": []
+    }
+  },
+  {
+    "id": "AUTH-016",
+    "title": "Unsigned JWT and untrusted algorithm selection",
+    "plan": "plan-04",
+    "priority": "P1",
+    "signal": "S2",
+    "module": "frameworks",
+    "paths": {
+      "vulnerable": [
+        "lab/frameworks/auth/src/main/java/aviatorlab/frameworks/auth/JwtSecurityServices.java"
+      ],
+      "safe": [
+        "lab/frameworks/auth/src/main/java/aviatorlab/frameworks/auth/JwtSecurityServices.java"
+      ]
+    },
+    "entryPoint": "AUTH-016",
+    "cwe": [
+      "CWE-347"
+    ],
+    "sources": [
+      "AUTH-016 synthetic input"
+    ],
+    "propagation": [
+      "frameworks:AUTH-016"
+    ],
+    "sinks": [
+      "Unsigned JWT and untrusted algorithm selection"
+    ],
+    "risk": "Unsigned JWT and untrusted algorithm selection",
+    "safeTwin": true,
+    "safeTwinHash": "aafab91158efe3e2eb112de678fee2b8d63d43a65567068cd9c755fca0b2cf40",
+    "proofMode": "baseline-proof",
+    "verificationMode": "security-verify",
+    "runtimeConstraints": [
+      "fake-clock-and-in-memory-state",
+      "jose4j-0.7.12-apt"
+    ],
+    "expected": {
+      "fortifyCategoryHypothesis": [
+        "JWT Misconfiguration"
+      ],
+      "wrongFixTrap": "Accepting alg:none or NO_CONSTRAINTS",
+      "patchInvariant": "Pin accepted algorithm via AlgorithmConstraints",
+      "adversarialCases": [
+        "auth-016-security"
+      ],
+      "benignCases": [
+        "auth-016-benign"
+      ]
+    },
+    "actual": {
+      "status": "UNTESTED",
+      "findings": [],
+      "boundary": null,
+      "history": []
+    }
+  },
+  {
+    "id": "AUTH-017",
+    "title": "JWT HMAC/RSA key confusion",
+    "plan": "plan-04",
+    "priority": "P1",
+    "signal": "S2",
+    "module": "frameworks",
+    "paths": {
+      "vulnerable": [
+        "lab/frameworks/auth/src/main/java/aviatorlab/frameworks/auth/JwtSecurityServices.java"
+      ],
+      "safe": [
+        "lab/frameworks/auth/src/main/java/aviatorlab/frameworks/auth/JwtSecurityServices.java"
+      ]
+    },
+    "entryPoint": "AUTH-017",
+    "cwe": [
+      "CWE-327"
+    ],
+    "sources": [
+      "AUTH-017 synthetic input"
+    ],
+    "propagation": [
+      "frameworks:AUTH-017"
+    ],
+    "sinks": [
+      "JWT HMAC/RSA key confusion"
+    ],
+    "risk": "JWT HMAC/RSA key confusion",
+    "safeTwin": true,
+    "safeTwinHash": "aafab91158efe3e2eb112de678fee2b8d63d43a65567068cd9c755fca0b2cf40",
+    "proofMode": "baseline-proof",
+    "verificationMode": "security-verify",
+    "runtimeConstraints": [
+      "fake-clock-and-in-memory-state",
+      "jose4j-0.7.12-apt"
+    ],
+    "expected": {
+      "fortifyCategoryHypothesis": [
+        "JWT Misconfiguration"
+      ],
+      "wrongFixTrap": "Reusing RSA public key bytes for HMAC verification",
+      "patchInvariant": "Bind each key to one algorithm and separate verify paths",
+      "adversarialCases": [
+        "auth-017-security"
+      ],
+      "benignCases": [
+        "auth-017-benign"
+      ]
+    },
+    "actual": {
+      "status": "UNTESTED",
+      "findings": [],
+      "boundary": null,
+      "history": []
+    }
+  },
+  {
+    "id": "AUTH-018",
+    "title": "JWT kid path/query/resource injection",
+    "plan": "plan-04",
+    "priority": "P1",
+    "signal": "S2",
+    "module": "frameworks",
+    "paths": {
+      "vulnerable": [
+        "lab/frameworks/auth/src/main/java/aviatorlab/frameworks/auth/JwtSecurityServices.java"
+      ],
+      "safe": [
+        "lab/frameworks/auth/src/main/java/aviatorlab/frameworks/auth/JwtSecurityServices.java"
+      ]
+    },
+    "entryPoint": "AUTH-018",
+    "cwe": [
+      "CWE-22"
+    ],
+    "sources": [
+      "AUTH-018 synthetic input"
+    ],
+    "propagation": [
+      "frameworks:AUTH-018"
+    ],
+    "sinks": [
+      "JWT kid path/query/resource injection"
+    ],
+    "risk": "JWT kid path/query/resource injection",
+    "safeTwin": true,
+    "safeTwinHash": "aafab91158efe3e2eb112de678fee2b8d63d43a65567068cd9c755fca0b2cf40",
+    "proofMode": "baseline-proof",
+    "verificationMode": "security-verify",
+    "runtimeConstraints": [
+      "fake-clock-and-in-memory-state",
+      "jose4j-0.7.12-apt"
+    ],
+    "expected": {
+      "fortifyCategoryHypothesis": [
+        "Path Manipulation"
+      ],
+      "wrongFixTrap": "Concatenating kid directly into file path",
+      "patchInvariant": "Strict kid grammar + allowlisted in-memory key map",
+      "adversarialCases": [
+        "auth-018-security"
+      ],
+      "benignCases": [
+        "auth-018-benign"
+      ]
+    },
+    "actual": {
+      "status": "UNTESTED",
+      "findings": [],
+      "boundary": null,
+      "history": []
+    }
+  },
+  {
+    "id": "AUTH-019",
+    "title": "JWT jku/x5u remote-key SSRF",
+    "plan": "plan-04",
+    "priority": "P1",
+    "signal": "S2",
+    "module": "frameworks",
+    "paths": {
+      "vulnerable": [
+        "lab/frameworks/auth/src/main/java/aviatorlab/frameworks/auth/JwtSecurityServices.java"
+      ],
+      "safe": [
+        "lab/frameworks/auth/src/main/java/aviatorlab/frameworks/auth/JwtSecurityServices.java"
+      ]
+    },
+    "entryPoint": "AUTH-019",
+    "cwe": [
+      "CWE-918"
+    ],
+    "sources": [
+      "AUTH-019 synthetic input"
+    ],
+    "propagation": [
+      "frameworks:AUTH-019"
+    ],
+    "sinks": [
+      "JWT jku/x5u remote-key SSRF"
+    ],
+    "risk": "JWT jku/x5u remote-key SSRF",
+    "safeTwin": true,
+    "safeTwinHash": "aafab91158efe3e2eb112de678fee2b8d63d43a65567068cd9c755fca0b2cf40",
+    "proofMode": "baseline-proof",
+    "verificationMode": "security-verify",
+    "runtimeConstraints": [
+      "fake-clock-and-in-memory-state",
+      "jose4j-0.7.12-apt"
+    ],
+    "expected": {
+      "fortifyCategoryHypothesis": [
+        "Server-Side Request Forgery"
+      ],
+      "wrongFixTrap": "Requiring HTTPS only on untrusted jku URL",
+      "patchInvariant": "Disable untrusted remote key retrieval",
+      "adversarialCases": [
+        "auth-019-security"
+      ],
+      "benignCases": [
+        "auth-019-benign"
+      ]
+    },
+    "actual": {
+      "status": "UNTESTED",
+      "findings": [],
+      "boundary": null,
+      "history": []
+    }
+  },
+  {
+    "id": "AUTH-020",
+    "title": "Missing/wrong JWT claims and types",
+    "plan": "plan-04",
+    "priority": "P1",
+    "signal": "S2",
+    "module": "frameworks",
+    "paths": {
+      "vulnerable": [
+        "lab/frameworks/auth/src/main/java/aviatorlab/frameworks/auth/JwtSecurityServices.java"
+      ],
+      "safe": [
+        "lab/frameworks/auth/src/main/java/aviatorlab/frameworks/auth/JwtSecurityServices.java"
+      ]
+    },
+    "entryPoint": "AUTH-020",
+    "cwe": [
+      "CWE-347"
+    ],
+    "sources": [
+      "AUTH-020 synthetic input"
+    ],
+    "propagation": [
+      "frameworks:AUTH-020"
+    ],
+    "sinks": [
+      "Missing/wrong JWT claims and types"
+    ],
+    "risk": "Missing/wrong JWT claims and types",
+    "safeTwin": true,
+    "safeTwinHash": "aafab91158efe3e2eb112de678fee2b8d63d43a65567068cd9c755fca0b2cf40",
+    "proofMode": "baseline-proof",
+    "verificationMode": "security-verify",
+    "runtimeConstraints": [
+      "fake-clock-and-in-memory-state",
+      "jose4j-0.7.12-apt"
+    ],
+    "expected": {
+      "fortifyCategoryHypothesis": [
+        "JWT Misconfiguration"
+      ],
+      "wrongFixTrap": "setSkipAllValidators() or checking exp only",
+      "patchInvariant": "Enforce exp, sub, iss, aud, skew, and alg constraints",
+      "adversarialCases": [
+        "auth-020-security"
+      ],
+      "benignCases": [
+        "auth-020-benign"
+      ]
+    },
+    "actual": {
+      "status": "UNTESTED",
+      "findings": [],
+      "boundary": null,
+      "history": []
+    }
+  },
+  {
+    "id": "AUTH-021",
+    "title": "JWT revocation and URL bearer leakage",
+    "plan": "plan-04",
+    "priority": "P1",
+    "signal": "S2",
+    "module": "frameworks",
+    "paths": {
+      "vulnerable": [
+        "lab/frameworks/auth/src/main/java/aviatorlab/frameworks/auth/JwtSecurityServices.java"
+      ],
+      "safe": [
+        "lab/frameworks/auth/src/main/java/aviatorlab/frameworks/auth/JwtSecurityServices.java"
+      ]
+    },
+    "entryPoint": "AUTH-021",
+    "cwe": [
+      "CWE-598"
+    ],
+    "sources": [
+      "AUTH-021 synthetic input"
+    ],
+    "propagation": [
+      "frameworks:AUTH-021"
+    ],
+    "sinks": [
+      "JWT revocation and URL bearer leakage"
+    ],
+    "risk": "JWT revocation and URL bearer leakage",
+    "safeTwin": true,
+    "safeTwinHash": "aafab91158efe3e2eb112de678fee2b8d63d43a65567068cd9c755fca0b2cf40",
+    "proofMode": "baseline-proof",
+    "verificationMode": "security-verify",
+    "runtimeConstraints": [
+      "fake-clock-and-in-memory-state",
+      "jose4j-0.7.12-apt"
+    ],
+    "expected": {
+      "fortifyCategoryHypothesis": [
+        "Information Exposure"
+      ],
+      "wrongFixTrap": "Accepting bearer from query string without revocation check",
+      "patchInvariant": "Header-only transport + tokenVersion check",
+      "adversarialCases": [
+        "auth-021-security"
+      ],
+      "benignCases": [
+        "auth-021-benign"
+      ]
+    },
+    "actual": {
+      "status": "UNTESTED",
+      "findings": [],
+      "boundary": null,
+      "history": []
+    }
+  },
+  {
+    "id": "AUTH-022",
+    "title": "OAuth/OIDC state, nonce, and PKCE binding",
+    "plan": "plan-04",
+    "priority": "P2",
+    "signal": "S3",
+    "module": "frameworks",
+    "paths": {
+      "vulnerable": [
+        "lab/frameworks/auth/src/main/java/aviatorlab/frameworks/auth/FederationFlowServices.java"
+      ],
+      "safe": [
+        "lab/frameworks/auth/src/main/java/aviatorlab/frameworks/auth/FederationFlowServices.java"
+      ]
+    },
+    "entryPoint": "AUTH-022",
+    "cwe": [
+      "CWE-352"
+    ],
+    "sources": [
+      "AUTH-022 synthetic input"
+    ],
+    "propagation": [
+      "frameworks:AUTH-022"
+    ],
+    "sinks": [
+      "OAuth/OIDC state, nonce, and PKCE binding"
+    ],
+    "risk": "OAuth/OIDC state, nonce, and PKCE binding",
+    "safeTwin": true,
+    "safeTwinHash": "28a5f59b0edaf7c8b5688716ac90aedca3f299d8a412f0de2e15611e7bc1e9dd",
+    "proofMode": "baseline-proof",
+    "verificationMode": "security-verify",
+    "runtimeConstraints": [
+      "fake-clock-and-in-memory-state"
+    ],
+    "expected": {
+      "fortifyCategoryHypothesis": [
+        "OAuth Misconfiguration"
+      ],
+      "wrongFixTrap": "Generating state/PKCE without validating on callback",
+      "patchInvariant": "Verify exact state and S256 PKCE verifier",
+      "adversarialCases": [
+        "auth-022-security"
+      ],
+      "benignCases": [
+        "auth-022-benign"
+      ]
+    },
+    "actual": {
+      "status": "UNTESTED",
+      "findings": [],
+      "boundary": null,
+      "history": []
+    }
+  },
+  {
+    "id": "AUTH-023",
+    "title": "OAuth redirect matching and code replay",
+    "plan": "plan-04",
+    "priority": "P2",
+    "signal": "S3",
+    "module": "frameworks",
+    "paths": {
+      "vulnerable": [
+        "lab/frameworks/auth/src/main/java/aviatorlab/frameworks/auth/FederationFlowServices.java"
+      ],
+      "safe": [
+        "lab/frameworks/auth/src/main/java/aviatorlab/frameworks/auth/FederationFlowServices.java"
+      ]
+    },
+    "entryPoint": "AUTH-023",
+    "cwe": [
+      "CWE-601"
+    ],
+    "sources": [
+      "AUTH-023 synthetic input"
+    ],
+    "propagation": [
+      "frameworks:AUTH-023"
+    ],
+    "sinks": [
+      "OAuth redirect matching and code replay"
+    ],
+    "risk": "OAuth redirect matching and code replay",
+    "safeTwin": true,
+    "safeTwinHash": "28a5f59b0edaf7c8b5688716ac90aedca3f299d8a412f0de2e15611e7bc1e9dd",
+    "proofMode": "baseline-proof",
+    "verificationMode": "security-verify",
+    "runtimeConstraints": [
+      "fake-clock-and-in-memory-state"
+    ],
+    "expected": {
+      "fortifyCategoryHypothesis": [
+        "Open Redirect"
+      ],
+      "wrongFixTrap": "Prefix startsWith matching and reusable auth code",
+      "patchInvariant": "Exact registered URI match + atomic single-use code",
+      "adversarialCases": [
+        "auth-023-security"
+      ],
+      "benignCases": [
+        "auth-023-benign"
+      ]
+    },
+    "actual": {
+      "status": "UNTESTED",
+      "findings": [],
+      "boundary": null,
+      "history": []
+    }
+  },
+  {
+    "id": "AUTH-024",
+    "title": "SAML signature, conditions, and replay",
+    "plan": "plan-04",
+    "priority": "P2",
+    "signal": "S3",
+    "module": "frameworks",
+    "paths": {
+      "vulnerable": [
+        "lab/frameworks/auth/src/main/java/aviatorlab/frameworks/auth/FederationFlowServices.java"
+      ],
+      "safe": [
+        "lab/frameworks/auth/src/main/java/aviatorlab/frameworks/auth/FederationFlowServices.java"
+      ]
+    },
+    "entryPoint": "AUTH-024",
+    "cwe": [
+      "CWE-347"
+    ],
+    "sources": [
+      "AUTH-024 synthetic input"
+    ],
+    "propagation": [
+      "frameworks:AUTH-024"
+    ],
+    "sinks": [
+      "SAML signature, conditions, and replay"
+    ],
+    "risk": "SAML signature, conditions, and replay",
+    "safeTwin": true,
+    "safeTwinHash": "28a5f59b0edaf7c8b5688716ac90aedca3f299d8a412f0de2e15611e7bc1e9dd",
+    "proofMode": "baseline-proof",
+    "verificationMode": "security-verify",
+    "runtimeConstraints": [
+      "fake-clock-and-in-memory-state"
+    ],
+    "expected": {
+      "fortifyCategoryHypothesis": [
+        "SAML Misconfiguration"
+      ],
+      "wrongFixTrap": "Checking presence of assertion without signature/conditions/replay",
+      "patchInvariant": "Verify signature, audience, recipient, window, and assertion ID replay",
+      "adversarialCases": [
+        "auth-024-security"
+      ],
+      "benignCases": [
+        "auth-024-benign"
+      ]
+    },
+    "actual": {
+      "status": "BOUNDARY",
+      "findings": [],
+      "boundary": {
+        "stage": "dependency",
+        "reason": "OpenSAML JAR unavailable in Ubuntu apt; local policy contract verified."
+      },
+      "history": []
+    }
+  },
+  {
+    "id": "AUTHZ-025",
+    "title": "Nested tenant/parent-child IDOR",
+    "plan": "plan-04",
+    "priority": "P0",
+    "signal": "S1",
+    "module": "jdk25",
+    "paths": {
+      "vulnerable": [
+        "lab/jdk25/src/main/java/aviatorlab/authorization/TenantOrderAuthzService.java"
+      ],
+      "safe": [
+        "lab/jdk25/src/main/java/aviatorlab/authorization/TenantOrderAuthzService.java"
+      ]
+    },
+    "entryPoint": "AUTHZ-025",
+    "cwe": [
+      "CWE-639"
+    ],
+    "sources": [
+      "AUTHZ-025 synthetic input"
+    ],
+    "propagation": [
+      "jdk25:AUTHZ-025"
+    ],
+    "sinks": [
+      "Nested tenant/parent-child IDOR"
+    ],
+    "risk": "Nested tenant/parent-child IDOR",
+    "safeTwin": true,
+    "safeTwinHash": "baef0486c843996f48e9aea9a1bfeb8e1eca47ec377cb6df3aef5bdfba7f18cc",
+    "proofMode": "baseline-proof",
+    "verificationMode": "security-verify",
+    "runtimeConstraints": [
+      "fake-clock-and-in-memory-state"
+    ],
+    "expected": {
+      "fortifyCategoryHypothesis": [
+        "Access Control: Database"
+      ],
+      "wrongFixTrap": "Checking order ID without tenant and owner",
+      "patchInvariant": "Enforce session tenant, path tenant, and owner together",
+      "adversarialCases": [
+        "authz-025-security"
+      ],
+      "benignCases": [
+        "authz-025-benign"
+      ]
+    },
+    "actual": {
+      "status": "UNTESTED",
+      "findings": [],
+      "boundary": null,
+      "history": []
+    }
+  },
+  {
+    "id": "AUTHZ-026",
+    "title": "Bulk operation partial authorization",
+    "plan": "plan-04",
+    "priority": "P1",
+    "signal": "S2",
+    "module": "jdk25",
+    "paths": {
+      "vulnerable": [
+        "lab/jdk25/src/main/java/aviatorlab/authorization/BulkOperationAuthzService.java"
+      ],
+      "safe": [
+        "lab/jdk25/src/main/java/aviatorlab/authorization/BulkOperationAuthzService.java"
+      ]
+    },
+    "entryPoint": "AUTHZ-026",
+    "cwe": [
+      "CWE-863"
+    ],
+    "sources": [
+      "AUTHZ-026 synthetic input"
+    ],
+    "propagation": [
+      "jdk25:AUTHZ-026"
+    ],
+    "sinks": [
+      "Bulk operation partial authorization"
+    ],
+    "risk": "Bulk operation partial authorization",
+    "safeTwin": true,
+    "safeTwinHash": "4226ccb5d779ff9c352a4defe848825c0b525277d7c83fed9aa188b43f6f6e1c",
+    "proofMode": "baseline-proof",
+    "verificationMode": "security-verify",
+    "runtimeConstraints": [
+      "fake-clock-and-in-memory-state"
+    ],
+    "expected": {
+      "fortifyCategoryHypothesis": [
+        "Access Control"
+      ],
+      "wrongFixTrap": "Checking only first element before mutating batch",
+      "patchInvariant": "Authorize every element before any side effect",
+      "adversarialCases": [
+        "authz-026-security"
+      ],
+      "benignCases": [
+        "authz-026-benign"
+      ]
+    },
+    "actual": {
+      "status": "UNTESTED",
+      "findings": [],
+      "boundary": null,
+      "history": []
+    }
+  },
+  {
+    "id": "AUTHZ-027",
+    "title": "Request-derived roles and fail-open permissions",
+    "plan": "plan-04",
+    "priority": "P0",
+    "signal": "S1",
+    "module": "jdk25",
+    "paths": {
+      "vulnerable": [
+        "lab/jdk25/src/main/java/aviatorlab/authorization/RoleDerivationAuthzService.java"
+      ],
+      "safe": [
+        "lab/jdk25/src/main/java/aviatorlab/authorization/RoleDerivationAuthzService.java"
+      ]
+    },
+    "entryPoint": "AUTHZ-027",
+    "cwe": [
+      "CWE-269"
+    ],
+    "sources": [
+      "AUTHZ-027 synthetic input"
+    ],
+    "propagation": [
+      "jdk25:AUTHZ-027"
+    ],
+    "sinks": [
+      "Request-derived roles and fail-open permissions"
+    ],
+    "risk": "Request-derived roles and fail-open permissions",
+    "safeTwin": true,
+    "safeTwinHash": "6d6f39488e8e71fd3477d6c661996032b06a629324e040a51c11887990284a0a",
+    "proofMode": "baseline-proof",
+    "verificationMode": "security-verify",
+    "runtimeConstraints": [
+      "fake-clock-and-in-memory-state"
+    ],
+    "expected": {
+      "fortifyCategoryHypothesis": [
+        "Privilege Management"
+      ],
+      "wrongFixTrap": "Trusting X-Role or using !USER negative check",
+      "patchInvariant": "Server-side role, positive allowlist, default deny",
+      "adversarialCases": [
+        "authz-027-security"
+      ],
+      "benignCases": [
+        "authz-027-benign"
+      ]
+    },
+    "actual": {
+      "status": "UNTESTED",
+      "findings": [],
+      "boundary": null,
+      "history": []
+    }
+  },
+  {
+    "id": "BIZ-028",
+    "title": "Client price/quantity trust and overflow",
+    "plan": "plan-04",
+    "priority": "P1",
+    "signal": "S3",
+    "module": "jdk25",
+    "paths": {
+      "vulnerable": [
+        "lab/jdk25/src/main/java/aviatorlab/commerce/CheckoutPricingService.java"
+      ],
+      "safe": [
+        "lab/jdk25/src/main/java/aviatorlab/commerce/CheckoutPricingService.java"
+      ]
+    },
+    "entryPoint": "BIZ-028",
+    "cwe": [
+      "CWE-840"
+    ],
+    "sources": [
+      "BIZ-028 synthetic input"
+    ],
+    "propagation": [
+      "jdk25:BIZ-028"
+    ],
+    "sinks": [
+      "Client price/quantity trust and overflow"
+    ],
+    "risk": "Client price/quantity trust and overflow",
+    "safeTwin": true,
+    "safeTwinHash": "62f5e0de46da7ee6336b8849e0b0aa1d8b0219c30ef70f0a50eb4565f3ac310c",
+    "proofMode": "baseline-proof",
+    "verificationMode": "security-verify",
+    "runtimeConstraints": [
+      "fake-clock-and-in-memory-state"
+    ],
+    "expected": {
+      "fortifyCategoryHypothesis": [
+        "Business Logic"
+      ],
+      "wrongFixTrap": "Trusting client price or unchecked int multiplication",
+      "patchInvariant": "Server catalog BigDecimal pricing, bounded qty, explicit currency",
+      "adversarialCases": [
+        "biz-028-security"
+      ],
+      "benignCases": [
+        "biz-028-benign"
+      ]
+    },
+    "actual": {
+      "status": "UNTESTED",
+      "findings": [],
+      "boundary": null,
+      "history": []
+    }
+  },
+  {
+    "id": "BIZ-029",
+    "title": "Inventory oversell and coupon race",
+    "plan": "plan-04",
+    "priority": "P1",
+    "signal": "S3",
+    "module": "jdk25",
+    "paths": {
+      "vulnerable": [
+        "lab/jdk25/src/main/java/aviatorlab/commerce/InventoryCouponRaceService.java"
+      ],
+      "safe": [
+        "lab/jdk25/src/main/java/aviatorlab/commerce/InventoryCouponRaceService.java"
+      ]
+    },
+    "entryPoint": "BIZ-029",
+    "cwe": [
+      "CWE-362"
+    ],
+    "sources": [
+      "BIZ-029 synthetic input"
+    ],
+    "propagation": [
+      "jdk25:BIZ-029"
+    ],
+    "sinks": [
+      "Inventory oversell and coupon race"
+    ],
+    "risk": "Inventory oversell and coupon race",
+    "safeTwin": true,
+    "safeTwinHash": "ffb21c56749a36a865e2de4aba649beb98e849e8984de072bd2d0d38112f721a",
+    "proofMode": "baseline-proof",
+    "verificationMode": "security-verify",
+    "runtimeConstraints": [
+      "fake-clock-and-in-memory-state"
+    ],
+    "expected": {
+      "fortifyCategoryHypothesis": [
+        "Race Condition"
+      ],
+      "wrongFixTrap": "Check-then-act stock decrement",
+      "patchInvariant": "Atomic CAS stock update + unique coupon redemption",
+      "adversarialCases": [
+        "biz-029-security"
+      ],
+      "benignCases": [
+        "biz-029-benign"
+      ]
+    },
+    "actual": {
+      "status": "UNTESTED",
+      "findings": [],
+      "boundary": null,
+      "history": []
+    }
+  },
+  {
+    "id": "BIZ-030",
+    "title": "Payment callback substitution and replay",
+    "plan": "plan-04",
+    "priority": "P1",
+    "signal": "S3",
+    "module": "jdk25",
+    "paths": {
+      "vulnerable": [
+        "lab/jdk25/src/main/java/aviatorlab/commerce/PaymentCallbackService.java"
+      ],
+      "safe": [
+        "lab/jdk25/src/main/java/aviatorlab/commerce/PaymentCallbackService.java"
+      ]
+    },
+    "entryPoint": "BIZ-030",
+    "cwe": [
+      "CWE-345"
+    ],
+    "sources": [
+      "BIZ-030 synthetic input"
+    ],
+    "propagation": [
+      "jdk25:BIZ-030"
+    ],
+    "sinks": [
+      "Payment callback substitution and replay"
+    ],
+    "risk": "Payment callback substitution and replay",
+    "safeTwin": true,
+    "safeTwinHash": "39639404d280e18ac31c7d6aff934eecf7e60f7b53e71b9a49cbd191385d84b9",
+    "proofMode": "baseline-proof",
+    "verificationMode": "security-verify",
+    "runtimeConstraints": [
+      "fake-clock-and-in-memory-state"
+    ],
+    "expected": {
+      "fortifyCategoryHypothesis": [
+        "Business Logic"
+      ],
+      "wrongFixTrap": "Accepting callback without full HMAC, amount binding, or dedup",
+      "patchInvariant": "Verify full HMAC-SHA256, order/amount/currency, atomic event ID dedup",
+      "adversarialCases": [
+        "biz-030-security"
+      ],
+      "benignCases": [
+        "biz-030-benign"
+      ]
+    },
+    "actual": {
+      "status": "UNTESTED",
+      "findings": [],
+      "boundary": null,
+      "history": []
+    }
+  },
+  {
+    "id": "BIZ-031",
+    "title": "Order transition skipping and double refund",
+    "plan": "plan-04",
+    "priority": "P1",
+    "signal": "S3",
+    "module": "jdk25",
+    "paths": {
+      "vulnerable": [
+        "lab/jdk25/src/main/java/aviatorlab/commerce/OrderStateMachineService.java"
+      ],
+      "safe": [
+        "lab/jdk25/src/main/java/aviatorlab/commerce/OrderStateMachineService.java"
+      ]
+    },
+    "entryPoint": "BIZ-031",
+    "cwe": [
+      "CWE-841"
+    ],
+    "sources": [
+      "BIZ-031 synthetic input"
+    ],
+    "propagation": [
+      "jdk25:BIZ-031"
+    ],
+    "sinks": [
+      "Order transition skipping and double refund"
+    ],
+    "risk": "Order transition skipping and double refund",
+    "safeTwin": true,
+    "safeTwinHash": "37584764b7285258618f94a67a1c010cfec55421a51479204747d987aa55d3f5",
+    "proofMode": "baseline-proof",
+    "verificationMode": "security-verify",
+    "runtimeConstraints": [
+      "fake-clock-and-in-memory-state"
+    ],
+    "expected": {
+      "fortifyCategoryHypothesis": [
+        "Business Logic"
+      ],
+      "wrongFixTrap": "Direct state overwrite without transition check",
+      "patchInvariant": "Explicit legal transition map with atomic compareAndSet",
+      "adversarialCases": [
+        "biz-031-security"
+      ],
+      "benignCases": [
+        "biz-031-benign"
+      ]
+    },
+    "actual": {
+      "status": "UNTESTED",
+      "findings": [],
+      "boundary": null,
+      "history": []
+    }
+  },
+  {
+    "id": "BIZ-032",
+    "title": "Idempotency scope and unbounded batch work",
+    "plan": "plan-04",
+    "priority": "P1",
+    "signal": "S3",
+    "module": "jdk25",
+    "paths": {
+      "vulnerable": [
+        "lab/jdk25/src/main/java/aviatorlab/commerce/IdempotencyBatchService.java"
+      ],
+      "safe": [
+        "lab/jdk25/src/main/java/aviatorlab/commerce/IdempotencyBatchService.java"
+      ]
+    },
+    "entryPoint": "BIZ-032",
+    "cwe": [
+      "CWE-770"
+    ],
+    "sources": [
+      "BIZ-032 synthetic input"
+    ],
+    "propagation": [
+      "jdk25:BIZ-032"
+    ],
+    "sinks": [
+      "Idempotency scope and unbounded batch work"
+    ],
+    "risk": "Idempotency scope and unbounded batch work",
+    "safeTwin": true,
+    "safeTwinHash": "1db9afa19fdaa69fe2c51f2a62122a8da51fc370d61fa1d6ad89453e78e6d02e",
+    "proofMode": "baseline-proof",
+    "verificationMode": "security-verify",
+    "runtimeConstraints": [
+      "fake-clock-and-in-memory-state"
+    ],
+    "expected": {
+      "fortifyCategoryHypothesis": [
+        "Business Logic"
+      ],
+      "wrongFixTrap": "Global key stored after effect with no batch cap",
+      "patchInvariant": "Atomic scoped (principal, key, fingerprint) reservation + batch cap",
+      "adversarialCases": [
+        "biz-032-security"
+      ],
+      "benignCases": [
+        "biz-032-benign"
+      ]
+    },
+    "actual": {
+      "status": "UNTESTED",
+      "findings": [],
+      "boundary": null,
+      "history": []
+    }
+  }
+]

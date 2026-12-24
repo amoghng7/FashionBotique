@@ -2,10 +2,14 @@
   "module": "frameworks",
   "enabled": true,
   "language": "java",
-  "apiContract": "Optional frameworks (JPA 2.0, MongoDB 3.6, Jakarta EL 5.0 API, Spring SpEL 4.3, OGNL 2.7, FreeMarker 2.3, JavaMail 1.6)",
-  "includePaths": ["lab/frameworks/injection/src/main/java"],
+  "apiContract": "Optional frameworks (JPA 2.0, MongoDB 3.6, Jakarta EL 5.0 API, Spring SpEL, OGNL 2.7, FreeMarker 2.3, JavaMail 1.6, OWASP HTML Sanitizer, jose4j 0.7)",
+  "includePaths": [
+    "lab/frameworks/injection/src/main/java",
+    "lab/frameworks/web/src/main/java",
+    "lab/frameworks/auth/src/main/java"
+  ],
   "excludePaths": ["**/target", "**/src/test"],
   "requiredExtensions": [".java"],
-  "fortifyTranslationNotes": "Include installed framework JARs on classpath; Maven profile -Pframeworks targets Maven Central, Ubuntu apt JARs used for offline verification.",
+  "fortifyTranslationNotes": "Include installed framework JARs on classpath; OpenSAML absent locally (AUTH-024 marked BOUNDARY).",
   "skipReason": null
 }
